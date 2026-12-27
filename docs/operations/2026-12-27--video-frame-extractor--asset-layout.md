@@ -53,11 +53,16 @@
 - **Target fetch-back:** the VF branch and tree were fetched after commit; all seven agent/tool-only paths are absent; all eight protected website files retained their original blob SHAs; both workflow callers point to central reusable workflows.
 - **Central validation:** successful run [52093208586](https://github.com/toptstudio/ToptStudio-Agent-Playbook/actions/runs/52093208586) for central HEAD `a4bd52f10b331f800a75a38518a2a595398ba2f0`.
 - **Target UI audit:** run [52093389538](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52093389538) is in progress for target commit `973f1ce3f8b525dec35ae489574cbba005132a70`; target checkout and central tools checkout succeeded.
-- **Target Pages deployment:** run [52093387417](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52093387417) is queued for the same target commit; no deployment/live success is claimed.
-- **Remaining:** confirm both target runs finish; then verify public site freshness. The prior public custom-domain fetch was unavailable, so live CDN freshness remains unverified.
+- **Target Pages deployment:** run [52093387417](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52093387417) completed successfully for the same target commit.
+- **Target UI audit:** run [52093389538](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52093389538) completed successfully for the same target commit.
+- **Target workflow monitor:** run [52093517361](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52093517361) was in progress at the final check; it is the normal post-audit cleanup monitor, which is restricted to stale cancelled runs and does not touch failed/successful/active history.
+- **Live verification:** three cache-busted requests to `/`, `/privacy.html` and `/app.html` were attempted through the web fetcher and direct curl. Both routes of access reported the custom domain unavailable; direct curl specifically returned DNS resolution failure (HTTP 000). Public CDN freshness therefore remains unverified.
+- **Central validation:** run [52093493535](https://github.com/toptstudio/ToptStudio-Agent-Playbook/actions/runs/52093493535) was queued for central completion-record commit `05b45b0fbf37ce6a3b3c76f952d98d7a19d9e943` at final check; the immediately preceding full validation [52093208586](https://github.com/toptstudio/ToptStudio-Agent-Playbook/actions/runs/52093208586) passed, including the centralized VF unit tests.
+- **Remaining:** public live-site freshness is not verified because DNS resolution failed from the available fetch environments.
 - **Scope note:** this operation completed the agent/documentation/tool centralization and playbook deduplication. The planned website asset-folder relocation and UI/network-state redesign are separate implementation work and were not performed in this cleanup.
 
 ## Central record commits
 
 - Preflight commit: `29a37e70e7f0df39d2ac40fef814efdfc3a14b8d`
-- Completion update commit: pending
+- Completion update commit: `05b45b0fbf37ce6a3b3c76f952d98d7a19d9e943`
+- Final verification update commit: pending
