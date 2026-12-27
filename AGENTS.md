@@ -1,73 +1,82 @@
 # Topt Studio — AI Agent Operating Instructions
 
-These rules apply to AI coding agents working in any Topt Studio repository that adopts this playbook.
+This is the shared operating contract for Codex and agents that read `AGENTS.md`. A project adopting this playbook must also keep a local root `AI-CONTEXT.md` and project-specific instructions.
 
-## 1. Start with the actual project
+## 1. Load context before every task
 
-1. Inspect the repository, default branch, existing structure, framework, scripts, styles, tests and deployment configuration before editing.
-2. Read the project's local `AGENTS.md`, README and any relevant architecture or contribution notes.
-3. Read the central playbook's current guidance before substantial work:
+Do not assume a previous chat, model memory or agent has the complete current state.
+
+1. Confirm the exact target repository, owner, branch and task scope.
+2. Read the target repository's `AI-CONTEXT.md`, root `AGENTS.md`, README and relevant local docs.
+3. Read the relevant central playbook documents:
+   - `docs/agent-context-and-learning.md`
+   - `docs/other-repository-editing.md`
    - `docs/github-command-patterns.md`
    - `docs/ui-and-code-standards.md`
    - `docs/deployment-and-live-verification.md`
-   - the relevant entries in `docs/improvement-log.md`
-4. Treat the current project as authoritative. A pattern from another Topt Studio project is a reference, not permission to replace local conventions.
+   - relevant sections of `docs/improvement-log.md`
+4. Fetch the latest branch head and actual target files before editing. A context file is an index, not proof that the source has not changed.
+5. Identify the requested result, explicit exclusions, untouched areas and verification criteria.
 
-## 2. Make focused, safe changes
+## 2. Source-of-truth order
 
-- Fetch the latest version of every file before editing it. Never assume a previously seen SHA is still current.
-- Make the smallest change that satisfies the request. Preserve unrelated content and behaviour.
-- Do not rewrite a whole file when a targeted edit is safer.
-- For multiple files, make one coherent commit when possible and verify the complete tree afterwards.
-- Never force-push, force-update a branch, delete files, rewrite history, or change repository settings unless the user explicitly requests it and the action is necessary.
-- Do not create a new repository, branch, issue, PR, release, deployment, or public asset unless the user requested that action or the project workflow clearly requires it.
-- Never expose or commit credentials, API keys, cookies, private URLs, tokens or secrets. Use GitHub Actions secrets or built-in tokens with least privilege.
+When information conflicts, use this order:
+1. The user's latest explicit instruction and scope.
+2. Current target repository branch, files, tests and workflow state.
+3. Target repository's local instructions and verified `AI-CONTEXT.md`.
+4. This central playbook.
+5. A current task handoff and dated work log.
+6. Chat summaries, prior messages and model memory.
 
-## 3. UI and frontend changes
+If the current source contradicts a stale context note, follow the source and update the note if the difference is durable. Never resolve uncertainty by inventing a fact.
 
-- Inspect the live/current source and nearby components before styling.
-- Preserve the project's visual identity and established component patterns unless a redesign is explicitly requested.
-- Check desktop and narrow mobile layouts; verify at least 390px and 360px widths for compact headers/footers where relevant.
-- Use semantic HTML, visible focus states, keyboard-operable controls, accessible names and reduced-motion support.
-- Do not put decorative artwork over important copy or controls. Use background layers with deliberate stacking and sufficient opacity/contrast.
-- Avoid duplicate navigation links or repeated calls to action when the same destination is already prominent.
-- Keep SVGs inline and purposeful; mark decorative SVGs `aria-hidden="true"`.
-- Check light and dark themes if the project supports both.
-- Preserve unrelated text, links, IDs, analytics, SEO metadata and scripts.
+## 3. Edit another repository safely
 
-## 4. GitHub editing patterns
+Read `docs/other-repository-editing.md`. Verify identity, branch, permission and authorized scope before writes. Do not assume access because a repository is public or appears in a previous task. Do not make unrelated changes or silently adopt all projects into this playbook.
 
-- Read `docs/github-command-patterns.md` before GitHub writes.
-- Use current blob SHAs. For a single existing UTF-8 file, update the file using the GitHub contents operation.
-- For a multi-file or binary change, create blobs, construct a tree from the latest base tree, create a commit with the current branch head as parent, then update the ref with an expected-SHA lease.
-- Do not use parallel contents writes against the same branch. Re-fetch after the commit and verify the saved content.
-- A successful GitHub commit is not proof of a successful deployment or a fresh live site.
+## 4. Focused changes and Git safety
 
-## 5. Deployment and verification
+- Fetch the newest file and blob SHA before updating existing content.
+- Make the smallest change that satisfies the request; preserve unrelated behavior and user modifications.
+- If a SHA conflict occurs, fetch the latest version and reconcile; do not retry stale content.
+- For multi-file changes, construct a tree from the latest base tree and update the ref with an expected-SHA lease.
+- Never force-push, force-update, rewrite history or delete files unless explicitly authorized and essential.
+- Re-fetch committed files/tree to verify the actual saved result.
+- Keep credentials, tokens, cookies, private URLs and sensitive data out of source, logs and context files.
 
-- Do not report success merely because a commit exists or a Pages run is queued.
-- Wait for the matching GitHub Pages deployment to complete successfully.
-- Run the live verifier after success. Compare the live pages/assets against the exact deployed commit; use cache-busting query strings and no-cache headers.
-- Retry stale responses up to three total attempts with delays. If still stale, report a failed verification and retain the evidence; do not claim the site is updated.
-- If a newer commit superseded the deployment, skip the older deployment's comparison and let the newer deployment verify itself.
-- Report separately: commit status, deployment status, live content status, and any remaining limitation.
+## 5. Code, UI and tests
 
-## 6. Testing and evidence
+- Inspect relevant architecture, dependencies, build scripts and existing tests before changing code.
+- Preserve project-specific design, wording, URLs, identifiers, APIs and established conventions.
+- Check responsive layouts, accessibility, keyboard operation and light/dark themes for relevant UI changes.
+- Use existing formatters, linters, builds and tests; do not add dependencies without a clear need.
+- Do not blindly remove comments, minify source or delete code with uncertain dynamic references.
+- Report checks that were not available or not run.
 
-- Run existing checks (lint, build, tests) where available and relevant.
-- For simple static sites, validate HTML structure, local links, asset paths, JSON manifests and workflow syntax where possible.
-- Re-fetch changed files from GitHub after writing. For live sites, use the deployment verifier or an equivalent explicit check.
-- Do not claim a test passed unless it was run and its result was observed.
+## 6. Context files are maintained deliverables
 
-## 7. Learning loop
+Follow `docs/agent-context-and-learning.md`.
+- Update `AI-CONTEXT.md` when verified project identity, architecture, commands, deployment, key paths or constraints change.
+- Append a concise entry to `docs/ai/WORK-LOG.md` for meaningful completed work, including commit and test evidence.
+- Update `docs/ai/DECISIONS.md` only for durable decisions with rationale and date.
+- Update `docs/ai/SESSION-HANDOFF.md` only when a task remains open or must continue in another session.
+- Do not create noisy context commits for trivial edits that change no durable project facts.
+- Promote only verified cross-project lessons into this central repository's `docs/improvement-log.md`.
 
-When a change introduces a reusable improvement:
+## 7. Deployment truth
 
-1. Add the generalized rule or reusable code to the correct playbook document/template.
-2. Add a dated entry to `docs/improvement-log.md` with source repository, affected area, evidence commit, lesson and limitations.
-3. Keep project-specific facts in that project's own docs; centralize only genuinely reusable patterns.
-4. Do not append an unverified plan as if it were completed work.
+A source commit, successful deployment and fresh live website are separate states. Wait for the matching deployment to succeed, then check the public site against the exact deployed commit using cache-busted requests. Retry stale content up to three total attempts when configured. Report queued/in-progress/failed states accurately. Do not promise background monitoring unless a real workflow or scheduler is installed.
 
-## 8. Communication
+## 8. Final report
 
-Summarize what changed, files touched, checks run, commit link, deployment state and live verification result. Be explicit when a remote repository could not be created or an automation could not be installed. Never promise background work that is not actually configured in GitHub Actions or another external scheduler.
+Report:
+- target repository and branch;
+- what changed and what was deliberately left untouched;
+- commit SHA/link and fetch-back result;
+- tests/checks actually run;
+- deployment run/status;
+- live verification result and retry count;
+- context/decision/work-log files updated, if applicable;
+- unresolved issues and limitations.
+
+Never claim a tool ran, a file was saved, a deployment succeeded or a site is fresh without observed evidence.

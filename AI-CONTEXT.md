@@ -1,0 +1,45 @@
+# AI Context — Topt Studio Agent Playbook
+
+> Last verified against GitHub branch `main`: 2026-12-27. Re-fetch before relying on this snapshot.
+
+## Identity
+
+- Repository: `toptstudio/ToptStudio-Agent-Playbook`
+- Default branch: `main`
+- Purpose: shared operating rules, durable context conventions, GitHub editing patterns and deployment verification for Topt Studio repositories.
+- Public repository: yes.
+- This file is a project map; current GitHub source always wins over this snapshot.
+
+## Entry points
+
+- ChatGPT: `CHATGPT.md`
+- Codex / AGENTS-compatible agents: `AGENTS.md`
+- Claude Code: `CLAUDE.md`
+- Gemini CLI: `GEMINI.md`
+- GitHub Copilot: `.github/copilot-instructions.md`
+
+## Structure
+
+- `docs/`: operating procedures, assistant compatibility, context lifecycle, editing other repositories, engineering standards and improvement log.
+- `templates/`: per-project context, local agent rules, session handoff, decisions and work-log templates.
+- `scripts/verify_pages.py`: reusable exact-byte static Pages verifier; not suitable unchanged for build systems that transform output.
+- `.github/workflows/verify-pages-live.yml`: reusable `workflow_call` verifier.
+- `.github/workflows/playbook-validation.yml`: playbook structure and link checks.
+
+## Working conventions
+
+- Load the target project's own AI-CONTEXT.md and local AGENTS.md first.
+- Verify current branch/HEAD and source files on every task.
+- Use current blob SHAs, protect concurrent changes and fetch committed files back.
+- Keep project-specific memory in that project's repository.
+- Promote only validated reusable lessons into docs/improvement-log.md.
+- Distinguish commits, deployments and live verification.
+
+## Validation
+
+- `python scripts/validate_playbook.py`
+- `python -m py_compile scripts/validate_playbook.py scripts/verify_pages.py`
+
+## Known limitation
+
+A link to this repository does not automatically load its contents into another AI agent. Each project must adopt a local instruction pointer/snapshot, and the assistant must fetch/read the documents during the task.

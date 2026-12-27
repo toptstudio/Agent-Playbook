@@ -1,32 +1,58 @@
 # Topt Studio Agent Playbook
 
-A shared engineering handbook for AI coding agents and maintainers working across Topt Studio repositories.
+A shared, versioned operating system for AI-assisted work across Topt Studio repositories. It is designed to reduce lost context, unsafe edits, repeated discovery and inconsistent deployment reporting when work moves between ChatGPT, Codex, GitHub Copilot, Claude, Gemini and separate sessions.
 
-This repository is intended to be the **single source of truth** for repeatable engineering practices: safe GitHub edits, UI and accessibility standards, reusable code patterns, deployment verification, and a dated improvement history.
+**Durable repository files are the source of truth.** Chat history and model memory are supporting context only.
 
-## What belongs here
+## Start here
 
-- `AGENTS.md` — the primary operating instructions for AI coding agents.
-- `docs/github-command-patterns.md` — safe, repeatable GitHub read/write patterns, including SHA-aware edits and multi-file commits.
-- `docs/ui-and-code-standards.md` — visual, responsive, accessibility, and code-maintenance rules.
-- `docs/deployment-and-live-verification.md` — Pages deployment and stale-cache verification policy.
-- `docs/repository-adoption.md` — how each project opts into this playbook.
-- `docs/improvement-log.md` — reusable improvements learned from real Topt Studio work.
-- `.github/workflows/verify-pages-live.yml` and `scripts/verify_pages.py` — a reusable post-deployment live-site verifier.
-- `templates/` — checklists and log-entry templates for repeatable work.
+1. Read [CHATGPT.md](CHATGPT.md) when working through ChatGPT, or [AGENTS.md](AGENTS.md) for Codex/agentic coding sessions.
+2. Read the target project's root [AI-CONTEXT.md](templates/AI-CONTEXT.md) (or its local equivalent) and local AGENTS.md.
+3. Read the relevant guidance in docs/ before acting.
+4. Fetch the latest target repository branch and inspect current files; never trust remembered branch names or SHAs.
+5. Make focused changes, run relevant checks, commit and fetch the saved files back.
+6. Update the target project's context/work log only when there is durable new information.
+7. Promote only verified, reusable lessons into this central playbook.
 
-## Suggested GitHub repository
+## Core files
 
-Create a public repository named **`ToptStudio-Agent-Playbook`** under the `toptstudio` account, with `main` as its default branch. Once it exists, upload the contents of this bundle to its root.
+- **CHATGPT.md** — operating instructions tailored for ChatGPT with GitHub access.
+- **AGENTS.md** — shared rules for Codex and other agents that read AGENTS.md.
+- **AI-CONTEXT.md** — current context map for this central repository.
+- **CLAUDE.md / GEMINI.md / .github/copilot-instructions.md** — short adapters for those agent environments.
+- **docs/agent-context-and-learning.md** — context lifecycle, durable notes and improvement promotion.
+- **docs/chatgpt-codex-compatibility.md** — what each assistant can and cannot load automatically.
+- **docs/other-repository-editing.md** — safe procedure for editing a different GitHub repository.
+- **docs/github-command-patterns.md** — current-state reads, SHA-aware writes, commits and fetch-back.
+- **docs/deployment-and-live-verification.md** — deployment and live-site freshness checks.
+- **docs/ui-and-code-standards.md** — behavior-preserving UI and code standards.
+- **docs/improvement-log.md** — validated cross-project lessons with evidence.
+- **templates/** — project context, local instructions, session handoff, decisions and work logs.
+- **scripts/verify_pages.py** — exact-byte Pages verifier for compatible static sites.
 
-> The connected GitHub actions available in this session can read and modify existing repositories, branches, trees, blobs and commits, but do not expose the create-new-repository operation. The bundle is prepared; the remote repository itself has not been created by this session.
+## The standard project context layout
 
-## How other repositories use it
+Each adopting repository should have:
+- `AI-CONTEXT.md` at the root: concise, verified project map and current branch/deployment facts.
+- `AGENTS.md` at the root: local rules plus a pointer to the central playbook.
+- `docs/ai/DECISIONS.md`: durable decisions and rationale.
+- `docs/ai/WORK-LOG.md`: concise record of meaningful completed tasks and evidence.
+- `docs/ai/SESSION-HANDOFF.md`: temporary state only when work is unfinished or crosses sessions.
 
-Each project should add a short root `AGENTS.md` that tells agents to read the central playbook, then add a small caller workflow for the reusable Pages verification workflow when that project publishes a static site. See `docs/repository-adoption.md`.
+Copy the templates and fill them with verified project-specific facts. Never copy secrets or another project's implementation details.
 
-The central playbook is guidance and reusable tooling, not an instruction to copy the same UI or implementation into every project. Agents must inspect each project and preserve its framework, purpose, architecture and existing design language.
+## How central guidance reaches an agent
 
-## Change policy
+A central repository does **not** automatically load itself into every ChatGPT conversation, Codex workspace, Copilot session or other agent. The target project must include a local instruction pointer or synchronized copy, and the agent must actually fetch/read the central documents. See [docs/chatgpt-codex-compatibility.md](docs/chatgpt-codex-compatibility.md).
 
-Every new pattern learned from a successful project change should be added to the appropriate document and recorded in `docs/improvement-log.md` with a date, affected repository, evidence/commit, and any limitations. Do not record secrets, tokens, personal data, or unverified claims.
+## Validation
+
+Run:
+- `python scripts/validate_playbook.py`
+- `python -m py_compile scripts/validate_playbook.py scripts/verify_pages.py`
+
+The Playbook Validation GitHub Actions workflow runs these checks on pushes and pull requests.
+
+## Safety and scope
+
+This playbook guides authorized development; it does not grant repository permissions. Before editing another repository, verify access, exact owner/repository/branch and user-authorized scope. Never force-push, overwrite concurrent work, expose credentials or claim an unobserved deployment succeeded.
