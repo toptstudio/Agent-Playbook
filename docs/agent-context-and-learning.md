@@ -32,7 +32,7 @@ For an organization or collaborator repository, record the actual relationship a
 
 Never use a different person's repository context, backup, memory, decisions or private project notes as a fallback or emergency ("panic") source. Do not merge context from different users or projects to fill missing details. Unknown means unknown; keep the gap explicit.
 
-The projects/video-frame-extractor/ folder in this repository is a public Topt Studio project reference. Use it only when the target is verified as toptstudio/Video-Frame-Extractor, or when the user explicitly asks to adapt that example. It is not a default memory source for other repositories or users.
+The backups/projects/video-frame-extractor/ folder in this repository is a public archived Topt Studio project reference. Use it only when the target is verified as toptstudio/Video-Frame-Extractor, or when the user explicitly asks to adapt that example. It is not a default memory source for other repositories or users.
 
 ## Give every durable fact one canonical home
 

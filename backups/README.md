@@ -1,8 +1,8 @@
-# Private Context Backups
+# Public Backup Policy and Archived References
 
-This directory is public. It contains policy and blank metadata templates only. A fork of this public playbook also remains public; do not use the fork itself as a private backup location.
+This directory is public. It contains the backup policy, blank metadata template, and an intentionally preserved public Video Frame Extractor archive under `tools/` and `projects/`. Those archived files are public reference assets, not private backups or generic agent memory. A fork of this public playbook also remains public; do not use the fork itself as a private backup location.
 
-**Never commit actual user backups, private project context, memory exports, transcripts, personal information, media, credentials or private archives here.** A folder named "backup" inside a public repository does not make its contents private.
+**Never commit actual user backups, private project context, memory exports, transcripts, personal information, media, credentials or private archives here.** A folder named "backup" inside a public repository does not make its contents private. The existing public archive is an explicit archival exception, not a precedent for storing private or unrelated material.
 
 ## Approved backup locations
 
@@ -12,7 +12,7 @@ Use .agent-private/ only for temporary local working copies. It is ignored by Gi
 
 ## Backup contents
 
-Keep backups minimal and project-scoped. Normally include only approved:
+The `tools/` and `projects/` archive paths are public historical material. For a separate user-approved private backup destination, keep backups minimal and project-scoped. Normally include only approved:
 - AGENTS.md and AI-CONTEXT.md;
 - durable decision records;
 - selected verified project facts or operational constraints required to resume work.

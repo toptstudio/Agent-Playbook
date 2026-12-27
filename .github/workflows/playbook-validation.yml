@@ -29,13 +29,13 @@ jobs:
         run: python scripts/validate_playbook.py
 
       - name: Compile all Python tools
-        run: python -m py_compile scripts/*.py tools/video-frame-extractor/*.py
+        run: python -m py_compile scripts/*.py backups/tools/video-frame-extractor/*.py
 
       - name: Test deployment verifier
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
 
       - name: Test shared audit, diagnostics and workflow monitor
-        run: python -m unittest discover -s tools/video-frame-extractor -p 'test_*.py' -v
+        run: python -m unittest discover -s backups/tools/video-frame-extractor -p 'test_*.py' -v
 
       - name: Check patch whitespace
         run: git diff --check

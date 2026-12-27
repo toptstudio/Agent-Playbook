@@ -1,6 +1,6 @@
 # Browser UI Audit and Repair
 
-Use a real browser engine for meaningful frontend changes. The central VF implementation is in tools/video-frame-extractor/; workflows are thin reusable callers.
+Use a real browser engine for meaningful frontend changes. The central VF implementation is preserved as a public archive in backups/tools/video-frame-extractor/; reusable workflows invoke it from that location.
 
 ## Audit contract
 

@@ -33,16 +33,16 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: .toptstudio-agent-playbook/tools/video-frame-extractor/requirements.txt
+          cache-dependency-path: .toptstudio-agent-playbook/backups/tools/video-frame-extractor/requirements.txt
 
       - name: Install browser dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r .toptstudio-agent-playbook/tools/video-frame-extractor/requirements.txt
+          python -m pip install -r .toptstudio-agent-playbook/backups/tools/video-frame-extractor/requirements.txt
           python -m playwright install --with-deps chromium
 
       - name: Test audit helpers
-        working-directory: .toptstudio-agent-playbook/tools/video-frame-extractor
+        working-directory: .toptstudio-agent-playbook/backups/tools/video-frame-extractor
         run: python -m unittest -v test_ui_audit.py
 
       - name: Start the static site
@@ -57,7 +57,7 @@ jobs:
 
       - name: Run dual-theme responsive audit
         run: |
-          python .toptstudio-agent-playbook/tools/video-frame-extractor/ui_audit.py \
+          python .toptstudio-agent-playbook/backups/tools/video-frame-extractor/ui_audit.py \
             --base-url http://127.0.0.1:8765 \
             --paths / /privacy.html /app.html \
             --widths 320 360 390 768 1024 1440 \

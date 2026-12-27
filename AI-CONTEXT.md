@@ -28,18 +28,18 @@ Adapters are short entry pointers, not competing rule copies. Actual file discov
 
 ## Resources
 
-- projects/: public, project-scoped references; use only for a verified matching target.
-- backups/: public backup policy and blank manifest only; actual user backups go to a separate private destination.
+- projects/: index for project-context boundaries; project facts belong in the verified target repository.
+- backups/: public backup policy/templates and explicitly archived VF tool/context trees; never store private user backup payloads.
 - templates/: project context, durable decisions, temporary handoffs, repository preflight and UI audit signals.
-- tools/video-frame-extractor/: VF browser audit, diagnostics, workflow monitor and tests.
+- backups/tools/video-frame-extractor/: public archived VF browser audit, diagnostics, workflow monitor and tests.
 - scripts/: playbook validation and exact Pages verifier.
 - .github/workflows/: validation, reusable VF audit/monitor and live Pages verifier.
 
 ## Validation
 
 - python scripts/validate_playbook.py
-- python -m py_compile scripts/*.py tools/video-frame-extractor/*.py
+- python -m py_compile scripts/*.py backups/tools/video-frame-extractor/*.py
 - python -m unittest discover -s scripts -p 'test_*.py' -v
-- python -m unittest discover -s tools/video-frame-extractor -p 'test_*.py' -v
+- python -m unittest discover -s backups/tools/video-frame-extractor -p 'test_*.py' -v
 
 Repository: toptstudio/Agent-Playbook. Default branch: AI. Re-fetch metadata and source before relying on this map.

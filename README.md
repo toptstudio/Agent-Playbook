@@ -19,7 +19,7 @@ A portable operating core for GitHub-connected AI agents: safe execution, contex
 | Private backup | User-approved project context snapshots | A separate verified private repository or secure storage |
 | Temporary session | Unfinished task state only | Active conversation or temporary handoff |
 
-The public backups/ folder contains policy and blank manifests only. Never commit actual personal context or private backups here. Read [Context, Memory, Backups and Shared Knowledge Governance](docs/agent-context-and-learning.md) before importing or backing up project context.
+The public backups/ folder contains backup policy/templates and the intentionally preserved public Video Frame Extractor archive. It is not private backup storage; never commit personal or private backup payloads here. Never commit actual personal context or private backups here. Read [Context, Memory, Backups and Shared Knowledge Governance](docs/agent-context-and-learning.md) before importing or backing up project context.
 
 ## Adoption
 
@@ -46,10 +46,10 @@ The upstream playbook is public, and GitHub public forks remain public. Never pu
 
 ## Repository resources
 
-- projects/: scoped project references; never generic user memory.
-- backups/: private-backup policy and a blank manifest only.
+- projects/: index for project-context boundaries; project facts belong in the verified target repository.
+- backups/: public backup policy/templates and explicitly archived Video Frame Extractor assets; never private storage.
 - templates/: minimal project, decision, handoff and audit-signal templates.
-- tools/: reusable browser diagnostics and workflow monitoring.
+- VF tools archive: backups/tools/video-frame-extractor/ preserves the browser diagnostics, workflow monitor and tests.
 - scripts/ and .github/workflows/: validation and verification automation.
 
 The GitHub repository slug remains Agent-Playbook; its default branch is AI. Never force-push, overwrite unseen work, or claim verification that did not run.
