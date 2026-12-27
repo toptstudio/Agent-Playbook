@@ -108,3 +108,13 @@ Important: create blobs for all changed paths, but retain all untouched entries 
 The GitHub connector available in the CBI session exposed repository listing, fetching, file writes, branches, blobs, trees, commits and ref updates, but did not expose a create-new-repository operation. Repository creation must be performed by an authorized GitHub UI/API operation when that action is available. Do not claim a new remote repository exists until its URL and metadata have been verified.
 
 Never put private connector command payloads, tokens or authentication material into the repository. Keep only safe, generic command patterns and examples.
+
+
+## G. Static frontend asset moves and verification
+
+For a static multi-page app, organize styles under `assets/css/`, runtime code under `assets/js/`, language payloads under `assets/js/lang/`, and SVG/PNG/ICO assets under `assets/icons/`. Preserve root HTML routes and root service-worker scope. If the worker implementation moves, retain a root `sw.js` loader using `importScripts("./assets/js/service-worker.js")`.
+
+Move files with a tree built from the latest fetched base tree; preserve the original blob SHAs for unchanged language/asset bytes. Update all page references, dynamic language loaders, manifest icons and worker precache paths as one coherent change. Bump the cache version. Verify file presence, local references, language inventory, icon signatures/dimensions, JavaScript syntax and browser routes, then fetch the committed tree and files back.
+
+Use an existing SVG logo as the canonical icon source. Create only derived PNG/ICO formats; do not invent a second brand mark when a vector already exists. Do not move service-worker registration out of the scope-preserving root path unless the hosting and scope are explicitly verified.
+
