@@ -67,3 +67,16 @@
 - Mandatory agent-instruction enforcement commit: a1fa474d2d532d1755a30dccd7744a9f78120d41
 - Fetch-back of the record and gate instructions: verified.
 - **Execution gate:** OPEN. Target implementation may begin under the scope above.
+
+## Target execution checkpoint — source committed
+
+- **Target commit:** [1f08607c13fb7ab205165efc36c052cecc3c5f4c](https://github.com/toptstudio/Video-Frame-Extractor/commit/1f08607c13fb7ab205165efc36c052cecc3c5f4c)
+- **Follow-up accessibility/metadata commit:** [8ae193d9df710ecb9f1170e53ca482c00dc5df01](https://github.com/toptstudio/Video-Frame-Extractor/commit/8ae193d9df710ecb9f1170e53ca482c00dc5df01)
+- **Changed target paths:** index.html, privacy.html, site.css (new shared stylesheet), site.js (new shared navigation script).
+- **Source fetch-back:** verified for all four files.
+- **Structural checks:** no duplicate IDs, no broken in-page anchors, exactly one main landmark on each page, no remaining inline style blocks, new shared CSS/JS references exist, CSS braces balanced, JavaScript parses.
+- **Privacy evidence checks:** current page explicitly describes local video/frame handling, vtf-theme and vtf-locale local storage preferences, service-worker Cache Storage, homepage Google AdSense technologies and a limitation on claims about hosting-provider log retention.
+- **Preservation checks:** app.html, sw.js, manifest.json and the entire lang/ tree SHA remained unchanged.
+- **Deployment:** GitHub Pages run [#52080704523](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52080704523) is in progress for commit 8ae193d9df710ecb9f1170e53ca482c00dc5df01.
+- **Live verification:** pending deployment success. Direct live-site inspection was not available during preflight; browser screenshot and responsive interaction review remain unverified.
+- **Operation status:** IN-PROGRESS — source work is complete; deployment/live check remains.
