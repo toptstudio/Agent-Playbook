@@ -49,7 +49,7 @@ Keep the two repository roles clear:
 - the playbook repository is the reusable operating system and policy source;
 - the destination project repository is the code/product repository the agent is authorized to inspect or modify.
 
-Never assume projects/video-frame-extractor/ is the selected project. A fork is not automatically configured for a different product, and this playbook does not guarantee that every assistant, model tier or account can access GitHub actions.
+Never assume backups/projects/video-frame-extractor/ is the selected project. A fork is not automatically configured for a different product, and this playbook does not guarantee that every assistant, model tier or account can access GitHub actions.
 
 ## 4. Verify the GitHub connection and adoption path
 
@@ -71,7 +71,7 @@ Before using any existing project context:
 - inspect the destination's current instructions and context before adapting or replacing them;
 - use project-specific information only when its repository identity and authorization are established.
 
-The public projects/video-frame-extractor/ material is a reference for that exact product, not default memory for an unknown user. The public backups/ folder contains instructions and blank templates only. Actual user-specific backups belong in a separate private destination selected and approved by that user. If identity, authorization or provenance is uncertain, do not load another project's private backup as a substitute.
+The public backups/projects/video-frame-extractor/ material is a reference for that exact product, not default memory for an unknown user. The public backups/ folder contains backup policy/templates plus explicitly public archived Video Frame Extractor files; it is not private storage. Actual user-specific backups belong in a separate private destination selected and approved by that user. If identity, authorization or provenance is uncertain, do not load another project's private backup as a substitute.
 
 ## 6. Continue with normal task execution
 

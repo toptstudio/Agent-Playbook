@@ -33,6 +33,12 @@ For every actionable finding, keep a concise technical record with:
 
 Use current first-party standards and maintained technical documentation for technical claims. Use independent usability research for interaction hypotheses. Visual galleries and competitor interfaces are inspiration, not proof. Never infer a universal rule from a single product or screenshot. When a low-confidence concern materially affects the user, keep investigating with safe checks rather than guessing or silently dismissing it.
 
+## Automated repair eligibility
+
+The runner sends only a fixed allowlist of deterministic checks to the coding agent: route HTTP failure, theme-state/native colour-scheme mismatch, missing required theme tokens, page-level horizontal overflow, duplicate IDs, broken in-page anchors, and deterministic theme-switch/persistence/parity failures. These findings are marked `confidence: high` and `disposition: eligible_for_scoped_repair`.
+
+All other findings remain `confidence: unverified` and `disposition: manual_review`, even when their severity is warning or error. This includes contrast estimates, overlap/clipping candidates, text-spacing override findings, missing accessible-name heuristics, landmark-count warnings, console/page exceptions, third-party failures and browser instrumentation errors. They must be reproduced and inspected before being turned into a repair task. A non-actionable error may still fail the audit; excluding it from automatic repair does not mean accepting it.
+
 ## Repair loop
 
 1. Run a baseline audit and preserve sanitized technical findings.

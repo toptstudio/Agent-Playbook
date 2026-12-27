@@ -48,6 +48,19 @@ APP_TOKENS = (
 )
 GUIDE_THEME_PAIRS = ("--page", "--surface", "--ink")
 APP_THEME_PAIRS = ("--bg", "--panel", "--ink")
+AUTO_REPAIR_CATEGORIES = frozenset({
+    # Deterministic checks that directly establish a broken page or theme contract.
+    "route_http_error",
+    "theme_state_mismatch",
+    "native_color_scheme_mismatch",
+    "incomplete_theme_tokens",
+    "horizontal_page_overflow",
+    "duplicate_ids",
+    "broken_in_page_anchors",
+    "theme_switch_or_persistence_failed",
+    "theme_restore_failed",
+    "theme_state_parity_failed",
+})
 
 LAYOUT_SCRIPT = r"""
 () => {
@@ -264,6 +277,10 @@ def slug(value: str) -> str:
 def finding(severity: str, category: str, route: str, width: int,
             theme: str, **details: Any) -> dict[str, Any]:
     value={"severity":severity,"category":category,"route":route,"viewport":width,"theme":theme}
+    if category in AUTO_REPAIR_CATEGORIES:
+        value.update({"confidence":"high","disposition":"eligible_for_scoped_repair"})
+    else:
+        value.update({"confidence":"unverified","disposition":"manual_review"})
     value.update(details)
     return value
 
@@ -500,9 +517,14 @@ def run_audit(base_url: str, paths: list[str], widths: list[int], themes: list[s
 
 
 def actionable_findings(report: dict[str, Any]) -> list[dict[str, Any]]:
-    ignored={"third_party_request_failed","third_party_http_error","gradient_contrast_manual_review"}
-    return [x for x in report["findings"] if x["severity"] in {"error","warning"}
-            and x["category"] not in ignored]
+    """Return only deterministic, high-confidence defects eligible for scoped repair."""
+    return [
+        item for item in report["findings"]
+        if item.get("severity") == "error"
+        and item.get("category") in AUTO_REPAIR_CATEGORIES
+        and item.get("confidence") == "high"
+        and item.get("disposition") == "eligible_for_scoped_repair"
+    ]
 
 
 def write_reports(report: dict[str, Any], outdir: Path) -> None:
@@ -571,7 +593,7 @@ def wait_for_agent_signal(path: Path, run_id: str, pass_number: int, timeout: in
                 signal=json.loads(path.read_text(encoding="utf-8"))
                 validate_signal_shape(signal,run_id,pass_number)
                 if not verify_playbook_commit(playbook_repo,signal["playbook_commit"]):
-                    raise ValueError("Central playbook commit is not verifiable on main.")
+                    raise ValueError("Central playbook commit is not reachable from the current AI default branch.")
                 return signal
             except (OSError,json.JSONDecodeError):
                 pass
@@ -646,7 +668,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--agent-timeout",type=int,default=1800)
     parser.add_argument("--poll-interval",type=float,default=2.0)
     parser.add_argument("--max-passes",type=int,default=3)
-    parser.add_argument("--playbook-repo",default="toptstudio/ToptStudio-Agent-Playbook")
+    parser.add_argument("--playbook-repo",default="toptstudio/Agent-Playbook")
     return parser.parse_args()
 
 

@@ -20,6 +20,11 @@ class UiAuditTests(unittest.TestCase):
             url,
             f"https://api.github.com/repos/toptstudio/Agent-Playbook/compare/{commit}...AI",
         )
+
+    def test_default_playbook_repository_is_current(self):
+        with patch("sys.argv", ["ui_audit.py", "--base-url", "http://127.0.0.1:8765"]):
+            args = ui_audit.parse_args()
+        self.assertEqual(args.playbook_repo, "toptstudio/Agent-Playbook")
     def test_safe_url_removes_query_and_fragment(self):
         self.assertEqual(ui_audit.safe_url("https://example.test/p?secret=x#section"),
                          "https://example.test/p")
@@ -58,6 +63,26 @@ class UiAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ui_audit.validate_signal_shape(dict(signal,playbook_fetched_back=False),"r1",2)
 
+    def test_only_high_confidence_deterministic_findings_are_actionable(self):
+        report = {"findings": [
+            ui_audit.finding("error", "duplicate_ids", "/", 390, "light"),
+            ui_audit.finding("warning", "interactive_overlap_candidate", "/", 390, "light"),
+            ui_audit.finding("warning", "text_contrast", "/", 390, "light"),
+            ui_audit.finding("warning", "text_spacing_override_horizontal_overflow", "/", 390, "light"),
+            ui_audit.finding("error", "interactive_control_clipped", "/", 390, "light"),
+            ui_audit.finding("error", "browser_audit_exception", "/", 390, "light"),
+            ui_audit.finding("warning", "third_party_http_error", "/", 390, "light"),
+            ui_audit.finding("warning", "duplicate_ids", "/", 390, "light"),
+        ]}
+        actionable = ui_audit.actionable_findings(report)
+        self.assertEqual([item["category"] for item in actionable], ["duplicate_ids"])
+        self.assertEqual(actionable[0]["confidence"], "high")
+        self.assertEqual(actionable[0]["disposition"], "eligible_for_scoped_repair")
+
+    def test_unverified_findings_are_marked_for_manual_review(self):
+        item = ui_audit.finding("warning", "interactive_overlap_candidate", "/", 390, "light")
+        self.assertEqual(item["confidence"], "unverified")
+        self.assertEqual(item["disposition"], "manual_review")
     def test_theme_palette_allows_shared_brand_colours(self):
         dark={"--page":"#101010","--surface":"#202020","--ink":"#ffffff","--accent":"#08f"}
         light={"--page":"#ffffff","--surface":"#f5f5f5","--ink":"#111111","--accent":"#08f"}

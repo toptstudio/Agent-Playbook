@@ -118,6 +118,28 @@ def check_central_checkout_refs(content: str, source: str) -> list[str]:
     return errors
 
 
+def check_central_audit_handshake(runner: str, signal_template: str) -> list[str]:
+    """Keep the UI repair handshake aligned with the current central repo and branch."""
+    errors = []
+    if LEGACY_CENTRAL_REPO_PATH.search(runner):
+        errors.append("UI audit runner still names the retired central repository.")
+    if 'default="toptstudio/Agent-Playbook"' not in runner:
+        errors.append("UI audit runner must default to toptstudio/Agent-Playbook.")
+    if "compare/{}...AI" not in runner:
+        errors.append("UI audit runner must verify commits against the AI default branch.")
+    stale_main = re.compile(
+        r"\b(?:central|playbook)\b.{0,100}\bmain\b|"
+        r"\bmain\b.{0,100}\b(?:central|playbook)\b",
+        re.IGNORECASE | re.DOTALL,
+    )
+    if stale_main.search(runner):
+        errors.append("UI audit runner contains a stale central-main reference.")
+    if stale_main.search(signal_template):
+        errors.append("UI audit signal template contains a stale central-main reference.")
+    if "central `AI`" not in signal_template or "current `AI` branch" not in signal_template:
+        errors.append("UI audit signal template must identify the central AI default branch.")
+    return errors
+
 def _inline_link_targets(line: str):
     """Yield inline Markdown destinations, including balanced URL parentheses."""
     line = re.sub(chr(96) + r"+.*?" + chr(96) + r"+", "", line)
@@ -206,6 +228,13 @@ def main() -> int:
             errors.extend(check_action_pins(path))
             errors.extend(check_central_checkout_refs(path.read_text(encoding="utf-8"), rel))
 
+    runner_path = ROOT / "backups/tools/video-frame-extractor/ui_audit.py"
+    signal_path = ROOT / "templates/UI-AUDIT-AGENT-SIGNAL.md"
+    if runner_path.is_file() and signal_path.is_file():
+        errors.extend(check_central_audit_handshake(
+            runner_path.read_text(encoding="utf-8"),
+            signal_path.read_text(encoding="utf-8"),
+        ))
     for doc in ROOT.rglob("*.md"):
         if ".git" in doc.parts:
             continue
