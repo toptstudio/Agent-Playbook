@@ -27,6 +27,10 @@ Include only verified durable facts: project purpose, real stack, important path
 
 Use decisions only for lasting choices. Use a handoff only while work remains unfinished. Do not create a separate work log by default.
 
-## Learning
+## Learning and autonomous playbook improvement
 
-Promote a lesson to docs/improvement-log.md only when it is verified, broadly reusable and expressed as a concise rule. Do not copy project implementation, run IDs, commit SHAs, raw conversations, secrets or one-off status into the playbook. Check links and commands after changing guidance.
+AI agents are authorized to improve this playbook when work reveals a verified, reusable gap or a better operating method. Do not wait for the user to dictate every documentation edit. First search existing rules and the improvement log; refine the canonical section instead of adding duplicate or competing instructions. Keep project-specific implementation details in that project's context, not in shared rules.
+
+Promote a lesson only when it is evidence-backed, broadly reusable and expressed as a concise rule. Update the relevant entry-point/context map and validation requirements when adding a canonical procedure. Run the playbook validator and relevant tests, inspect the diff, commit through the current SHA-safe process and fetch the saved files back. Never weaken the user-authority, permission, privacy, security or verification boundaries to make autonomous work easier.
+
+Do not copy project implementation, run IDs, commit SHAs, raw conversations, secrets or one-off status into the playbook. Check links and commands after changing guidance.

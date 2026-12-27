@@ -4,16 +4,17 @@ Purpose: canonical agent rules, project-specific context, reusable tools and rel
 
 ## Entry points
 
-- AGENTS.md: shared operating contract.
+- AGENTS.md: shared operating contract and standing autonomous-improvement authority.
 - CHATGPT.md: ChatGPT/GitHub workflow.
 - CLAUDE.md, GEMINI.md, .github/copilot-instructions.md: short agent adapters.
 
 ## Core procedures
 
 - docs/mandatory-repository-change-gate.md: temporary preflight before external repository writes.
+- docs/agent-autonomy-and-self-improvement.md: delegated autonomy, safe repository optimization and AI-led playbook updates.
 - docs/github-command-patterns.md: safe GitHub reads/writes, SHA-aware commits and fetch-back.
 - docs/agent-context-and-learning.md: concise context and durable decisions.
-- docs/ui-and-code-standards.md: frontend, accessibility and code quality.
+- docs/ui-and-code-standards.md: frontend, accessibility, deduplication and production optimization.
 - docs/automated-ui-audit-and-repair.md: browser screenshots and bounded agent repair.
 - docs/workflow-run-monitoring-and-cleanup.md: failure triage and safe cancellation cleanup.
 - docs/deployment-and-live-verification.md: exact-commit deployment and live-site checks.

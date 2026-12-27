@@ -50,6 +50,14 @@
 - Avoid unnecessary UI libraries, fonts, images, requests and dependencies. Reserve media dimensions to reduce layout shifts.
 - Generate minified production outputs only through a real build pipeline; never minify maintained source in place.
 
+## Autonomous cleanup and optimization
+
+When the user has authorized work in a repository, agents may independently apply focused, low-risk improvements discovered in the code they inspect. This includes removing verified duplicate logic/styles/markup, consolidating repeated behavior behind an existing shared abstraction, deleting code proven unreachable or unused, simplifying expensive operations, improving loading/performance and correcting clear accessibility or reliability defects. Do not refactor merely to reduce line count; measure duplication and preserve the project's established architecture.
+
+Treat minification as a build optimization, not a source-editing style. Use the repository's existing minifier/bundler to generate production outputs when its build/release process expects them. Keep maintained source readable, preserve source maps when configured, retain required licences/copyright banners and verify generated output against source. Do not add a minification dependency or commit generated artifacts when the project does not already use that workflow.
+
+For every optimization, inspect callers and side effects, preserve public APIs and user-visible behavior, run focused tests plus relevant regression checks, and compare output/size/performance where meaningful. If equivalence cannot be established, do not perform the optimization autonomously.
+
 ## SEO and static-site hygiene
 
 Preserve canonical URLs, page titles/descriptions, robots/sitemap directives, verification metadata, structured data and page-specific navigation. Check local links/assets. Keep TXT sitemap before XML sitemap where that is the project's established convention.

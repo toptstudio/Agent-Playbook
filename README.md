@@ -7,12 +7,14 @@ The canonical shared rules and reusable tools for AI-assisted work across Topt S
 1. Read AGENTS.md; ChatGPT can also use CHATGPT.md.
 2. Fetch the target's current branch, project context and relevant source.
 3. Before any external repository write, follow the mandatory repository change gate.
-4. Read only the engineering, UI, deployment or workflow procedure relevant to the task.
-5. Make focused changes, run applicable checks and fetch committed files back.
-6. Delete the temporary preflight Markdown after verification; use Git history and Actions for completed-change evidence.
+4. Follow the autonomous improvement authority for safe code and playbook improvements.
+5. Read only the engineering, UI, deployment or workflow procedure relevant to the task.
+6. Make focused changes, run applicable checks and fetch committed files back.
+7. Delete the temporary preflight Markdown after verification; use Git history and Actions for completed-change evidence.
 
 ## Core procedures
 
+- Autonomous agent authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
 - Context lifecycle: docs/agent-context-and-learning.md
 - GitHub execution: docs/github-command-patterns.md
 - UI and code standards: docs/ui-and-code-standards.md
