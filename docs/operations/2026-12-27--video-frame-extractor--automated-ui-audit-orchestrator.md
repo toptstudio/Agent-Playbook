@@ -1,13 +1,13 @@
 # Automated UI Audit and Repair Orchestrator
 
-- **Status:** PREFLIGHT-SAVED
+- **Status:** PREFLIGHT-EXPANDED
 - **Prepared:** 2026-12-27
 - **Target repository:** `toptstudio/Video-Frame-Extractor`
 - **Target branch:** `vf`
 - **Starting HEAD SHA:** `8ae193d9df710ecb9f1170e53ca482c00dc5df01`
 - **Target site/release:** `https://vf.toptstudio.xyz/`
-- **User-requested scope:** Add a repeatable, screenshot-based UI audit and bounded AI-assisted repair loop; require complete dark/light theme parity; inspect responsive layout, contrast, colors, overlap, clipping, navigation, browser errors and performance signals; wait for explicit AI-agent/playbook success signals before rerunning verification; keep technical artifacts free of raw user-message text.
-- **Explicit exclusions:** No raw prompt text in repository files, issue/PR comments, reports, telemetry or commit messages; no secrets; no broad rewrite of the frame-extraction engine, language packs or service worker unless a verified regression requires it.
+- **User-requested scope:** Add a repeatable, screenshot-based UI audit and bounded AI-assisted repair loop; require complete dark/light theme parity; inspect responsive layout, contrast, colors, overlap, clipping, navigation, browser errors and performance signals; wait for explicit AI-agent/playbook success signals before rerunning verification; review workflow failures from actual logs; safely remove only superseded cancelled workflow runs after matching current-head audit and deployment success; improve central agent-playbook efficiency by consolidating duplicate instructions; preserve readable source and use production minification only where the build pipeline supports separate outputs; keep all technical artifacts free of raw user-message text.
+- **Explicit exclusions:** No raw prompt text in repository files, issue/PR comments, reports, telemetry or commit messages; no secrets; no deletion of failed/successful/active workflow runs; no cancellation or deletion of the current/pending deployment; no in-place minification of readable source; no broad rewrite of the frame-extraction engine, language packs or service worker unless a verified regression requires it.
 
 ## Research and audit
 
@@ -69,3 +69,24 @@
 ## Central record commits
 - Preflight commit: pending.
 - Completion update commit: pending.
+
+
+## Scope expansion — workflow history monitoring and safe cleanup
+
+- This extension was made only after the earlier Pages deployment and 36-case browser audit completed successfully on the then-current HEAD.
+- Monitor only the project's own `vf` branch and the allowlisted `Responsive UI Audit` / `pages build and deployment` workflows.
+- Fetch and summarize actual logs from failed jobs; preserve failed run records so root causes remain inspectable.
+- Never delete queued, in-progress, pending-deployment, failed or successful runs. Never delete a run for the current deployed commit.
+- A cancellation becomes cleanup-eligible only when the current branch HEAD has both a successful Pages deployment and a successful responsive UI audit, and a later successful run of the same workflow supersedes it.
+- Cleanup is capped at three cancelled runs per monitor execution. If either current-head workflow is pending, in progress, missing or unsuccessful, cleanup must be a no-op.
+- Use the GitHub Actions token with Actions: write only in a trusted workflow on the repository's own default branch; do not execute untrusted pull-request code under `workflow_run`.
+- Preserve readable HTML/CSS/JS/Python source. There is no existing custom production minification build in this project; do not replace maintained source with minified text or add a duplicate build system solely to save whitespace.
+- No raw user instruction or prompt is to be sent to a monitor task or persisted in a report.
+
+## Scope-expansion preflight
+1. Add central workflow-monitoring guidance and shorten duplicate entry-point instructions to point to the canonical documents.
+2. Fix literal escaped newline sequences in central README and AI-CONTEXT indexes.
+3. Add a tested Python run monitor and least-privilege workflow on `vf`; keep cleanup guarded and capped.
+4. Correct the one known false-positive hero-gradient contrast sample in the audit runner without changing page appearance.
+5. Run dependency-free unit tests, current-head audit and Pages deployment; inspect the run report and screenshots.
+6. Fetch back all target and central files; update this same record, improvement log and context index with evidence and remaining limitations.
