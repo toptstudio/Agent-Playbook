@@ -133,3 +133,18 @@ For future improvements, add:
 **Reusable rule:** Keep workflow failure triage, release gates and deletion eligibility separate. Current-head UI audit plus Pages deployment are mandatory before cleanup. Failed and successful runs are never deletion candidates. Preserve logs and evidence, cap deletions, and distinguish system cancellations from code failures.
 
 **Limitations:** The browser audit reports six false-positive CTA contrast warnings due to sampling the wrong background for a gradient hero. Screenshot pixel sampling showed approximately 10.5:1 actual white-on-dark contrast. Some historical job-log downloads were unavailable through the Python monitor API path but were inspected separately via the Actions log view. No external LLM coding-agent executable is configured; the monitor is deterministic automation.
+
+
+## 2026-12-27 — Static asset architecture, source-derived icons and minimal network-aware UI
+
+**Area:** Reusable frontend architecture and product-interface quality.
+
+- Standardized a typed static asset layout: `assets/css/`, `assets/js/`, `assets/js/lang/` and `assets/icons/`, while preserving root route documents and the root service-worker scope contract.
+- Added a requirement to keep the root service-worker entry as a minimal loader when implementation code is placed under the JS asset directory, and to update its precache list and cache version atomically with asset moves.
+- Defined a no-duplicate-brand policy: when an SVG logo exists, derive required favicon, Apple touch and PWA raster/ICO formats from that exact artwork; validate file signatures and dimensions, update HTML/manifest/worker references together.
+- Clarified that source files stay readable; only use generated minification when there is an existing or explicitly designed build pipeline, and base optimization on measured duplication/network cost rather than file-size aesthetics.
+- Added a professional-minimal UI review: remove unsupported promo badges, duplicated FAQs/actions, misleading decorative empty states and redundant containers while preserving the primary workflow.
+- Added resilient network-state guidance: accessible, non-blocking offline/error status, request/load feedback, cached fallback awareness and recovery actions; do not confuse offline processing with remote network requirements.
+- Established Asia/Dhaka date rollover for ongoing operation Markdown files: rename the same active record when the user resumes on a new day, preserve its history, and do not duplicate completed records.
+
+**Reusable rule:** Asset relocation is a compatibility change, not a file shuffle. Update consumers, dynamic loaders, manifest and service worker together; verify each route, every derived icon and offline cache before deployment. Interface polish should remove friction and unsupported noise before adding more visual elements.
