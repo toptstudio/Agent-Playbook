@@ -57,6 +57,16 @@ RETIRED = (
     "templates/improvement-log-entry.md",
     "templates/project-adoption-checklist.md",
     "templates/WORK-LOG.md",
+    "projects/video-frame-extractor/AGENTS.md",
+    "projects/video-frame-extractor/AI-CONTEXT.md",
+    "tools/video-frame-extractor/README.md",
+    "tools/video-frame-extractor/diagnostics.py",
+    "tools/video-frame-extractor/requirements.txt",
+    "tools/video-frame-extractor/test_diagnostics.py",
+    "tools/video-frame-extractor/test_ui_audit.py",
+    "tools/video-frame-extractor/test_workflow_monitor.py",
+    "tools/video-frame-extractor/ui_audit.py",
+    "tools/video-frame-extractor/workflow_monitor.py",
 )
 WORKFLOWS = (
     ".github/workflows/verify-pages-live.yml",
