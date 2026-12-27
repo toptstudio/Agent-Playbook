@@ -36,6 +36,8 @@ Use mathematics to expose misalignment, inconsistent rhythm, clipping and weak h
 - WCAG 1.4.12 Text Spacing: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing
 - WCAG 1.4.11 Non-text Contrast: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast
 - WCAG 2.5.3 Label in Name: https://www.w3.org/WAI/WCAG22/Understanding/label-in-name
+- WAI-ARIA APG Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
+- MDN WAI-ARIA Basics: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/WAI-ARIA_basics
 - MDN prefers-reduced-motion: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
 - Apple Design Principles: https://developer.apple.com/design/human-interface-guidelines/design-principles
 - Apple Typography: https://developer.apple.com/design/human-interface-guidelines/typography
