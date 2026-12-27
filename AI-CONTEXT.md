@@ -1,6 +1,6 @@
 # AI Context — Topt Studio Agent Playbook
 
-> Last verified: 2026-12-27 against branch `main`; validation workflow run #1 passed. Re-fetch before relying on this snapshot.
+> Last verified: 2026-12-27 against branch main after central repository gate and UI research additions. Re-fetch before relying on this snapshot.
 
 ## Identity
 
@@ -20,8 +20,9 @@
 
 ## Structure
 
-- `docs/`: operating procedures, ChatGPT/Codex compatibility, context lifecycle, safe cross-repository editing, engineering standards and improvement log.
-- `templates/`: per-project context, local agent rules, session handoff, decisions, work-log and adoption templates.
+- `docs/`: operating procedures, ChatGPT/Codex compatibility, mandatory central repository change gate, research-based frontend engineering, context lifecycle, safe cross-repository editing, engineering standards and improvement log.
+- `docs/operations/`: dated preflight and completion records for work in other Topt Studio repositories.
+- `templates/`: per-project context, local agent rules, session handoff, decisions, work-log, adoption and central operation-record templates.
 - `scripts/verify_pages.py`: reusable exact-byte static Pages verifier; not suitable unchanged for build systems that transform output.
 - `scripts/validate_playbook.py`: dependency-free check for required files and local Markdown links.
 - `.github/workflows/verify-pages-live.yml`: reusable `workflow_call` verifier.

@@ -80,3 +80,17 @@
 - **Deployment:** GitHub Pages run [#52080704523](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52080704523) is in progress for commit 8ae193d9df710ecb9f1170e53ca482c00dc5df01.
 - **Live verification:** pending deployment success. Direct live-site inspection was not available during preflight; browser screenshot and responsive interaction review remain unverified.
 - **Operation status:** IN-PROGRESS — source work is complete; deployment/live check remains.
+
+## Final execution and deployment result
+
+- **Final target source commit:** [8ae193d9df710ecb9f1170e53ca482c00dc5df01](https://github.com/toptstudio/Video-Frame-Extractor/commit/8ae193d9df710ecb9f1170e53ca482c00dc5df01)
+- **Target changed paths:** index.html, privacy.html, site.css, site.js.
+- **Design architecture:** removed all inline refinement style blocks from both pages; both now use one shared site.css. Removed duplicated inline TOC scripts; both pages now load one site.js.
+- **Visible redesign:** task-first dark navy/amber hero, frame-strip preview, stronger typography and navigation, compact sticky TOC, clearer reading layout, refreshed FAQ/guide sections, coordinated policy heading, and high-contrast footer.
+- **Privacy changes:** clarified on-device video/frame handling, in-memory previews, localStorage theme/language preferences, service-worker Cache Storage, guide-only AdSense loading, possible Google advertising identifiers/cookies, external links/hosting and email contact.
+- **Static source verification:** fetched both HTML files and shared assets back; no duplicate IDs; no broken in-page anchors; exactly one main landmark per page; no inline style blocks remain; local CSS/JS references exist; CSS brace counts balanced; site.js parsed successfully.
+- **Preservation verification:** app.html SHA remains 81905d01b07edff7aab9f2eb652765b7d53a8e90; sw.js remains 80c7489ca6fc11fcea9a5b7f7819758165c838e0; manifest.json remains 22ce44789fcac0951c829cebc5f2c846741a8808; lang/ tree remains 273d61b4da768e29ff06ffbe06cca59a2eeea4c2.
+- **GitHub Pages deployment:** run [#52080704523](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52080704523) completed with conclusion SUCCESS; build, deploy and report-build-status jobs all completed successfully for the final target commit.
+- **Live-site attempts:** three cache-busted fetch attempts each for the homepage and privacy page were unavailable through the browser fetch service (internal fetch error). The fallback GitHub Pages URL was also unavailable. No HTTP response body was obtained, so CDN freshness is unverified.
+- **Visual browser QA:** not performed; there is no browser screenshot/rendering result in this run. Responsive rules and static layout structure were reviewed in source, not visually exercised.
+- **Final operation status:** PARTIALLY-COMPLETED — implementation, source verification and GitHub Pages deployment succeeded; independent live fetch and screenshot/interaction verification remain unconfirmed.

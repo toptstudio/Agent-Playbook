@@ -89,3 +89,20 @@ For future improvements, add:
 **Reusable rule:** Use recognized usability/accessibility guidance to shape the hierarchy, but preserve the product's own identity and task flow. Apply shared tokens to related pages, retain page-specific navigation/content, and verify IDs/anchors/scripts after a CSS-first redesign.
 
 **Limitation:** Static source checks are not a substitute for testing real responsive rendering, keyboard/touch interactions or the deployed CDN output. Do not describe this change as visually or live-site verified until those checks pass.
+
+## 2026-12-27 — VF homepage and privacy redesign: consolidated architecture and evidence-based disclosure
+
+**Area:** Video Frame Extractor guide and privacy frontend, branch vf.
+
+- Replaced the earlier appended-CSS-overrides approach with one shared stylesheet, site.css, consumed by index.html and privacy.html.
+- Extracted the duplicated navigation/TOC code into one shared site.js and added focus handoff to the selected section heading after TOC navigation.
+- Rebuilt the first-screen hierarchy around one primary tool action, a frame-sequence visual, clear device-local processing facts, and a more readable guide layout. The privacy page now shares the same design system but keeps policy-only navigation.
+- Rewrote privacy disclosures from direct code inspection: local video and generated frame handling, in-memory previews, localStorage preference keys vtf-theme and vtf-locale, service-worker Cache Storage, guide-page-only AdSense script, Google's advertising identifiers/cookies, external links/hosting and email contact.
+- Preserved app.html, sw.js, manifest.json and the language directory unchanged by Git blob/tree SHA.
+- Source commits: [1f08607](https://github.com/toptstudio/Video-Frame-Extractor/commit/1f08607c13fb7ab205165efc36c052cecc3c5f4c) and [8ae193d](https://github.com/toptstudio/Video-Frame-Extractor/commit/8ae193d9df710ecb9f1170e53ca482c00dc5df01).
+- Static verification found no duplicate IDs or broken in-page links; the shared JavaScript parsed, CSS brace counts balanced, shared assets were present and all target files fetched back.
+- GitHub Pages run [#52080704523](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52080704523) completed successfully. The browser fetch service could not retrieve the custom domain in three cache-busted attempts, and real screenshot/mobile interaction QA was unavailable.
+
+**Reusable rule:** Before redesign implementation, audit the existing cascade and scripts; replace stacked override layers with a shared source of truth when pages genuinely share a system. Privacy copy must be mapped to actual runtime code and third-party tags, not inferred from product marketing claims.
+
+**Limitations:** A successful Pages workflow is not proof of fresh CDN content. Static source validation does not replace browser rendering, keyboard/touch testing or a live fetch.
