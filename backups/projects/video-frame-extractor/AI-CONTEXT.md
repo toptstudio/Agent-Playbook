@@ -27,4 +27,4 @@ This context belongs only to toptstudio/Video-Frame-Extractor. It is a public pr
 - Never place user media or personal form values in audit output.
 
 ## Central tools
-Audit and monitor scripts, tests and requirements live in the central playbook under tools/video-frame-extractor/. Reusable workflows live in .github/workflows/reusable-vf-*.yml. Re-fetch the target repository and current workflows before relying on this context.
+Audit and monitor scripts, tests and requirements live in the central playbook under backups/tools/video-frame-extractor/. Reusable workflows live in .github/workflows/reusable-vf-*.yml. Re-fetch the target repository and current workflows before relying on this context.
