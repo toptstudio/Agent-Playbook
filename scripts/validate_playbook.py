@@ -48,6 +48,8 @@ RETIRED = (
 )
 LINK = re.compile(r"!??\[[^\]]*\]\(([^)]+)\)")
 FENCE = chr(96) * 3
+COMMIT_SHA = re.compile(r"\b[0-9a-f]{40}\b", re.IGNORECASE)
+ACTIONS_RUN_ID = re.compile(r"\b[0-9]{10,}\b")
 
 
 def local_targets(markdown: str):
@@ -86,6 +88,8 @@ def main() -> int:
         except UnicodeDecodeError:
             errors.append(f"Not UTF-8 Markdown: {source}")
             continue
+        if COMMIT_SHA.search(content) or ACTIONS_RUN_ID.search(content):
+            errors.append(f"Transient commit/run identifiers must not be stored in Markdown: {source}")
         for target in local_targets(content):
             resolved = (doc.parent / target).resolve()
             if not resolved.exists():
