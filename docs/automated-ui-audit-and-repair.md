@@ -8,6 +8,31 @@ Cover affected routes, supported themes, relevant interaction states and respons
 
 Check page/console errors, failed requests, HTTP errors, overflow/clipping, interactive overlaps, links/fragments, unique IDs, accessible names, focus, theme state and representative contrast pairs. Capture screenshots after layout/font stability. The runner applies WCAG text-spacing override values and flags resulting horizontal overflow or clipped text as candidates. Inspect screenshots before calling geometry or text-spacing findings defects. Gradients, opacity, images and pseudo-elements require manual review.
 
+## Finding confidence and disposition
+
+Track confidence separately from severity: a potentially severe issue can still be unverified, and a low-severity issue can be certain. Do not turn a scanner warning, aesthetic preference or unexplained visual difference directly into a code change.
+
+Use these evidence states:
+
+- **Confirmed defect — high confidence:** directly reproducible in the current product, demonstrably violates an applicable standard or intended product contract, or is proven by source plus a deterministic failing test. Fix automatically when the repair is scoped, reversible and within authority.
+- **Corroborated — medium/high confidence:** supported by more than one independent signal, such as a browser observation plus source inspection, or a reproducible finding plus an authoritative standard. Reproduce the exact state and check the proposed fix for regressions before changing it.
+- **Tentative — low confidence:** a single heuristic warning, unclear screenshot, one device observation, subjective visual discomfort or incomplete context. Do not label it a defect or alter the product yet. Inspect the actual DOM/computed style and source, reproduce at the same route/viewport/theme/input state, then consult current authoritative standards and independent technical or usability research. If evidence remains inconclusive, keep it as an open hypothesis or omit it.
+- **Intentional / accepted:** the behavior is supported by current product requirements, architecture, privacy, SEO or operational policy. Record why it is intentional; do not “fix” it to satisfy a generic heuristic.
+- **Blocked / requires authorization:** a proposed change would affect privacy, security, monetization, user data, production behavior, external services or another permission boundary. Do not make that change autonomously.
+- **Fixed / verified:** the correction is implemented and the same reproduction plus relevant regression checks now pass. A commit or tool success alone is not verification.
+
+Keep severity (impact/urgency), confidence (strength of evidence) and disposition (what to do) as separate fields. A single aggregate accessibility or Lighthouse score must not hide a detailed failing audit; inspect the issue-level evidence and affected node.
+
+For every actionable finding, keep a concise technical record with:
+- route and affected state (theme, viewport, input method and interaction state);
+- observed behavior and a repeatable reproduction;
+- source/code evidence and the applicable standard or research reference;
+- confidence and severity, assigned independently;
+- disposition: fix, investigate, accept as intentional or block pending authorization;
+- exact repair and the post-fix check that passed.
+
+Use current first-party standards and maintained technical documentation for technical claims. Use independent usability research for interaction hypotheses. Visual galleries and competitor interfaces are inspiration, not proof. Never infer a universal rule from a single product or screenshot. When a low-confidence concern materially affects the user, keep investigating with safe checks rather than guessing or silently dismissing it.
+
 ## Repair loop
 
 1. Run a baseline audit and preserve sanitized technical findings.
