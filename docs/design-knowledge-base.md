@@ -15,6 +15,7 @@ Use these as decision aids, not a template. Apply them in the context of the pro
 11. **Measure intentional geometry.** Check centering, symmetry and spacing against the correct parent while preserving optical balance; exact implementation checks live in docs/ui-and-code-standards.md.
 12. **Protect typographic clarity.** Keep role hierarchy, glyph spacing and responsive text readable; exact text-spacing resilience checks live in docs/ui-and-code-standards.md.
 13. **Compare adjacent colors.** Check text against its actual surface and meaningful boundaries against adjacent colors; exact contrast rules live in docs/ui-and-code-standards.md.
-14. **Learn from measured outcomes.** Record reusable lessons with the conditions, evidence and validation result. A screenshot preference or one-off visual choice is not a universal rule.
+14. **Learn from evidence, not anecdotes.** Record reusable lessons with conditions, source, confidence, severity, disposition and validation. Use the finding lifecycle in docs/automated-ui-audit-and-repair.md; a scanner flag or screenshot preference is not proof or a universal rule.
+15. **Separate color roles.** A bright brand color that works for a filled action may fail as small text or an outline on a light surface. Use distinct accent-fill, accent-text and control-boundary tokens where necessary, and test each against its immediate rendered neighbor; exact thresholds live in docs/ui-and-code-standards.md.
 
 Keep new lessons only when they are durable, evidence-backed and reusable. Merge semantically equivalent guidance and preserve conditions and contrary evidence.
