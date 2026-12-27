@@ -92,3 +92,12 @@ Before modifying any repository other than toptstudio/ToptStudio-Agent-Playbook:
 5. After target edits are committed and verified, return to the central repository and update the same operation record with the target commit, changed files, tests, deployment/live status and remaining issues. Commit and fetch back the completion record.
 
 If central repository access or write fails, do not silently bypass this gate. Explain the exact blocker and obtain an alternate workflow from the user. This is mandatory for all target repositories, not only VF.
+
+
+## 9. UI audit and message privacy
+
+For frontend changes, follow `docs/automated-ui-audit-and-repair.md` and the project-specific Playwright runner where present. Require complete dark/light theme parity, screenshot coverage across desktop/mobile widths, computed contrast checks, layout/overlap/clipping checks and browser/network error review. Treat geometry heuristics as candidates for screenshot review.
+
+Never persist raw user messages or raw prompts in source, docs, context, commit messages, agent task files, reports or telemetry. Store only a sanitized engineering brief and technical evidence.
+
+When an orchestrator uses an AI coding agent, wait for a fresh matching success signal that confirms the target worktree is ready and the central context commit has been fetched back. Only then start post-repair verification. Keep retries bounded and report missing browser/agent/signal capability honestly.
