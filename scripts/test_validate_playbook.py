@@ -5,10 +5,19 @@ from validate_playbook import (
     check_central_audit_handshake,
     check_central_checkout_refs,
     check_central_repo_urls,
+    check_readme_title,
 )
 
 
 class CentralRepositoryReferenceTests(unittest.TestCase):
+    def test_accepts_agent_playbook_product_title(self):
+        self.assertEqual(check_readme_title("# Agent Playbook\n\nShared agent core."), [])
+
+    def test_rejects_legacy_branch_to_ai_product_title(self):
+        errors = check_readme_title("# BRANCH TO AI\n\nShared agent core.")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("# Agent Playbook", errors[0])
+
     def test_accepts_current_audit_handshake_refs(self):
         runner = (
             'parser.add_argument("--playbook-repo", default="toptstudio/Agent-Playbook")\n'

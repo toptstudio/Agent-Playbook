@@ -57,19 +57,24 @@ class UiAuditTests(unittest.TestCase):
         )
 
     def test_signal_requires_matching_run_and_success_flags(self):
-        signal={"schema_version":1,"run_id":"r1","pass":2,"status":"success",
-            "playbook_updated":True,"playbook_fetched_back":True,
-            "target_context_updated":True,"target_worktree_ready":True,
-            "playbook_commit":"a"*40,"target_commit":None,"summary":"UI repaired."}
+        signal={"schema_version":2,"run_id":"r1","pass":2,"status":"success",
+            "playbook_reviewed":True,"playbook_fetched_back":True,
+            "repository_change_gate_completed":True,"target_context_reviewed":True,
+            "target_worktree_ready":True,"playbook_commit":"a"*40,
+            "target_commit":None,"summary":"UI repaired."}
         ui_audit.validate_signal_shape(signal,"r1",2)
+        self.assertNotIn("playbook_updated",signal)
         with self.assertRaises(ValueError):
             ui_audit.validate_signal_shape(signal,"r2",2)
         with self.assertRaises(ValueError):
             ui_audit.validate_signal_shape(dict(signal,playbook_fetched_back=False),"r1",2)
+        with self.assertRaises(ValueError):
+            ui_audit.validate_signal_shape(dict(signal,schema_version=1),"r1",2)
 
     def test_only_high_confidence_deterministic_findings_are_actionable(self):
         report = {"findings": [
             ui_audit.finding("error", "duplicate_ids", "/", 390, "light"),
+            ui_audit.finding("error", "theme_palette_not_distinct", "/", 390, "both"),
             ui_audit.finding("warning", "interactive_overlap_candidate", "/", 390, "light"),
             ui_audit.finding("warning", "text_contrast", "/", 390, "light"),
             ui_audit.finding("warning", "text_spacing_override_horizontal_overflow", "/", 390, "light"),
@@ -79,14 +84,32 @@ class UiAuditTests(unittest.TestCase):
             ui_audit.finding("warning", "duplicate_ids", "/", 390, "light"),
         ]}
         actionable = ui_audit.actionable_findings(report)
-        self.assertEqual([item["category"] for item in actionable], ["duplicate_ids"])
+        self.assertEqual(
+            [item["category"] for item in actionable],
+            ["duplicate_ids", "theme_palette_not_distinct"],
+        )
         self.assertEqual(actionable[0]["confidence"], "high")
         self.assertEqual(actionable[0]["disposition"], "eligible_for_scoped_repair")
+
+    def test_actionable_finding_keys_use_identity_not_total_count(self):
+        baseline = {"findings": [
+            ui_audit.finding("error", "duplicate_ids", "/", 390, "light", ids=["a", "b"]),
+            ui_audit.finding("error", "broken_in_page_anchors", "/", 390, "light", anchors=["missing"]),
+        ]}
+        after = {"findings": [
+            ui_audit.finding("error", "duplicate_ids", "/", 390, "light", ids=["a", "b"]),
+            ui_audit.finding("error", "route_http_error", "/privacy.html", 390, "light", status=500),
+        ]}
+        resolved = ui_audit.resolved_actionable_findings(baseline, after)
+        self.assertEqual([item["category"] for item in resolved], ["broken_in_page_anchors"])
+        self.assertEqual(len(ui_audit.actionable_findings(baseline)), len(ui_audit.actionable_findings(after)))
+        self.assertEqual(len(ui_audit.actionable_finding_keys(after) - ui_audit.actionable_finding_keys(baseline)), 1)
 
     def test_unverified_findings_are_marked_for_manual_review(self):
         item = ui_audit.finding("warning", "interactive_overlap_candidate", "/", 390, "light")
         self.assertEqual(item["confidence"], "unverified")
         self.assertEqual(item["disposition"], "manual_review")
+
     def test_theme_palette_allows_shared_brand_colours(self):
         dark={"--page":"#101010","--surface":"#202020","--ink":"#ffffff","--accent":"#08f"}
         light={"--page":"#ffffff","--surface":"#f5f5f5","--ink":"#111111","--accent":"#08f"}

@@ -60,6 +60,7 @@ AUTO_REPAIR_CATEGORIES = frozenset({
     "theme_switch_or_persistence_failed",
     "theme_restore_failed",
     "theme_state_parity_failed",
+    "theme_palette_not_distinct",
 })
 
 LAYOUT_SCRIPT = r"""
@@ -527,6 +528,33 @@ def actionable_findings(report: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+FINDING_IDENTITY_FIELDS = (
+    "category", "route", "viewport", "theme", "selector", "selectors",
+    "ids", "anchors", "status", "observed", "missing", "identical_tokens",
+)
+
+
+def actionable_finding_key(item: dict[str, Any]) -> str:
+    """Build a stable identity from fields that distinguish one confirmed defect."""
+    identity = {name: item[name] for name in FINDING_IDENTITY_FIELDS if name in item}
+    return json.dumps(identity, sort_keys=True, separators=(",", ":"))
+
+
+def actionable_finding_keys(report: dict[str, Any]) -> set[str]:
+    return {actionable_finding_key(item) for item in actionable_findings(report)}
+
+
+def resolved_actionable_findings(
+    before: dict[str, Any], after: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Count baseline defects absent after repair, not merely a difference in totals."""
+    remaining = actionable_finding_keys(after)
+    return [
+        item for item in actionable_findings(before)
+        if actionable_finding_key(item) not in remaining
+    ]
+
+
 def write_reports(report: dict[str, Any], outdir: Path) -> None:
     outdir.mkdir(parents=True,exist_ok=True)
     (outdir/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -552,20 +580,26 @@ def write_reports(report: dict[str, Any], outdir: Path) -> None:
 
 
 def validate_signal_shape(signal: dict[str, Any], run_id: str, pass_number: int) -> None:
-    required=("playbook_updated","playbook_fetched_back","target_context_updated","target_worktree_ready")
-    if signal.get("schema_version")!=1:raise ValueError("Unsupported agent signal schema.")
-    if signal.get("run_id")!=run_id or signal.get("pass")!=pass_number:
+    required = (
+        "playbook_reviewed", "playbook_fetched_back",
+        "repository_change_gate_completed", "target_context_reviewed",
+        "target_worktree_ready",
+    )
+    if signal.get("schema_version") != 2:
+        raise ValueError("Unsupported agent signal schema.")
+    if signal.get("run_id") != run_id or signal.get("pass") != pass_number:
         raise ValueError("Agent signal run/pass does not match the active audit.")
-    if signal.get("status")!="success":raise ValueError("Agent signal did not report success.")
+    if signal.get("status") != "success":
+        raise ValueError("Agent signal did not report success.")
     if any(signal.get(name) is not True for name in required):
-        raise ValueError("Agent signal is missing a required context or worktree success flag.")
-    if not re.fullmatch(r"[0-9a-fA-F]{40}",str(signal.get("playbook_commit",""))):
+        raise ValueError("Agent signal is missing a required review, gate or worktree flag.")
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", str(signal.get("playbook_commit", ""))):
         raise ValueError("Agent signal must include a full central playbook commit SHA.")
-    target=signal.get("target_commit")
-    if target is not None and not re.fullmatch(r"[0-9a-fA-F]{40}",str(target)):
+    target = signal.get("target_commit")
+    if target is not None and not re.fullmatch(r"[0-9a-fA-F]{40}", str(target)):
         raise ValueError("target_commit must be null or a full 40-character SHA.")
-    summary=str(signal.get("summary",""))
-    if len(summary)>500 or re.search(r"(?i)password|secret|token=|authorization:",summary):
+    summary = str(signal.get("summary", ""))
+    if len(summary) > 500 or re.search(r"(?i)password|secret|token=|authorization:", summary):
         raise ValueError("Agent signal summary is oversized or sensitive-looking.")
 
 
@@ -611,14 +645,18 @@ def make_agent_task(run_id: str, pass_number: int, root: Path,
         "repository_root":str(root),
         "sanitized_scope":"Repair verified UI audit findings while preserving working behavior.",
         "findings":actionable_findings(report),
-        "required_context_updates":{"central_playbook":True,"central_operation_record":True,
-            "target_ai_context":True,"fetch_back_central_commit":True},
+        "required_context_checks":{"central_playbook_reviewed":True,
+            "repository_change_gate_completed":True,"target_context_reviewed":True,
+            "central_default_branch_fetched_back":True},
         "success_signal":{"path":str(signal_path),"schema":"templates/UI-AUDIT-AGENT-SIGNAL.md",
-            "must_match_run_id_and_pass":True},
+            "schema_version":2,"must_match_run_id_and_pass":True},
         "constraints":["Do not persist or reproduce any incoming raw user message.",
             "Read current central and target instructions before editing.",
             "Make the smallest behavior-preserving correction; avoid unrelated rewrites.",
-            "Update and fetch back central context before writing the success signal.",
+            "Review the shared playbook, but update it only when a reusable lesson passes the canonical promotion gate; no change is required when none qualifies.",
+            "Review target context, but update it only when verified durable project facts or constraints changed.",
+            "Complete and close the external-repository preflight gate.",
+            "Fetch the central AI default branch back and report its current commit even when unchanged.",
             "Mark the worktree ready only after target changes and tests are complete.",
             "Do not claim visual verification without fresh browser screenshots."]}
 
@@ -705,12 +743,14 @@ def main() -> int:
         print("Baseline: {} errors, {} warnings, {} screenshots".format(
             current["error_count"],current["warning_count"],len(current["screenshots"])))
         if repair:
+            seen_states = {tuple(sorted(actionable_finding_keys(current)))}
             for pass_number in range(1,args.max_passes+1):
                 pending=actionable_findings(current)
                 if not pending:break
+                previous_keys=actionable_finding_keys(current)
                 print("Waiting for verified agent pass {} ({} findings).".format(pass_number,len(pending)))
                 signal=launch_and_wait(args,run_id,pass_number,root,current,run_dir)
-                print("Accepted central context signal for pass {}.".format(pass_number))
+                print("Accepted reviewed-context signal for pass {}.".format(pass_number))
                 current=run_audit(args.base_url,args.paths,args.widths,args.themes,args.height,
                     run_dir/"after-pass-{}".format(pass_number),"after-pass-{}".format(pass_number),
                     args.full_page)
@@ -721,8 +761,23 @@ def main() -> int:
                     encoding="utf-8")
                 print("After pass {}: {} errors, {} warnings, {} screenshots".format(
                     pass_number,current["error_count"],current["warning_count"],len(current["screenshots"])))
+                next_keys=actionable_finding_keys(current)
+                if next_keys == previous_keys:
+                    print("No actionable finding changed; stopping repair retries.")
+                    break
+                state=tuple(sorted(next_keys))
+                if state in seen_states:
+                    print("An earlier actionable finding state repeated; stopping repair retries.")
+                    break
+                seen_states.add(state)
+        baseline_keys=actionable_finding_keys(baseline)
+        final_keys=actionable_finding_keys(current)
+        resolved=resolved_actionable_findings(baseline,current)
         summary={"run_id":run_id,"repair_enabled":repair,"baseline":baseline,"final":current,
-            "resolved_actionable_count":max(0,len(actionable_findings(baseline))-len(actionable_findings(current)))}
+            "resolved_actionable_count":len(resolved),
+            "remaining_actionable_count":len(final_keys),
+            "new_actionable_count":len(final_keys-baseline_keys),
+            "resolved_actionable_findings":resolved}
         (run_dir/"summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n",
                                             encoding="utf-8")
         if current["error_count"]:return 1

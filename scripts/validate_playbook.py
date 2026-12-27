@@ -93,6 +93,14 @@ CENTRAL_REPO_CHECKOUT = re.compile(
 )
 
 
+def check_readme_title(markdown: str) -> list[str]:
+    """Protect the public product name from accidental rebranding."""
+    first = next((line.strip() for line in markdown.splitlines() if line.strip()), "")
+    if first != "# Agent Playbook":
+        return ["README.md must use the product title '# Agent Playbook'."]
+    return []
+
+
 def check_central_repo_urls(markdown: str, source: str) -> list[str]:
     """Reject stale central repository names and default-branch links."""
     errors = []
@@ -222,6 +230,10 @@ def main() -> int:
     for rel in RETIRED:
         if (ROOT / rel).exists():
             errors.append(f"Retired or temporary file remains: {rel}")
+
+    readme_path = ROOT / "README.md"
+    if readme_path.is_file():
+        errors.extend(check_readme_title(readme_path.read_text(encoding="utf-8")))
 
     for rel in WORKFLOWS:
         path = ROOT / rel

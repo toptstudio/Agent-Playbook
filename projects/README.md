@@ -1,13 +1,9 @@
-# Project Context References
+# Project Sidecar Boundary
 
-This folder is an index for project-context boundaries; project-specific facts belong in the exact target repository.
+This directory contains a boundary index, not a shared store of user-specific project memory.
 
-The former Video Frame Extractor reference is preserved as a public archive at [backups/projects/video-frame-extractor/](../backups/projects/video-frame-extractor/). It applies only to the verified Topt Studio repository toptstudio/Video-Frame-Extractor, or when the user explicitly requests an adaptation. It is not general memory and must not be used as fallback context for another project or user.
+Each identified target repository owns its own project sidecars: `AGENTS.md` for project-specific instructions and invariants, `AI-CONTEXT.md` for verified project facts, and a decision record for durable product/architecture choices. Start from the reusable formats in [templates/](../templates/) and keep completed sidecars in the target repository.
 
-For a different project:
-1. Resolve the exact repository and project from the current user's request.
-2. Verify the connected account, repository owner/relationship, visibility and permission.
-3. Read that project's own instructions and context only after its identity and authorization are established.
-4. Keep its facts and decisions in its own repository. User-private backups belong only in a separately verified private destination described in backups/README.md.
+The former Video Frame Extractor context remains in the [public archive](../backups/projects/video-frame-extractor/) for that exact repository only. It is not default adopter context.
 
-Never use another project's folder as emergency substitute memory. If identity or provenance is uncertain, leave the context unloaded and ask.
+[Context and Knowledge Governance](../docs/agent-context-and-learning.md) defines ownership, authorization, provenance, privacy and backup/restore rules.

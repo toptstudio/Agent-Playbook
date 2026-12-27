@@ -35,7 +35,7 @@ Use current first-party standards and maintained technical documentation for tec
 
 ## Automated repair eligibility
 
-The runner sends only a fixed allowlist of deterministic checks to the coding agent: route HTTP failure, theme-state/native colour-scheme mismatch, missing required theme tokens, page-level horizontal overflow, duplicate IDs, broken in-page anchors, and deterministic theme-switch/persistence/parity failures. These findings are marked `confidence: high` and `disposition: eligible_for_scoped_repair`.
+The runner sends only a fixed allowlist of deterministic checks to the coding agent: route HTTP failure, theme-state/native colour-scheme mismatch, missing required theme tokens, page-level horizontal overflow, duplicate IDs, broken in-page anchors, deterministic theme-switch/persistence/parity failures and a completely identical core light/dark palette. These findings are marked `confidence: high` and `disposition: eligible_for_scoped_repair`.
 
 All other findings remain `confidence: unverified` and `disposition: manual_review`, even when their severity is warning or error. This includes contrast estimates, overlap/clipping candidates, text-spacing override findings, missing accessible-name heuristics, landmark-count warnings, console/page exceptions, third-party failures and browser instrumentation errors. They must be reproduced and inspected before being turned into a repair task. A non-actionable error may still fail the audit; excluding it from automatic repair does not mean accepting it.
 
@@ -43,11 +43,11 @@ All other findings remain `confidence: unverified` and `disposition: manual_revi
 
 1. Run a baseline audit and preserve sanitized technical findings.
 2. Give the configured agent only a minimized technical brief, affected paths and validated findings; never persist raw user prompts/media or private form values.
-3. Require a new run/pass-matched success signal from templates/UI-AUDIT-AGENT-SIGNAL.md. Verify all required flags and that the reported central playbook commit is reachable from the current default branch (currently AI).
-4. Wait until the agent has stopped editing. Then rerun browser checks and inspect screenshots.
-5. Use a small retry cap (default three); stop on timeout or unresolved failure.
+3. Require a schema-v2, run/pass-matched signal from templates/UI-AUDIT-AGENT-SIGNAL.md. It must confirm that the shared playbook and target context were reviewed, the external-repository change gate was completed, and the target worktree is ready. The playbook may remain unchanged when no generalizable lesson passes its promotion gate.
+4. Verify that the reported central playbook commit is reachable from the current default branch (currently AI). Wait until the agent has stopped editing, then rerun browser checks and inspect screenshots.
+5. Use a small retry cap (default three). Stop when no actionable finding changes, a previous finding state repeats, the agent times out or the remaining work is unresolved.
 
-A process exit is not success. A signal from another run/pass is invalid. Do not run post-repair verification against a worktree still being edited.
+A process exit is not success. A signal from another run/pass or an older schema is invalid. Do not run post-repair verification against a worktree still being edited. Resolved findings are matched by identity, not by subtracting aggregate counts.
 
 ## Privacy and reporting
 
