@@ -3,23 +3,23 @@
 - Target repository: toptstudio/Video-Frame-Extractor
 - Target branch: vf
 - Prepared: 2026-12-27
-- Authorized scope: Repair and redesign the homepage and privacy page; inspect and fix related shared site CSS/JS, service-worker/privacy disclosures, and existing code/Markdown only where a concrete defect is verified.
-- Explicit exclusions: app.html (do not read for editing, modify, or include in browser audit); no new permanent agent/playbook/report files, no unrelated product logic or translation rewrites.
+- Authorized scope: Find and repair issues in the homepage/privacy “On this page” section navigation, its shared CSS/JavaScript, and any directly related temporary audit tooling/Markdown disclosures.
+- Explicit exclusions: app.html (do not edit or include in browser audit); no media uploads, no base64 payloads, no permanent audit workflow/report or unnecessary repository documentation; preserve translations, app behavior, routes and service-worker constraints.
 
 ## Verified constraints
-- The current target branch is vf at the fetched HEAD; the connected GitHub account has push permission.
-- Static site architecture: HTML, shared assets/css/site.css and assets/js/site.js; no project build manifest was present in the recursive tree.
-- Keep the existing Video Frame Extractor purpose, Topt Studio brand mark, app.html route, canonical URLs, sitemap order, theme preference, local processing claims and app-only service-worker registration/cache boundary.
-- Existing CSS uses light/dark custom properties. Current source has a mobile header rule that hides all primary nav links and light-theme accent/focus colors with measured contrast below WCAG AA expectations.
-- The privacy page describes a wider offline cache than the current app-only worker actually preloads.
+- Target branch vf is currently at the fetched head; connected account has push permission.
+- Both index.html and privacy.html use a shared navigation with horizontal overflow at mobile breakpoints and a shared script to track the active section, update history, scroll to headings and move keyboard focus.
+- Existing mobile TOC links are small; the active item is horizontally auto-scrolled, but there is no clear cue that the strip can be swiped. Current section detection initially marks the first section active even before it reaches the reading position.
+- The current temporary audit workflow is diagnostic-only and must be removed when verified. The prior audit showed browser page snapshots without errors on the tested route/theme/viewport matrix, but did not exercise TOC overflow, anchor navigation/back-forward behavior or menu pointer-event propagation.
+- Keep theme persistence (vtf-theme), normal anchor URLs, sticky header offsets, reduced-motion preferences, page-specific TOC labels and privacy copy unchanged unless a tested correction requires otherwise.
 
 ## Plan
-1. Finish source, asset-reference, Markdown and JavaScript syntax inspection; use current design/accessibility guidance as evidence.
-2. Redesign index.html and privacy.html together with shared CSS/JS, restore accessible mobile navigation, correct contrast and privacy/cache disclosures, and make only narrowly justified supporting-file repairs.
-3. Validate paths, anchors, syntax, color ratios, locale scripts, and responsive UI in the central browser audit where the runner can be invoked; fetch all committed files back and verify app.html is unchanged.
+1. Inspect latest markup, computed style and script behavior on both pages; verify 320–1440 px and keyboard/touch interactions against WCAG/WAI/MDN guidance.
+2. Improve the entire TOC component: semantic section-link list, responsive discoverability, readable sizing, sticky/focus offsets, and reliable active-section/history/focus behavior. Correct any proven shared mobile-nav event defect if needed for the TOC to be reachable.
+3. Run targeted real-browser interaction tests and the full public-pages dual-theme responsive audit, then remove the temporary workflow and fetch all final files back.
 
 ## Verification required
-- Confirm all links, local asset paths, heading/landmark structure and fragment IDs.
-- Run JavaScript syntax checks for site/service-worker and all locale files; validate JSON/XML and Markdown links where feasible.
-- Test light/dark pages at 320, 360, 390, 768, 1024 and 1440 CSS px, inspect browser errors and screenshots if the central runner can be invoked.
-- Verify the final branch head and file hashes; compare app.html to the preflight blob SHA.
+- Validate IDs/anchors, duplicate IDs, local assets, site.js and sw.js syntax, all 57 locale scripts, manifest JSON, sitemap XML/SVG and README links.
+- Test both public pages at 320, 360, 390, 768, 1024 and 1440 px in light and dark themes; inspect screenshots and errors.
+- Explicitly test TOC touch/rail overflow, keyboard access, focus visibility under sticky header/TOC, section active state, direct hashes, browser back/forward, and mobile primary-menu clicks.
+- Confirm final branch head, intended paths, removal of temporary workflow and unchanged app.html blob SHA.
