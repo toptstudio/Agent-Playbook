@@ -12,7 +12,7 @@
 ## Research and audit
 
 - Sources reviewed: central AGENTS.md, AI-CONTEXT.md, docs/mandatory-repository-change-gate.md, docs/agent-context-and-learning.md, docs/github-command-patterns.md, docs/ui-and-code-standards.md, docs/automated-ui-audit-and-repair.md, docs/deployment-and-live-verification.md, docs/other-repository-editing.md, and the operation-record template.
-- Verified current state at target HEAD: the guide/privacy pages use root-level site.css and site.js; app.html contains approximately 18.4 KB of inline CSS and 32.7 KB of inline application JavaScript; 56 language scripts live under root lang/; icon.svg is the existing VF brand source; manifest.json currently references only the SVG; sw.js is registered from the site root and owns the root-scope offline shell.
+- Verified current state at target HEAD: the guide/privacy pages use root-level site.css and site.js; app.html contains approximately 18.4 KB of inline CSS and 32.7 KB of inline application JavaScript; 57 language scripts live under root lang/; icon.svg is the existing VF brand source; manifest.json currently references only the SVG; sw.js is registered from the site root and owns the root-scope offline shell.
 - Important preservation constraint: keep a root service-worker entry file so the registered worker retains site-wide scope on static Pages hosting; move its implementation into the dedicated JS folder and keep the root file as a minimal loader.
 - Risks/assumptions to verify: all language requests and cached language paths must move together; app theme initialization order must not cause a flash or change saved preference; all three HTML pages must resolve the icon family and CSS/JS references; generated raster icons must visually reuse the exact existing SVG artwork.
 
@@ -29,7 +29,7 @@
 ## Behavior to preserve
 
 - Browser-local video processing and all extraction/download behavior.
-- All 56 translation payloads, dynamic language loading, RTL behavior and the vtf-locale preference.
+- All 57 translation payloads, dynamic language loading, RTL behavior and the vtf-locale preference.
 - vtf-theme persistence, light/dark state, page copy, navigation, metadata, canonical URLs and accessibility semantics.
 - Offline service-worker scope and cache behavior, with a version bump and updated asset shell.
 - Existing SVG brand identity; raster files are derived formats of that exact artwork.
