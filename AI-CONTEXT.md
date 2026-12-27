@@ -24,7 +24,9 @@
 - `docs/operations/`: dated preflight and completion records for work in other Topt Studio repositories.
 - `templates/`: per-project context, local agent rules, session handoff, decisions, work-log, adoption and central operation-record templates.
 - `scripts/verify_pages.py`: reusable exact-byte static Pages verifier; not suitable unchanged for build systems that transform output.
-- `docs/automated-ui-audit-and-repair.md`: two-theme, Playwright screenshot, signal-gated AI repair and verification contract.\n- `templates/UI-AUDIT-AGENT-SIGNAL.md`: run-specific JSON success-signal requirements.
+- `docs/automated-ui-audit-and-repair.md`: two-theme, Playwright screenshot, signal-gated AI repair and verification contract.
+- `templates/UI-AUDIT-AGENT-SIGNAL.md`: run-specific JSON success-signal requirements.
+- `docs/workflow-run-monitoring-and-cleanup.md`: failure-log triage and safe, deployment-gated cleanup of superseded cancellations.
 - `docs/workflow-run-monitoring-and-cleanup.md`: failure-log review, workflow state guards and capped stale-cancellation cleanup.
 - `scripts/validate_playbook.py`: dependency-free check for required files and local Markdown links.
 - `.github/workflows/verify-pages-live.yml`: reusable `workflow_call` verifier.
