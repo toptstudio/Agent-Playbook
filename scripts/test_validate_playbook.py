@@ -26,7 +26,7 @@ class CentralRepositoryReferenceTests(unittest.TestCase):
         )
         signal = "commit fetched from central `main` and reachable from the current `main` branch"
         errors = check_central_audit_handshake(runner, signal)
-        self.assertEqual(len(errors), 5)
+        self.assertEqual(len(errors), 6)
 
     def test_rejects_pre_rename_repository_path(self):
         markdown = "https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md"
