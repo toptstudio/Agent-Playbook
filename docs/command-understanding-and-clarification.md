@@ -54,6 +54,6 @@ Do not ask merely because grammar is imperfect, a typo is obvious, a normal pref
 
 For an ambiguous high-impact action, pause that action. Continue safe, independent inspection or preparation where useful, without treating it as permission to perform the blocked action. Never invent certainty.
 
-## Privacy
+## Context and privacy
 
-Do not store raw prompts, private conversation text or personal data in repository files. Retain only a durable, generalized rule or project decision when it is genuinely reusable.
+Use docs/agent-context-and-learning.md for the canonical data classification, provenance, retention and backup rules. Do not duplicate those rules here.

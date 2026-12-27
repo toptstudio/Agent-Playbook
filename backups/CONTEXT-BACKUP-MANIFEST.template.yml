@@ -1,0 +1,42 @@
+schema_version: 1
+backup_kind: project-context
+created_at_utc: ""
+project:
+  slug: ""
+  display_name: ""
+source:
+  repository: ""
+  branch: ""
+  commit: ""
+destination:
+  repository: ""
+  visibility: private
+  owner_github_login: ""
+  authorized_account_login: ""
+  authorized_relationship: "" # owner, collaborator, organization-member, or explicitly delegated
+authorization:
+  user_selected_this_source: false
+  user_approved_backup: false
+  verified_repository_permission: false
+contents:
+  - path: ""
+    sha256: ""
+excluded:
+  - secrets
+  - credentials
+  - cookies
+  - raw-chat-transcripts
+  - raw-prompts
+  - personal-data
+  - private-media
+  - unrelated-source-files
+restore:
+  requires_identity_and_permission_recheck: true
+  requires_project_identity_match: true
+  requires_user_approval: true
+  overwrite_without_reconciliation: false
+independent_copy:
+  offline_copy_verified: false
+  encrypted_copy_verified: false
+  restore_tested_at_utc: ""
+notes: ""

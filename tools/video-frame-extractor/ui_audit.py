@@ -548,8 +548,8 @@ def validate_signal_shape(signal: dict[str, Any], run_id: str, pass_number: int)
 
 
 def verify_playbook_commit(repo: str, commit: str, timeout: int = 15) -> bool:
-    """Verify the commit is reachable from the central repository's main branch."""
-    url="https://api.github.com/repos/{}/compare/{}...main".format(quote(repo,safe="/"),commit)
+    """Verify the commit is reachable from the central repository's AI branch."""
+    url="https://api.github.com/repos/{}/compare/{}...AI".format(quote(repo,safe="/"),commit)
     headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
     token=os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token:headers["Authorization"]="Bearer "+token

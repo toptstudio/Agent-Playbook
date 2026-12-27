@@ -10,6 +10,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "README.md", "AGENTS.md", "CHATGPT.md", "AI-CONTEXT.md",
+    "backups/README.md", "backups/CONTEXT-BACKUP-MANIFEST.template.yml",
+    "projects/README.md",
     "docs/first-session-onboarding-and-repository-adoption.md",
     "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
     ".github/workflows/verify-pages-live.yml",
@@ -67,17 +69,43 @@ FENCE_START = re.compile(r"^\s{0,3}(\x60{3,}|~{3,})")
 ACTION_LINE = re.compile(r"^\s*uses:\s*([^\s#]+)")
 COMMIT_SHA = re.compile(r"\b[0-9a-f]{40}\b", re.IGNORECASE)
 ACTIONS_RUN_ID = re.compile(r"\b[0-9]{10,}\b")
-LEGACY_CENTRAL_REPO_URL = re.compile(
-    r"https://github\.com/toptstudio/ToptStudio-Agent-Playbook(?:/|\b)",
+LEGACY_CENTRAL_REPO_PATH = re.compile(
+    r"toptstudio/ToptStudio-Agent-Playbook(?:/|\b)",
+    re.IGNORECASE,
+)
+LEGACY_CENTRAL_BRANCH_URL = re.compile(
+    r"https://github\.com/toptstudio/Agent-Playbook/(?:blob|tree)/main(?:/|\b)",
+    re.IGNORECASE,
+)
+CENTRAL_REPO_CHECKOUT = re.compile(
+    r"repository:\s*toptstudio/Agent-Playbook\s*\n\s*ref:\s*([^\s#]+)",
     re.IGNORECASE,
 )
 
 
 def check_central_repo_urls(markdown: str, source: str) -> list[str]:
-    """Reject links to the pre-rename central repository path."""
-    if LEGACY_CENTRAL_REPO_URL.search(markdown):
-        return [f"Stale central playbook URL in {source}; use toptstudio/Agent-Playbook."]
-    return []
+    """Reject stale central repository names and default-branch links."""
+    errors = []
+    if LEGACY_CENTRAL_REPO_PATH.search(markdown):
+        errors.append(f"Stale central repository name in {source}; use toptstudio/Agent-Playbook.")
+    if LEGACY_CENTRAL_BRANCH_URL.search(markdown):
+        errors.append(f"Stale central branch URL in {source}; use the AI branch.")
+    return errors
+
+
+def check_central_checkout_refs(content: str, source: str) -> list[str]:
+    """Ensure reusable workflows fetch the current central repository/default branch."""
+    errors = []
+    if LEGACY_CENTRAL_REPO_PATH.search(content):
+        errors.append(f"Stale central repository name in {source}; use toptstudio/Agent-Playbook.")
+    for match in CENTRAL_REPO_CHECKOUT.finditer(content):
+        if match.group(1) != "AI":
+            errors.append(f"Central checkout in {source} must use the AI default branch, not {match.group(1)}.")
+    if source == ".github/workflows/playbook-validation.yml" and re.search(
+        r"branches:\s*\[main\]", content
+    ):
+        errors.append("Playbook validation workflow must run on the AI default branch.")
+    return errors
 
 
 def _inline_link_targets(line: str):
@@ -166,6 +194,7 @@ def main() -> int:
         path = ROOT / rel
         if path.is_file():
             errors.extend(check_action_pins(path))
+            errors.extend(check_central_checkout_refs(path.read_text(encoding="utf-8"), rel))
 
     for doc in ROOT.rglob("*.md"):
         if ".git" in doc.parts:

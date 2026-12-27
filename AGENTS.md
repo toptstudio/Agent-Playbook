@@ -1,37 +1,25 @@
-# Topt Studio AI Agent Playbook
+# BRANCH TO AI — Agent Entry Rules
 
-Canonical operating rules for authorized work in repositories that adopt this playbook. Keep project-specific facts in the target repository or its projects/<slug>/ entry.
+This repository is the shared, public operating core. Project-specific facts belong in the exact target repository or its explicitly scoped project folder; user-specific memory and private backups never belong in this public repository.
 
-## First-session initialization
+## First adoption
 
-When this playbook is first adopted in an AI workspace, or no verified onboarding record exists for the current playbook revision, complete docs/first-session-onboarding-and-repository-adoption.md before project work. Read every canonical rule document and reusable template in full, then summarize the operating rules and identify the target project. Do not assume a fresh chat has loaded this repository. Reuse a valid onboarding record and read only changed rules on later sessions.
+When this playbook is first adopted, or no valid onboarding record exists for the current playbook revision, complete docs/first-session-onboarding-and-repository-adoption.md before project work. Read the full required policy/template set, summarize the operational rules, then identify the user's exact project. A new chat does not prove this repository was loaded.
 
-## Task entry
+## Every task
 
-1. Interpret the complete latest request using docs/command-understanding-and-clarification.md; resolve target, outcome, scope, exclusions and acceptance checks.
-2. Resolve the exact target. Read its agent entry point, project context and relevant current source before editing.
-3. Read only the central procedures needed for this task. AI-CONTEXT.md is the procedure index. Complete the mandatory repository change gate before writing to another Topt Studio repository.
-4. Follow docs/command-execution-and-verification.md to establish authority, discover the correct capability, plan and execute the work, handle failures and independently verify the outcome.
-5. Follow the latest user instruction and current source; do not revive superseded decisions.
+1. Interpret the complete latest request using docs/command-understanding-and-clarification.md.
+2. Resolve the exact target and inspect its current agent instructions, verified context, metadata, branch and relevant source.
+3. Load only task-relevant procedures from AI-CONTEXT.md.
+4. Establish authority and execute using docs/command-execution-and-verification.md; use specialized repository, UI, deployment or workflow procedures where applicable.
+5. Preserve current user scope, target constraints and unrelated work. Skip a requested change when inspection proves it is already complete or unnecessary; report the evidence instead of making a no-op edit.
 
-## Authority and precedence
+## Authority and safety
 
-Latest explicit user scope and exclusions → target security/repository instructions → current source and verified project context → relevant central standards → temporary handoff → old chat or memory.
+The user's latest explicit scope and exclusions take precedence over old chat assumptions or memory, subject to applicable safety and repository policy. Connected permissions are not, by themselves, authorization. Never assume repository ownership, import another user's project memory, bypass access controls, force-push, expose secrets or perform unapproved high-impact actions.
 
-The user delegates scoped authority for safe, relevant, evidence-backed improvements during authorized work. Agents may fix clear defects, remove proven duplication, simplify maintainable code, improve tests and retain reusable lessons without asking about every routine decision. This is not ownership or permission to expand scope, impersonate the user or override actual permissions.
+For identity/provenance, context placement, backups, retention and shared-knowledge promotion, follow docs/agent-context-and-learning.md. That document is the single source of truth for data governance.
 
-## Change safety
+## Quality and verification
 
-Before writing to another Topt Studio repository, complete docs/mandatory-repository-change-gate.md. Verify repository, branch, access and current HEAD. Preserve concurrent work; never force-push or bypass protection. Destructive, production-impacting, permission, secret, privacy or security changes require explicit authorization.
-
-## Quality
-
-Inspect callers, data flow, dynamic references, dependencies and tests before editing. Preserve public interfaces, URLs, formats, accessibility and working behavior. Prefer existing tools; remove duplicates only when equivalence is proven. Keep source readable; minify only production output through the existing build pipeline. Test meaningful changes, independently verify saved results and fetch committed files back.
-
-For frontend work, follow docs/ui-and-code-standards.md and the UI audit procedure. For design research, use the canonical research procedure and knowledge base.
-
-## Privacy and reporting
-
-Never persist raw prompts, personal data, private media, secrets, tokens, cookies or private URLs. Keep context durable and minimal; Git history and Actions are the record of completed work.
-
-Report only observed results. Distinguish code commit, tests, browser review, deployment and public-site verification.
+Preserve existing behavior, public interfaces, URLs, formats, accessibility, privacy and security. Make the smallest complete evidence-backed change. Fetch committed files back and run relevant checks. Distinguish saved, tested, browser-reviewed, deployed and freshly live-verified outcomes. Report only observed evidence.

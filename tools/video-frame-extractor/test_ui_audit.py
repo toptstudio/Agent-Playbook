@@ -1,10 +1,25 @@
 #!/usr/bin/env python3
 """Dependency-free tests for the UI audit helper functions."""
+import json
 import unittest
+from unittest.mock import MagicMock, patch
+
 import ui_audit
 
 
 class UiAuditTests(unittest.TestCase):
+    def test_playbook_commit_is_checked_against_ai_default_branch(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = json.dumps({"status": "ahead"}).encode("utf-8")
+        commit = "a" * 40
+        with patch.object(ui_audit, "urlopen", return_value=response) as request:
+            self.assertTrue(ui_audit.verify_playbook_commit("toptstudio/Agent-Playbook", commit))
+        url = request.call_args.args[0].full_url
+        self.assertEqual(
+            url,
+            f"https://api.github.com/repos/toptstudio/Agent-Playbook/compare/{commit}...AI",
+        )
     def test_safe_url_removes_query_and_fragment(self):
         self.assertEqual(ui_audit.safe_url("https://example.test/p?secret=x#section"),
                          "https://example.test/p")

@@ -1,9 +1,7 @@
 # Project Agent Instructions
 
-Keep this file project-specific; shared rules live in the central playbook.
+Keep this file specific to the target project. Do not duplicate the central playbook.
 
-When the playbook is first adopted in an AI workspace or no verified onboarding record exists, complete the central docs/first-session-onboarding-and-repository-adoption.md in full before project work. Do not assume a fresh chat has loaded the rules.
+At first adoption, or without a valid onboarding record, complete the central docs/first-session-onboarding-and-repository-adoption.md. For every task, follow the central AGENTS.md and the target repository's verified AI-CONTEXT.md. Store project facts and decisions only in this project; use docs/agent-context-and-learning.md for privacy, provenance, context separation and backups.
 
-Before substantial work, read the target README/context, inspect current source and relevant tests, then follow the central AGENTS.md and only the procedures needed. Complete the mandatory change gate before external Topt Studio repository writes.
-
-Record durable constraints only. Preserve unrelated behavior, validate changes and fetch committed files back. Never store raw prompts, credentials or private data.
+Before changes, inspect current source and relevant tests. Preserve unrelated behavior, respect authorization and repository policy, validate the result and fetch committed files back. Never import another user's project memory or store raw prompts, credentials or private transcripts.

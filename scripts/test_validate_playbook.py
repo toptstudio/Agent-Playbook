@@ -1,26 +1,53 @@
-"""Regression tests for central repository URL validation."""
+"""Regression tests for central repository and default-branch validation."""
 import unittest
 
-from validate_playbook import check_central_repo_urls
+from validate_playbook import check_central_checkout_refs, check_central_repo_urls
 
 
-class CentralRepositoryUrlTests(unittest.TestCase):
-    def test_rejects_pre_rename_canonical_url(self):
-        markdown = (
-            "Read the shared rules at "
-            "https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md"
-        )
+class CentralRepositoryReferenceTests(unittest.TestCase):
+    def test_rejects_pre_rename_repository_path(self):
+        markdown = "https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md"
         errors = check_central_repo_urls(markdown, "example.md")
         self.assertEqual(len(errors), 1)
         self.assertIn("toptstudio/Agent-Playbook", errors[0])
 
-    def test_accepts_current_canonical_url(self):
+    def test_rejects_old_main_branch_url(self):
         markdown = "https://github.com/toptstudio/Agent-Playbook/blob/main/AGENTS.md"
+        errors = check_central_repo_urls(markdown, "example.md")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("AI branch", errors[0])
+
+    def test_accepts_current_canonical_url(self):
+        markdown = "https://github.com/toptstudio/Agent-Playbook/blob/AI/AGENTS.md"
         self.assertEqual(check_central_repo_urls(markdown, "example.md"), [])
 
     def test_ignores_unrelated_repository_urls(self):
         markdown = "https://github.com/toptstudio/Video-Frame-Extractor"
         self.assertEqual(check_central_repo_urls(markdown, "example.md"), [])
+
+    def test_rejects_stale_central_checkout(self):
+        workflow = (
+            "repository: toptstudio/Agent-Playbook\n"
+            "ref: main\n"
+        )
+        errors = check_central_checkout_refs(workflow, ".github/workflows/example.yml")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("AI default branch", errors[0])
+
+    def test_accepts_current_central_checkout(self):
+        workflow = (
+            "repository: toptstudio/Agent-Playbook\n"
+            "ref: AI\n"
+        )
+        self.assertEqual(check_central_checkout_refs(workflow, ".github/workflows/example.yml"), [])
+
+    def test_rejects_legacy_central_checkout_repository(self):
+        workflow = (
+            "repository: toptstudio/ToptStudio-Agent-Playbook\n"
+            "ref: main\n"
+        )
+        errors = check_central_checkout_refs(workflow, ".github/workflows/example.yml")
+        self.assertTrue(any("Stale central repository name" in error for error in errors))
 
 
 if __name__ == "__main__":

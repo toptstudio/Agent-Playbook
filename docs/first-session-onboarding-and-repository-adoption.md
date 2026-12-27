@@ -61,21 +61,17 @@ A free-tier model may have different connector, usage or action availability fro
 
 For any destination repository write, follow its own agent instructions and this playbook's applicable repository change gate. Verify current metadata, permissions, branch and HEAD. Do not overwrite existing instructions or context blindly.
 
-## 5. Establish isolated project context and safe backups
+## 5. Bind project context and backups safely
 
-Inspect the destination repository's existing README, agent instructions, context files, docs and current source first. Merge unique verified facts; preserve existing valid project rules and flag conflicts rather than replacing them without authorization.
+Follow docs/agent-context-and-learning.md for the canonical context tiers, provenance checks, deduplication rules, backup/restore workflow and shared-learning promotion gate. That document is the single source of truth; do not copy its detailed rules into onboarding instructions.
 
-Use the established context locations:
-- AGENTS.md for project-specific instructions, scope and preservation constraints;
-- AI-CONTEXT.md for verified project identity, stack, source paths, data flow, commands and deployment;
-- docs/ai/DECISIONS.md (or the repository's existing equivalent) for durable decisions and rationale;
-- docs/ai/SESSION-HANDOFF.md only for unfinished work, then remove it when complete.
+Before using any existing project context:
+- identify the exact destination repository selected by the current user;
+- verify the connected account, repository owner/relationship, visibility and permission;
+- inspect the destination's current instructions and context before adapting or replacing them;
+- use project-specific information only when its repository identity and authorization are established.
 
-A context backup/import must be user-approved, minimal and project-scoped. Record its source repository or user-provided source, the source revision/date where available, the files included and any unresolved uncertainty. Keep old context recoverable until the adapted version is validated. Do not create duplicate full copies of manuals when a source link and concise project facts suffice.
-
-Do not assume an AI assistant's account-level memory is accessible, complete, exportable or a reliable backup. Never scrape or dump private chats, hidden memory, credentials, tokens, cookies, personal data or private media into GitHub. Ask the user to identify or provide the specific durable project facts they approve for transfer. Memory can help with continuity, but the repository's verified context files and current source remain the project source of truth.
-
-Record completion in the destination AI-CONTEXT.md using the onboarding fields in templates/AI-CONTEXT.md: playbook source and short revision, read-through date/status, provider/agent, selected project and approved context sources. Do not store private transcripts or transient task/run records.
+The public projects/video-frame-extractor/ material is a reference for that exact product, not default memory for an unknown user. The public backups/ folder contains instructions and blank templates only. Actual user-specific backups belong in a separate private destination selected and approved by that user. If identity, authorization or provenance is uncertain, do not load another project's private backup as a substitute.
 
 ## 6. Continue with normal task execution
 

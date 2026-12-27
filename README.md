@@ -1,49 +1,55 @@
-# Topt Studio Agent Playbook
+# BRANCH TO AI
 
-Reusable operating rules, engineering procedures and context templates for GitHub-connected AI agents.
+A portable operating core for GitHub-connected AI agents: safe execution, context governance, project isolation, reusable engineering workflows and evidence-based improvement.
 
 ## Start here
 
-- For a first-time adoption or a fresh agent environment without a verified onboarding record, complete the [First-Session Onboarding and Repository Adoption](docs/first-session-onboarding-and-repository-adoption.md) procedure in full before project work.
-- After onboarding, read the target repository's own instructions and verified context, interpret the request with docs/command-understanding-and-clarification.md, and load only the task-relevant procedures from AI-CONTEXT.md.
-- Fetch current metadata and source for the exact target; identify the scope and preserve constraints.
-- For external Topt Studio repository writes, complete the mandatory change gate before the first target write.
-- Execute and verify authorized work with docs/command-execution-and-verification.md.
-- Make focused changes, validate, commit safely and fetch saved files back.
+- First adoption or no verified onboarding record: complete the full [First-Session Onboarding](docs/first-session-onboarding-and-repository-adoption.md) before project work.
+- Every task: follow [AGENTS.md](AGENTS.md), the target repository's own instructions and verified project context.
+- For the task, load only the relevant canonical procedures from [AI-CONTEXT.md](AI-CONTEXT.md).
+- Make focused, authorized changes; verify saved files, tests, browser output and deployment separately.
 
-## Use it in your own AI workspace
+## Knowledge architecture
 
-**Short description:** A portable operating playbook for GitHub-connected AI agents, with safe repository workflows, project-context continuity, engineering standards and independent verification.
+| Layer | What belongs there | Location |
+|---|---|---|
+| Shared core | Generic, evidence-backed rules and reusable tools | This repository |
+| Project context | Verified constraints and decisions for one identified product | That project's repository |
+| User preferences | Private cross-project preferences | User-level memory/instructions supported by the selected AI platform |
+| Private backup | User-approved project context snapshots | A separate verified private repository or secure storage |
+| Temporary session | Unfinished task state only | Active conversation or temporary handoff |
 
-1. Fork this repository into your GitHub account, or copy/adapt its entry points into an existing project repository.
-2. Connect the GitHub app/plugin available in your AI workspace and authorize the intended repository. Check whether it is read-only or supports writes: ChatGPT's standard GitHub app is read-only, while pushing edits requires Codex or another explicitly write-enabled integration.
-3. Ask the agent to complete the first-session onboarding procedure. It reads the full rule set before asking which project repository and project name should receive isolated context.
+The public backups/ folder contains policy and blank manifests only. Never commit actual personal context or private backups here. Read [Context, Memory, Backups and Shared Knowledge Governance](docs/agent-context-and-learning.md) before importing or backing up project context.
 
-The playbook does not install the GitHub integration, create a fork automatically, guarantee support on every free-tier model/account, or unlock paid features. Connector access and write capabilities vary by plan, model, workspace, product surface and granted permissions.
+## Adoption
+
+1. Fork this repository or adapt its short entry points to a project repository.
+2. Connect the GitHub integration supported by the chosen AI workspace and verify its actual read/write capabilities.
+3. Complete first-session onboarding, identify the exact project repository and project name, verify authorization, and create project-specific context only in the correct scope.
+
+The upstream playbook is public, and GitHub public forks remain public. Never put personal preferences, private project context or backup payloads into a fork of this repository; use a separate private destination for user-specific information. The playbook is portable guidance. It does not install connectors, create forks, grant repository access, unlock plan features or retrain model weights. Each agent must explicitly load/adopt the public core; personal memory is never distributed through it.
 
 ## Canonical procedures
 
-- First-session onboarding and repository adoption: docs/first-session-onboarding-and-repository-adoption.md
-- Autonomous authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
-- Command understanding and clarification: docs/command-understanding-and-clarification.md
-- Command execution and verification: docs/command-execution-and-verification.md
-- Project context and durable decisions: docs/agent-context-and-learning.md
-- Repository change gate: docs/mandatory-repository-change-gate.md
-- GitHub execution: docs/github-command-patterns.md
-- UI/code standards: docs/ui-and-code-standards.md
-- Design research and persistent knowledge: docs/design-research-and-knowledge.md
-- Design knowledge library: docs/design-knowledge-base.md
-- Browser audit and repair: docs/automated-ui-audit-and-repair.md
-- Workflow monitoring and cleanup: docs/workflow-run-monitoring-and-cleanup.md
-- Deployment and live verification: docs/deployment-and-live-verification.md
-- Reusable lessons: docs/improvement-log.md
+- [First-session onboarding](docs/first-session-onboarding-and-repository-adoption.md)
+- [Command understanding](docs/command-understanding-and-clarification.md)
+- [Command execution and verification](docs/command-execution-and-verification.md)
+- [Context, memory and backup governance](docs/agent-context-and-learning.md)
+- [Autonomy and shared improvement](docs/agent-autonomy-and-self-improvement.md)
+- [GitHub execution patterns](docs/github-command-patterns.md)
+- [Repository change gate](docs/mandatory-repository-change-gate.md)
+- [UI and code standards](docs/ui-and-code-standards.md)
+- [Design research and knowledge](docs/design-research-and-knowledge.md) and [design principles](docs/design-knowledge-base.md)
+- [Browser UI audit](docs/automated-ui-audit-and-repair.md)
+- [Workflow monitoring](docs/workflow-run-monitoring-and-cleanup.md)
+- [Deployment verification](docs/deployment-and-live-verification.md)
 
-## Shared resources
+## Repository resources
 
-- projects/video-frame-extractor/: verified VF constraints and context.
-- tools/video-frame-extractor/: browser audit, workflow monitor and tests.
-- templates/: concise project context and handoff formats.
-- scripts/: playbook validation and exact-deployment verification.
-- .github/workflows/: validation and reusable workflows.
+- projects/: scoped project references; never generic user memory.
+- backups/: private-backup policy and a blank manifest only.
+- templates/: minimal project, decision, handoff and audit-signal templates.
+- tools/: reusable browser diagnostics and workflow monitoring.
+- scripts/ and .github/workflows/: validation and verification automation.
 
-This playbook guides authorized work; it does not grant access or permissions. Never force-push, overwrite concurrent changes, or claim verification that did not run.
+The GitHub repository slug remains Agent-Playbook; its default branch is AI. Never force-push, overwrite unseen work, or claim verification that did not run.

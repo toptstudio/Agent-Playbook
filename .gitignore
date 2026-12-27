@@ -5,3 +5,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local-only user/project memory and backup working copies
+.agent-private/
+backups/private/
+**/MEMORY.local.md

@@ -1,5 +1,3 @@
-# GitHub Copilot
+# GitHub Copilot Adapter
 
-On first adoption or without a verified onboarding record, complete the central playbook's docs/first-session-onboarding-and-repository-adoption.md in full before project work. Read all rule documents and templates end to end, confirm understanding, then identify the destination project. On later sessions, reuse a valid onboarding record and read changed rules plus task-relevant procedures.
-
-Follow the target repository's agent instructions and context, then the central AGENTS.md. Fetch current source, respect scope and permissions, preserve unrelated behavior, run applicable checks and report only observed results.
+Follow the repository root AGENTS.md and the verified target project's context. On first adoption or without a valid onboarding record, complete docs/first-session-onboarding-and-repository-adoption.md. Use the canonical procedures indexed in AI-CONTEXT.md instead of repeating them here. Confirm which instruction files this Copilot product surface actually loads; repository instructions guide behavior but do not enforce permissions.

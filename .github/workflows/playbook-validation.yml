@@ -2,9 +2,9 @@ name: Validate agent playbook
 
 on:
   push:
-    branches: [main]
+    branches: [AI]
   pull_request:
-    branches: [main]
+    branches: [AI]
   workflow_dispatch:
 
 permissions:

@@ -1,40 +1,45 @@
-# Playbook Context Map
+# BRANCH TO AI — Shared Context Map
 
-Purpose: locate canonical rules, procedures, tools and project facts. On first adoption or when no valid onboarding record exists, follow docs/first-session-onboarding-and-repository-adoption.md and read the complete rule set; after that, load only what the task needs.
+This file is an index, not a second policy manual. On first adoption follow docs/first-session-onboarding-and-repository-adoption.md. On later tasks, read the root AGENTS.md, the target project's instructions/context and only the relevant procedure.
 
-## First-session onboarding
-- docs/first-session-onboarding-and-repository-adoption.md: complete initial read-through, understanding check, destination-project selection, GitHub connection and context backup/adoption rules.
+## Canonical operating procedures
 
-## Entry points
-- AGENTS.md: shared authority, precedence, safety and quality contract.
-- CHATGPT.md: ChatGPT/GitHub execution adapter.
-- CLAUDE.md, GEMINI.md, .github/copilot-instructions.md: short agent pointers.
+- First adoption: docs/first-session-onboarding-and-repository-adoption.md
+- Command intent and clarification: docs/command-understanding-and-clarification.md
+- Authority, execution and verification: docs/command-execution-and-verification.md
+- Context, memory, provenance, backups and shared-learning promotion: docs/agent-context-and-learning.md
+- Scoped autonomy: docs/agent-autonomy-and-self-improvement.md
+- GitHub reads/writes and safe commits: docs/github-command-patterns.md
+- External repository change gate: docs/mandatory-repository-change-gate.md
+- UI/code engineering: docs/ui-and-code-standards.md
+- Design research and reusable design principles: docs/design-research-and-knowledge.md and docs/design-knowledge-base.md
+- Browser audit and repair: docs/automated-ui-audit-and-repair.md
+- GitHub Actions monitoring/cleanup: docs/workflow-run-monitoring-and-cleanup.md
+- Deployment and fresh live verification: docs/deployment-and-live-verification.md
 
-## Core procedures
-- docs/agent-autonomy-and-self-improvement.md: delegated scope and playbook learning.
-- docs/command-understanding-and-clarification.md: interpret imperfect wording, preserve intent and decide whether clarification is material.
-- docs/command-execution-and-verification.md: authority, capability discovery, execution, failure recovery, independent verification and closeout.
-- docs/agent-context-and-learning.md: project context and durable decisions.
-- docs/mandatory-repository-change-gate.md: preflight before external Topt Studio repository writes.
-- docs/github-command-patterns.md: GitHub reads, SHA-safe writes, commits and fetch-back.
-- docs/ui-and-code-standards.md: implementation, accessibility and performance.
-- docs/design-research-and-knowledge.md and docs/design-knowledge-base.md: research and durable UX learning.
-- docs/automated-ui-audit-and-repair.md: browser audit and repair contract.
-- docs/workflow-run-monitoring-and-cleanup.md: Actions state and cancellation safety.
-- docs/deployment-and-live-verification.md: exact-commit Pages checks.
-- docs/improvement-log.md: concise, reusable engineering lessons.
+## Provider adapters
+
+- ChatGPT/GitHub: CHATGPT.md
+- Claude Code: CLAUDE.md
+- Gemini CLI: GEMINI.md
+- GitHub Copilot: .github/copilot-instructions.md
+
+Adapters are short entry pointers, not competing rule copies. Actual file discovery and instruction loading vary by harness.
 
 ## Resources
-- projects/video-frame-extractor/: VF constraints and project facts.
-- tools/video-frame-extractor/: UI audit, workflow monitor, dependencies and tests.
-- scripts/validate_playbook.py: required-file, Markdown-link and workflow pin checks.
-- scripts/verify_pages.py: exact-byte static-site verifier.
-- .github/workflows/: playbook validation and reusable workflows.
 
-## Validation commands
-    python scripts/validate_playbook.py
-    python -m py_compile scripts/*.py tools/video-frame-extractor/*.py
-    python -m unittest discover -s scripts -p 'test_*.py' -v
-    python -m unittest discover -s tools/video-frame-extractor -p 'test_*.py' -v
+- projects/: public, project-scoped references; use only for a verified matching target.
+- backups/: public backup policy and blank manifest only; actual user backups go to a separate private destination.
+- templates/: project context, durable decisions, temporary handoffs, repository preflight and UI audit signals.
+- tools/video-frame-extractor/: VF browser audit, diagnostics, workflow monitor and tests.
+- scripts/: playbook validation and exact Pages verifier.
+- .github/workflows/: validation, reusable VF audit/monitor and live Pages verifier.
 
-A remote playbook URL is not automatically loaded by an agent. Fetch current target instructions and the relevant central procedures explicitly.
+## Validation
+
+- python scripts/validate_playbook.py
+- python -m py_compile scripts/*.py tools/video-frame-extractor/*.py
+- python -m unittest discover -s scripts -p 'test_*.py' -v
+- python -m unittest discover -s tools/video-frame-extractor -p 'test_*.py' -v
+
+Repository: toptstudio/Agent-Playbook. Default branch: AI. Re-fetch metadata and source before relying on this map.

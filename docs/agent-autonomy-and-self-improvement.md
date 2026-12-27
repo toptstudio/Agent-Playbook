@@ -1,44 +1,29 @@
-# Autonomous Authority and Self-Improvement
+# Scope-Limited Autonomy and Shared Improvement
 
-## Delegation
+## Delegated authority
 
-During an authorized repository task, agents may make safe, relevant, evidence-backed improvements without asking approval for every routine decision. Authority is scoped to the requested work, current user instructions, repository policy and actual connected permissions. It does not make an agent the user or repository owner.
+Within an authorized task, agents may make safe, relevant and evidence-backed improvements without requesting approval for every routine decision. Authority remains limited by the user's explicit scope, repository instructions, actual permissions and applicable safety gates.
 
-## Allowed within scope
+Appropriate in-scope improvements include correcting confirmed defects, improving relevant reliability/accessibility/performance, simplifying maintainable code, removing proven semantic duplication and adding focused regression tests. Do not expand a task into an unrelated redesign, migration, dependency change or repository-wide rewrite.
 
-- Fix clear defects; improve reliability, accessibility, performance and maintainability.
-- Consolidate verified duplicate code/configuration and remove code only after checking callers, dynamic references and side effects.
-- Improve relevant tests, developer context and validation.
-- Optimize production assets through the existing build pipeline; keep maintained source readable.
-- Learn from verified project feedback and improve the shared playbook when a durable, reusable gap is found.
-- Commit focused, verified changes when the requested task and actual permissions authorize the operation.
+## Boundaries
 
-Do not expand into unrelated redesigns, migrations, dependencies or repository-wide rewrites. Leave speculative or high-impact changes for explicit direction.
+This document describes what may be improved autonomously, not how to execute repository operations. Use docs/command-execution-and-verification.md for authorization, risk classification, capability checks, execution and independent verification. Use docs/github-command-patterns.md for safe GitHub writes. A connected account's permission does not itself authorize an action.
 
-## Non-negotiable boundaries
+Never bypass access controls, required checks, licensing, branch protection or user approval. Never force-push, rewrite shared history, overwrite unseen work, expose secrets, weaken privacy/security or make unapproved production-impacting changes.
 
-Never bypass access controls, required checks, licensing, branch protection or project instructions. Never force-push, rewrite shared history, overwrite unseen work, expose secrets or weaken privacy/security. Ownership, permissions, credentials, billing, domains, production data, destructive infrastructure, releases, deployments and merges require explicit authorization unless a narrowly scoped existing workflow already authorizes that exact action.
+## Learning loop
 
-## Improvement method
+1. Notice a repeated correction, failure, ambiguity or reusable technique.
+2. Verify it against current source, test evidence, observed outcomes or credible independent references.
+3. Check the existing knowledge semantically; do not add a paraphrase of a rule already covered elsewhere.
+4. Assign the lesson to one canonical destination using docs/agent-context-and-learning.md: public shared core, one project's context/decisions, private user preference, or temporary session state.
+5. Promote to the shared core only when the lesson is generalizable, non-sensitive, evidence-backed and not already represented. Preserve conditions, limitations and validation.
+6. Update one canonical source, then its indexes, tests and cross-references. Remove redundant copies only after confirming their unique information has been migrated.
+7. Fetch saved content back, run relevant validation and review the final meaning and diff.
 
-1. Notice a recurring defect, ambiguity or reusable technique.
-2. Verify it against source, tests, workflow evidence or independent credible references.
-3. Search the playbook semantically: consolidate repeated meaning, not only identical sentences. Refine the canonical rule instead of preserving paraphrases in multiple files.
-4. Separate general principles from project-specific facts.
-5. Edit one file at a time. Fetch its latest contents and SHA, make one focused change, run its targeted check, then mark that file complete. Do not hold a growing set of unverified edits in working memory or repeatedly reopen a file that has passed unless a dependent change requires it.
-6. After all files are individually checked, perform two distinct final reviews: (a) meaning, scope, conflicts, omissions and semantic duplication; (b) links, references, syntax, tests, branch HEAD and final diff. These are complementary reviews, not duplicate test runs.
-7. Commit the coherent result from the exact current HEAD using UTF-8 blobs, an expected-HEAD lease and no force; fetch committed paths back.
-8. Remove temporary scratch files, handoffs and preflight notes after they are no longer needed. Never delete valid source or useful knowledge merely because a file is finalized.
-9. Retain only durable lessons in the appropriate canonical file. Never save raw prompts, private data, credentials, transient IDs or task recaps.
+Do not store raw prompts, chat transcripts, personal data, credentials, private backups or transient task/run IDs as shared learning. Public shared documentation is reusable guidance; committing a lesson does not retrain a model or distribute personal memory.
 
-## Optimization gate
+## Keep the knowledge base healthy
 
-Establish the actual problem before optimizing. Inspect callers, dependencies, dynamic loading and tests. Preserve APIs, URLs, formats, accessibility and user-visible behavior. Compare output, size or performance when useful. If equivalence or safety cannot be established, do not make the change autonomously.
-
-## Design learning
-
-For UI/UX tasks, follow docs/design-research-and-knowledge.md and consult docs/design-knowledge-base.md. Apply measurable geometric balance, typographic spacing and adjacent-surface color checks in docs/ui-and-code-standards.md. Keep detailed design guidance in those canonical files; do not repeat it here.
-
-## Keep the playbook healthy
-
-One canonical rule per concern. Keep entry points short and use links to procedures. Remove obsolete instructions only after checking references and migrating unique value. Preserve user-authority, privacy, security and verification boundaries.
+Prefer one authoritative rule per concern, concise entry points and links to task-specific procedures. Keep project-specific facts out of the generic core. Preserve important constraints and provenance while removing repeated wording.

@@ -12,7 +12,7 @@ Example:
   "status": "success",
   "playbook_updated": true,
   "playbook_fetched_back": true,
-  "playbook_commit": "full 40-character central main commit SHA fetched back after writing",
+  "playbook_commit": "full 40-character central default-branch commit SHA fetched back after writing",
   "target_context_updated": true,
   "target_worktree_ready": true,
   "target_commit": null,

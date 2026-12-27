@@ -1,5 +1,7 @@
 # Video Frame Extractor — Verified Project Context
 
+This context belongs only to toptstudio/Video-Frame-Extractor. It is a public project reference, not personal memory for every adopter. Load it only when the active target is verified as this exact repository or the user explicitly requests an adaptation.
+
 ## Identity
 - Repository: toptstudio/Video-Frame-Extractor
 - Working branch: vf

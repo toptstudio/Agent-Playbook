@@ -1,29 +1,11 @@
-# Reusable Engineering Lessons
+# Unmerged Reusable Lessons
 
-Keep only durable lessons that are not already fully specified by a canonical procedure. This is not a task history; do not add commit IDs, run IDs, deployment states or chat transcripts.
+This file is a small holding area only for a verified, reusable lesson that has not yet been incorporated into its canonical home. It is not a project diary, memory store, backup or copy of other rules.
 
-## Interface and visual quality
-- Make the primary task obvious; remove unsupported claims, duplicate actions/FAQs and decorative containers without purpose.
-- Keep decorative layers behind content and inspect real foreground/background pairs.
-- Share design tokens and structure where behavior is genuinely shared; preserve page-specific navigation and policy content.
-- Use full-width grid rows such as minmax(0,1fr) auto for aligned two-sided footer content.
+Before adding an entry:
+- verify the lesson with current source, reproducible evidence or a credible reference;
+- search for equivalent meaning across the playbook, not just identical wording;
+- identify its single canonical owner and preserve any unique conditions or limitations;
+- exclude user/project identity, personal preferences, private context, raw prompts, transcripts, secrets and transient run/commit IDs.
 
-## Frontend architecture
-- Audit CSS cascade and scripts before redesign; consolidate overrides/listeners only when equivalence is clear.
-- Treat asset moves as compatibility changes: update HTML/CSS/JS, dynamic loaders, manifests and service-worker precache paths together.
-- When a suitable brand SVG exists, derive required favicon/PWA formats from it rather than creating a competing logo.
-
-## Accessibility and privacy
-- Verify light/dark state parity; a theme switch must not reset content, selection, progress or navigation.
-- Computed contrast is not sufficient for gradients, opacity, images or pseudo-elements; inspect screenshots.
-- Derive privacy disclosures from runtime storage, service-worker, advertising, hosting and third-party behavior. Local media processing does not mean the whole site is offline or request-free.
-- Use accessible, non-blocking recovery messages; distinguish offline state from a single failed request.
-
-## Operations
-- A remote playbook URL is not automatically loaded; fetch relevant central rules explicitly.
-- Preserve failed, successful, queued, pending and active workflow runs. Remove only strictly superseded completed cancellations under the workflow cleanup procedure.
-- A process exit is not an agent success signal; require a fresh matching run/pass signal and verified context.
-- Source commit, test result, deployment and fresh live content are distinct claims.
-
-## Static-site discovery
-Where both sitemap.txt and sitemap.xml exist, preserve the project's established order; verify each canonical URL.
+Once a lesson is incorporated into its canonical document or executable test, remove it from this holding area. The permanent knowledge structure and privacy rules live in docs/agent-context-and-learning.md.

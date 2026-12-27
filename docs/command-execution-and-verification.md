@@ -79,6 +79,6 @@ Report only what the evidence supports:
 
 Be clear about partial completion. Do not imply that an operation succeeded when it was only attempted, queued, drafted or prepared. Do not claim perfection, complete safety, zero defects or full verification without evidence.
 
-## 7. Learn without preserving private task history
+## 7. Retain only canonical learning
 
-After meaningful work, compare expected and actual outcomes. Keep a reusable lesson only when it is durable, evidence-backed and not already covered by a canonical procedure. Improve that canonical procedure rather than creating near-duplicate guidance. Never persist raw user messages, private data, credentials, transient identifiers or routine completion recaps.
+After meaningful work, classify any durable lesson under docs/agent-context-and-learning.md. Promote only generalizable, non-sensitive and evidence-backed knowledge; keep project facts and personal preferences in their own authorized scopes. Do not duplicate an existing rule or persist raw conversation/task history.

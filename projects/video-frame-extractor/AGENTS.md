@@ -1,5 +1,7 @@
 # Video Frame Extractor — Project Constraints
 
+This is project-specific reference material for the exact repository toptstudio/Video-Frame-Extractor. Do not treat it as generic user memory or apply/import it for another project without explicit user direction and verified repository identity/authorization. See the central context governance procedure.
+
 ## Product invariants
 
 - Video decoding, frame extraction and downloads remain browser-side. Do not add media uploads, a processing backend or analytics without explicit authorization.

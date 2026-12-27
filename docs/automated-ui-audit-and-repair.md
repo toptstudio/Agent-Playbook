@@ -37,7 +37,7 @@ Use current first-party standards and maintained technical documentation for tec
 
 1. Run a baseline audit and preserve sanitized technical findings.
 2. Give the configured agent only a minimized technical brief, affected paths and validated findings; never persist raw user prompts/media or private form values.
-3. Require a new run/pass-matched success signal from templates/UI-AUDIT-AGENT-SIGNAL.md. Verify all required flags and that the reported central playbook commit is reachable from main.
+3. Require a new run/pass-matched success signal from templates/UI-AUDIT-AGENT-SIGNAL.md. Verify all required flags and that the reported central playbook commit is reachable from the current default branch (currently AI).
 4. Wait until the agent has stopped editing. Then rerun browser checks and inspect screenshots.
 5. Use a small retry cap (default three); stop on timeout or unresolved failure.
 
