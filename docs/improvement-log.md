@@ -118,3 +118,18 @@ For future improvements, add:
 - Raw user-message text is excluded from repository records, reports, agent tasks, commit messages and telemetry. Artifacts are limited to technical diagnostics and fixture/blank-state screenshots.
 
 **Reusable rule:** A process exit is not an agent success signal. Wait for a run/pass-matched signal and verify its playbook commit on main before re-auditing. Keep visual heuristic findings distinct from confirmed defects, bound repair passes and preserve screenshots/reports as CI artifacts instead of source changes.
+
+## 2026-12-27 — Workflow monitor and guarded stale-run cleanup completed
+
+**Area:** Video Frame Extractor branch vf and central agent playbook.
+
+- Added a Python Playwright audit for three routes, six widths and two themes. Final audit 52088489435 passed with 36 screenshots and zero hard errors.
+- Pages deployment 52088488244 passed for the same final commit.
+- Added a workflow monitor that compiles/tests its Python code, reviews failed job logs where available, preserves failure history, gates cleanup on current-head audit plus deployment success, rejects fork runs, and removes no more than three superseded cancellations per pass.
+- Monitor 52088616254 passed 12 unit tests and deleted three old cancelled Pages runs: 51653349330, 51736642764 and 51736655244. Each deleted ID was verified absent. Failed workflow history was preserved.
+- Three monitor implementation failures were diagnosed from real CI logs and repaired in focused commits. The final monitor run passed.
+- Central entry-point duplication and escaped line breaks were corrected; central validator run 52086856702 passed.
+
+**Reusable rule:** Keep workflow failure triage, release gates and deletion eligibility separate. Current-head UI audit plus Pages deployment are mandatory before cleanup. Failed and successful runs are never deletion candidates. Preserve logs and evidence, cap deletions, and distinguish system cancellations from code failures.
+
+**Limitations:** The browser audit reports six false-positive CTA contrast warnings due to sampling the wrong background for a gradient hero. Screenshot pixel sampling showed approximately 10.5:1 actual white-on-dark contrast. Some historical job-log downloads were unavailable through the Python monitor API path but were inspected separately via the Actions log view. No external LLM coding-agent executable is configured; the monitor is deterministic automation.

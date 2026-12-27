@@ -1,10 +1,11 @@
 # Automated UI Audit and Repair Orchestrator
 
-- **Status:** PREFLIGHT-EXPANDED
+- **Status:** COMPLETED-WITH-LIMITATIONS
 - **Prepared:** 2026-12-27
 - **Target repository:** `toptstudio/Video-Frame-Extractor`
 - **Target branch:** `vf`
 - **Starting HEAD SHA:** `8ae193d9df710ecb9f1170e53ca482c00dc5df01`
+- **Final target HEAD SHA:** `4da97bf488cbca1f510d5d08553570af7e044ea2`
 - **Target site/release:** `https://vf.toptstudio.xyz/`
 - **User-requested scope:** Add a repeatable, screenshot-based UI audit and bounded AI-assisted repair loop; require complete dark/light theme parity; inspect responsive layout, contrast, colors, overlap, clipping, navigation, browser errors and performance signals; wait for explicit AI-agent/playbook success signals before rerunning verification; review workflow failures from actual logs; safely remove only superseded cancelled workflow runs after matching current-head audit and deployment success; improve central agent-playbook efficiency by consolidating duplicate instructions; preserve readable source and use production minification only where the build pipeline supports separate outputs; keep all technical artifacts free of raw user-message text.
 - **Explicit exclusions:** No raw prompt text in repository files, issue/PR comments, reports, telemetry or commit messages; no secrets; no deletion of failed/successful/active workflow runs; no cancellation or deletion of the current/pending deployment; no in-place minification of readable source; no broad rewrite of the frame-extraction engine, language packs or service worker unless a verified regression requires it.
@@ -63,12 +64,50 @@
 - Live verification: cache-busted HTTP fetch of `/`, `/privacy.html` and `/app.html`, followed by browser screenshot checks; retry transient stale content at most three times.
 - Reporting: distinguish static checks, browser audits, agent signals, build/deployment and public live verification. Never claim an unavailable check succeeded.
 
-## Execution result
-- Pending — preflight only.
+## Final execution result — 2026-12-27
+
+### Target implementation and commits
+- Final branch vf HEAD: 4da97bf488cbca1f510d5d08553570af7e044ea2.
+- Focused target commits: b00bfd9fdbad3f6ef1f11afa324291f93135a915 (monitor integration and hero sampling); 0b8848905916f3c1df21d4218a86faa31d576016 (monitor log request syntax and compile gate); cc954a0b409c5cae0106ac7c4a2e937b90a9e92b (Step Summary syntax/format); 4da97bf488cbca1f510d5d08553570af7e044ea2 (failure collector branch parameter and sanitized exception output).
+- Added target files: scripts/ui_audit.py, scripts/test_ui_audit.py, requirements-ui-audit.txt, scripts/workflow_monitor.py, scripts/test_workflow_monitor.py, .github/workflows/ui-audit.yml, .github/workflows/workflow-monitor.yml, docs/UI-AUDIT.md, AI-CONTEXT.md and AGENTS.md.
+- Generated screenshots and reports remain CI artifacts, not committed source files.
+
+### Final automated verification
+- Responsive UI Audit run 52088489435 completed successfully on the final SHA. It covered three routes, six widths (320, 360, 390, 768, 1024, 1440), and both themes: 36 browser combinations and 36 screenshots; zero hard errors.
+- The audit report recorded six repeated contrast warnings for the homepage secondary CTA because the sampler used the pale page canvas rather than the dark hero gradient. Screenshot pixel samples from the actual dark CTA surface yielded approximately 10.5:1 white-text contrast. These remain documented scanner false positives/manual-review findings, not silently suppressed claims.
+- Pages build and deployment run 52088488244 completed successfully on the same final SHA; build, report and deploy jobs passed.
+- Workflow Monitor run 52088616254 completed successfully. Python compilation and all 12 monitor unit tests passed.
+- The monitor deleted exactly three old completed cancelled Pages runs, capped at three per pass: 51653349330, 51736642764 and 51736655244. Each ID was queried afterward and returned 404. No failed, successful, current-head or active run was deleted.
+- More old cancelled UI/Pages runs remain; the 15-minute schedule can continue in further capped batches once current-head release gates pass and no monitored workflow is active.
+- The monitor summarized two older UI-audit failures but its API job-log download reported unavailable-log errors for those old records. Their actual failed job logs were inspected directly during this task; the underlying records were retained.
+
+### Failure diagnosis and repairs
+- UI Audit 52084531124: Python event-listener callback syntax error; fixed in a later runner commit.
+- UI Audit 52085488329: malformed contrast function declaration; fixed before later successful browser audits.
+- Monitor 52088032117: missing closing parenthesis in the job-log request; fixed in 0b884890.
+- Monitor 52088240559: malformed Step Summary URL guard and format placeholder; fixed in cc954a0b.
+- Monitor 52088412390: undefined branch variable in the failure collector; fixed in 4da97bf.
+- Failed workflow records remain available for review; system-cancelled runs were distinguished from test failures.
+
+### Central playbook and maintainability
+- Central main now has canonical cross-repository, automated UI audit, agent signal and workflow monitoring rules. AGENTS.md and CHATGPT.md entry points were shortened to canonical references instead of repeating long policies.
+- Fixed literal escaped newline markers in central README and AI-CONTEXT indexes. Added monitor policy to central context.
+- Central playbook validation run 52086856702 passed.
+- Raw user-message text was not stored in source, reports, agent tasks, workflow summaries or commit messages.
+- No dead or demonstrably redundant AI-generated code comments were found for safe removal. Readable HTML/CSS/JS/Python source was preserved. No separate production minification pipeline exists in this static Jekyll project, so no destructive in-place minification was performed.
+- No external LLM coding-agent executable/provider is configured in GitHub. The monitor is deterministic automation; the UI runner supports an external agent command and explicit signal gate, but no autonomous external agent handoff was invoked.
+- Pages deployment succeeded, but a separate cache-busted public-CDN/browser confirmation was not performed in this final run.
+
+### Remaining limitations
+- The color sampler still reports six false-positive CTA contrast warnings for the dark hero gradient; screenshot sampling supports approximately 10.5:1 actual contrast. Gradient-backed text remains flagged for manual review.
+- The monitor reported unavailable API downloads for some historical failed job logs; those actual logs were separately inspected via GitHub Actions during this task.
+- ChatGPT client connection-interruption messages are outside this website/repository and cannot be repaired by changing Video Frame Extractor source.
 
 ## Central record commits
-- Preflight commit: pending.
+- Preflight and scope expansion: cf380edd0a379a71fe39d8d931637a0bdc3bab96; later playbook rule/index updates are on current main.
 - Completion update commit: pending.
+
+
 
 
 ## Scope expansion — workflow history monitoring and safe cleanup
