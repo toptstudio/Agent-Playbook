@@ -60,3 +60,10 @@
 - Run available HTML/CSS/JavaScript checks. If browser rendering is unavailable, state that real screenshot and interaction QA remains unverified.
 - Compare app.html, sw.js, manifest.json and lang/* tree SHAs before/after to demonstrate app and translation logic were not changed.
 - Wait for matching Pages deployment success; fetch / and /privacy.html using no-cache headers and unique query parameters, retry stale output up to three total attempts.
+
+## Central preflight confirmation
+
+- Research/audit/plan record commit: 2770f8c2f9b5d375c67314f96a22fc781b0764ef
+- Mandatory agent-instruction enforcement commit: a1fa474d2d532d1755a30dccd7744a9f78120d41
+- Fetch-back of the record and gate instructions: verified.
+- **Execution gate:** OPEN. Target implementation may begin under the scope above.
