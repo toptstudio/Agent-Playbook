@@ -58,3 +58,19 @@ For future improvements, add:
 - Commit or PR evidence:
 - Reusable lesson:
 - Project-specific limitations:
+
+## 2026-12-27 — Assistant-compatible context and cross-repository editing
+
+**Area:** ChatGPT/Codex workflow, project memory and multi-repository maintenance.
+
+- Added a ChatGPT-specific operating entry point that requires the assistant to fetch and read target repository context and live source before editing.
+- Added a Codex/AGENTS-compatible operating contract and short Claude, Gemini and Copilot adapters.
+- Standardized the per-project memory layout: root `AI-CONTEXT.md`, local `AGENTS.md`, `docs/ai/DECISIONS.md`, `docs/ai/WORK-LOG.md` and temporary `docs/ai/SESSION-HANDOFF.md`.
+- Added a context lifecycle defining what to load, what to save, when to update context and how to promote only verified reusable lessons.
+- Added a safe editing procedure for repositories other than the central playbook, including permission checks, latest-branch reads, SHA-aware writes and fetch-back verification.
+- Added a repository validation script and Actions workflow; GitHub Actions run [#1](https://github.com/toptstudio/ToptStudio-Agent-Playbook/actions/runs/52078800725) completed successfully.
+- Evidence commits: `672de65f3ae0441fd35baf2437646dd99b7a6c10`, `cab716a994832170e727f5fc3d13329432304596`, `348eb5635ca7d26712fc0ee302bba8157c0f77a0`.
+
+**Reusable rule:** Every adopting repository should carry a concise, locally available project context file. Agents must re-fetch current source; external central instructions are references that must be explicitly loaded, not automatically inherited.
+
+**Limitation:** ChatGPT, Codex and other agents do not share a guaranteed global memory. The project files reduce context loss but do not replace current-source verification or guarantee that an agent has connector access.
