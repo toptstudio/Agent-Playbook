@@ -32,7 +32,7 @@ For an organization or collaborator repository, record the actual relationship a
 
 Never use a different person's repository context, backup, memory, decisions or private project notes as a fallback or emergency ("panic") source. Do not merge context from different users or projects to fill missing details. Unknown means unknown; keep the gap explicit.
 
-The backups/projects/video-frame-extractor/ folder in this repository is a public archived Topt Studio project reference. Use it only when the target is verified as toptstudio/Video-Frame-Extractor, or when the user explicitly asks to adapt that example. It is not a default memory source for other repositories or users.
+The backups/projects/video-frame-extractor/ folder in this repository is a public archived Topt Studio project reference. Use it only when the target is verified as toptstudio/Video-Frame-Extractor, or when the user explicitly asks to adapt that example. Its companion central tools are archived at backups/tools/video-frame-extractor/. It is not a default memory source for other repositories or users.
 
 ## Give every durable fact one canonical home
 
@@ -64,7 +64,7 @@ Do not optimize for the smallest word count. Optimize for one authoritative plac
 
 ## Back up project context safely
 
-The public backups/ folder in this repository contains policy and blank templates only. Never add actual user backups, personal project notes, memory exports, private archives or generated snapshots here.
+The public backups/ folder in this repository contains policy, a blank template and explicitly public archived VF context/tools under backups/projects/ and backups/tools/. These archives are not private user backups. Never add actual user backups, personal project notes, memory exports, private archives or generated snapshots here.
 
 For a user-approved project backup:
 
