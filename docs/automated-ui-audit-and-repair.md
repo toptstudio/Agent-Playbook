@@ -6,7 +6,7 @@ Use a real browser engine for meaningful frontend changes. The central VF implem
 
 Cover affected routes, supported themes, relevant interaction states and responsive widths. Default viewport set: 320, 360, 390, 768, 1024 and 1440 CSS px.
 
-Check page/console errors, failed requests, HTTP errors, overflow/clipping, interactive overlaps, links/fragments, unique IDs, accessible names, focus, theme state and representative contrast pairs. Capture screenshots after layout/font stability. Geometry heuristics are candidates; inspect screenshots before calling them defects. Gradients, opacity, images and pseudo-elements require manual review.
+Check page/console errors, failed requests, HTTP errors, overflow/clipping, interactive overlaps, links/fragments, unique IDs, accessible names, focus, theme state and representative contrast pairs. Capture screenshots after layout/font stability. The runner applies WCAG text-spacing override values and flags resulting horizontal overflow or clipped text as candidates. Inspect screenshots before calling geometry or text-spacing findings defects. Gradients, opacity, images and pseudo-elements require manual review.
 
 ## Repair loop
 

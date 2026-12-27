@@ -4,7 +4,7 @@ Canonical operating rules for authorized work across Topt Studio repositories. P
 
 ## Task entry
 
-1. Resolve the exact repository, branch, requested outcome and exclusions.
+1. Interpret the complete latest request using docs/command-understanding-and-clarification.md; resolve target, outcome, scope, exclusions and acceptance checks.
 2. Read the target agent entry point, project context and relevant current source.
 3. Read only the central procedures needed for this task. AI-CONTEXT.md is the procedure index.
 4. Follow the latest user instruction and current source; do not revive superseded decisions.

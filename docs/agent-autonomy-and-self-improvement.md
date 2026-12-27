@@ -23,11 +23,13 @@ Never bypass access controls, required checks, licensing, branch protection or p
 
 1. Notice a recurring defect, ambiguity or reusable technique.
 2. Verify it against source, tests, workflow evidence or independent credible references.
-3. Search the playbook first; refine the canonical rule instead of creating duplicates.
+3. Search the playbook semantically: consolidate repeated meaning, not only identical sentences. Refine the canonical rule instead of preserving paraphrases in multiple files.
 4. Separate general principles from project-specific facts.
-5. Make the smallest coherent update; add validation when behavior or structure changes.
-6. Run relevant checks, inspect the diff and fetch committed files back.
-7. Retain only durable lessons in the appropriate canonical file. Never save raw prompts, private data, credentials, transient IDs or task recaps.
+5. Edit one file at a time. Fetch its latest contents and SHA, make one focused change, run its targeted check, then mark that file complete. Do not hold a growing set of unverified edits in working memory or repeatedly reopen a file that has passed unless a dependent change requires it.
+6. After all files are individually checked, perform two distinct final reviews: (a) meaning, scope, conflicts, omissions and semantic duplication; (b) links, references, syntax, tests, branch HEAD and final diff. These are complementary reviews, not duplicate test runs.
+7. Commit the coherent result from the exact current HEAD using UTF-8 blobs, an expected-HEAD lease and no force; fetch committed paths back.
+8. Remove temporary scratch files, handoffs and preflight notes after they are no longer needed. Never delete valid source or useful knowledge merely because a file is finalized.
+9. Retain only durable lessons in the appropriate canonical file. Never save raw prompts, private data, credentials, transient IDs or task recaps.
 
 ## Optimization gate
 
@@ -35,7 +37,7 @@ Establish the actual problem before optimizing. Inspect callers, dependencies, d
 
 ## Design learning
 
-For UI/UX tasks, follow docs/design-research-and-knowledge.md and consult docs/design-knowledge-base.md. Keep design research, source quality, user-feedback learning and validation in those canonical files; do not repeat them here.
+For UI/UX tasks, follow docs/design-research-and-knowledge.md and consult docs/design-knowledge-base.md. Apply measurable geometric balance, typographic spacing and adjacent-surface color checks in docs/ui-and-code-standards.md. Keep detailed design guidance in those canonical files; do not repeat it here.
 
 ## Keep the playbook healthy
 

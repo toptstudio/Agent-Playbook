@@ -12,5 +12,9 @@ Use these as decision aids, not a template. Apply them in the context of the pro
 8. **Make content and recovery part of the interface.** Labels, instructions, empty states and errors should use familiar language and make the next step clear.
 9. **Use delight with restraint and craft.** Distinctive illustration, motion, colour, texture and micro-interactions can create character when they serve meaning, emotion or feedback without slowing the main task.
 10. **Heuristics are not user proof.** Expert review finds likely problems; validate important assumptions with real user evidence when authorized and feasible.
+11. **Measure intentional geometry.** Check centering, symmetry and spacing against the correct parent while preserving optical balance; exact implementation checks live in docs/ui-and-code-standards.md.
+12. **Protect typographic clarity.** Keep role hierarchy, glyph spacing and responsive text readable; exact text-spacing resilience checks live in docs/ui-and-code-standards.md.
+13. **Compare adjacent colors.** Check text against its actual surface and meaningful boundaries against adjacent colors; exact contrast rules live in docs/ui-and-code-standards.md.
+14. **Learn from measured outcomes.** Record reusable lessons with the conditions, evidence and validation result. A screenshot preference or one-off visual choice is not a universal rule.
 
-Keep new lessons only when they are durable, evidence-backed and reusable. Merge near-duplicates and preserve conditions and contrary evidence.
+Keep new lessons only when they are durable, evidence-backed and reusable. Merge semantically equivalent guidance and preserve conditions and contrary evidence.

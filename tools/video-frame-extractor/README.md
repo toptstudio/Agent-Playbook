@@ -14,7 +14,7 @@ In a VF checkout, start the static site:
 Run from the central playbook root:
     python tools/video-frame-extractor/ui_audit.py --base-url http://127.0.0.1:8765 --paths / /privacy.html /app.html --widths 320 360 390 768 1024 1440 --themes light dark --stage after
 
-The audit records browser diagnostics, responsive geometry, theme tokens, contrast candidates and screenshots. Inspect screenshots for visual findings; geometry and automated contrast checks are not proof of a defect or full accessibility.
+The audit records browser diagnostics, responsive geometry, theme tokens, contrast candidates, WCAG text-spacing override resilience and screenshots. Inspect screenshots for visual findings; geometry and automated contrast checks are candidates, not proof of a defect or full accessibility.
 
 ## Workflow monitor
 

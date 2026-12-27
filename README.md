@@ -13,6 +13,7 @@ Shared operating rules, reusable engineering procedures and tools for authorized
 ## Canonical procedures
 
 - Autonomous authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
+- Command understanding and clarification: docs/command-understanding-and-clarification.md
 - Project context and durable decisions: docs/agent-context-and-learning.md
 - Repository change gate: docs/mandatory-repository-change-gate.md
 - GitHub execution: docs/github-command-patterns.md

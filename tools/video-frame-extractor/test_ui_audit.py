@@ -52,6 +52,26 @@ class UiAuditTests(unittest.TestCase):
         palette={"--page":"#fff","--surface":"#fff","--ink":"#111"}
         self.assertTrue(ui_audit.theme_palette_is_identical(palette,palette,("--page","--surface","--ink")))
 
+    def test_text_spacing_override_passes_without_loss(self):
+        self.assertEqual(ui_audit.text_spacing_findings(
+            {"horizontal_overflow": False, "clipped_text": []}, "/", 390, "light"
+        ), [])
+
+    def test_text_spacing_override_reports_horizontal_overflow(self):
+        findings = ui_audit.text_spacing_findings(
+            {"horizontal_overflow": True, "page_width": 410, "clipped_text": []},
+            "/", 390, "light"
+        )
+        self.assertEqual(findings[0]["category"], "text_spacing_override_horizontal_overflow")
+        self.assertEqual(findings[0]["severity"], "warning")
+
+    def test_text_spacing_override_reports_clipped_text(self):
+        findings = ui_audit.text_spacing_findings(
+            {"horizontal_overflow": False, "clipped_text": ["h1.hero-title"]},
+            "/", 390, "dark"
+        )
+        self.assertEqual(findings[0]["category"], "text_spacing_override_clipped_text")
+
     def test_both_theme_modes_are_required(self):
         ui_audit.validate_required_themes(["light", "dark"])
         ui_audit.validate_required_themes(["dark", "light", "dark"])

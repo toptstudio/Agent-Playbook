@@ -13,6 +13,21 @@ Inspect current source, references and user modifications. Preserve product beha
 - Check text contrast against WCAG 2.2 AA targets; manually review gradients, imagery, overlays and focus indicators.
 - Give users clear loading, success, failure and recovery states.
 
+## Mathematical layout and type checks
+
+- Measure alignment in the correct parent box. For intentionally centered elements, compare geometric centers and target a settled difference within 1 CSS px; use screenshot review for optical centering. For deliberately mirrored layouts, compare both outer margins, column widths and gaps. Do not force symmetry on compositions intended to be asymmetric.
+- Use consistent spacing tokens (a 4px/8px rhythm is a starting point), CSS Grid/Flexbox and fluid constraints. Avoid piles of arbitrary offsets or fixed heights that break when text wraps.
+- Establish a role-based type scale. Resize oversized or undersized text proportionally to restore hierarchy; do not shrink everything globally. Check actual font metrics, kerning, line-height, tracking, word spacing, baseline and long-string wrapping.
+- Keep characters and lines visibly distinct. Body text commonly uses a 1.4–1.6 line-height; use comfortable line lengths and avoid negative tracking that causes collisions. Check labels, buttons, badges and headings at narrow widths and zoom.
+- Preserve WCAG 1.4.12 text-spacing overrides without loss of content/functionality: line-height 1.5, paragraph spacing 2em, letter spacing 0.12em and word spacing 0.16em. These are override test values, not a default style to impose on all scripts.
+
+## Color and surface checks
+
+- Compare text with its immediate rendered background: card text against the card, not the page. Check the card surface against its parent separately.
+- Calculate WCAG relative-luminance contrast: normal text 4.5:1, large text 3:1, meaningful control boundaries/states and graphical objects 3:1 against adjacent colors.
+- When card/page fills are close, add purposeful separation through a visible edge, shadow, spacing or a sufficiently distinct surface. If a border is essential to identify a control/component, its adjacent-color contrast must meet the 3:1 requirement. Decorative surface fills do not each need an arbitrary contrast threshold.
+- Composite alpha, overlays and gradients using the actual final background. Inspect screenshots in both themes; computed token values alone are insufficient.
+
 ## Frontend engineering
 
 - Keep shared tokens/styles and common behavior in one source of truth.

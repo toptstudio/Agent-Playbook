@@ -33,3 +33,7 @@ Pin external GitHub Actions to full commit SHAs; use least-privilege permissions
 ## Verification
 
 Report fetch-back, tests, browser screenshots, deployment and public-site checks separately. Never infer one from another.
+
+## Repository renames
+
+A repository rename is an owner-level metadata change, not a Git commit or file move. Use an authorized GitHub repository-settings/API operation; never imitate a rename by creating a second repository or moving files. After the owner completes a rename, fetch repository metadata to confirm the new canonical name, update hard-coded owner/name references in workflow checkouts, badges, docs and integrations, then verify redirects, clone URLs and workflows. Do not claim the rename is complete until repository metadata confirms it.

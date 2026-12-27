@@ -311,6 +311,61 @@ def test_theme_control(page: Page, expected: str, route: str, width: int) -> lis
     return issues
 
 
+def text_spacing_findings(snapshot: dict[str, Any], route: str, width: int,
+                          theme: str) -> list[dict[str, Any]]:
+    """Treat spacing-induced clipping/overflow as review candidates, not proof."""
+    issues = []
+    if snapshot.get("horizontal_overflow"):
+        issues.append(finding("warning", "text_spacing_override_horizontal_overflow",
+                              route, width, theme,
+                              page_width=snapshot.get("page_width")))
+    clipped = snapshot.get("clipped_text", [])
+    if clipped:
+        issues.append(finding("warning", "text_spacing_override_clipped_text",
+                              route, width, theme, selectors=clipped[:20]))
+    return issues
+
+
+def test_text_spacing_override(page: Page, route: str, width: int,
+                                theme: str) -> list[dict[str, Any]]:
+    """Apply the WCAG 1.4.12 override values and check for lost layout content."""
+    style = page.add_style_tag(content="""
+      body * {
+        line-height: 1.5 !important;
+        letter-spacing: 0.12em !important;
+        word-spacing: 0.16em !important;
+      }
+      body p { margin-block-end: 2em !important; }
+    """)
+    try:
+        snapshot = page.evaluate("""() => {
+          const textNodes = [...document.querySelectorAll(
+            "h1,h2,h3,h4,p,li,dt,dd,label,button,a,small,summary,th,td"
+          )].filter(node => (node.innerText || node.textContent || "").trim());
+          const clipped = textNodes.filter(node => {
+            let parent = node;
+            while (parent && parent !== document.body) {
+              const style = getComputedStyle(parent);
+              if (["hidden", "clip"].includes(style.overflowX) &&
+                  parent.scrollWidth > parent.clientWidth + 1) return true;
+              parent = parent.parentElement;
+            }
+            return false;
+          }).slice(0, 30).map(node =>
+            node.id ? "#" + node.id : node.tagName.toLowerCase() +
+              [...node.classList].slice(0, 2).map(name => "." + name).join("")
+          );
+          return {
+            horizontal_overflow: document.documentElement.scrollWidth > innerWidth + 1,
+            page_width: document.documentElement.scrollWidth,
+            clipped_text: [...new Set(clipped)]
+          };
+        }""")
+    finally:
+        style.evaluate("(node) => node.remove()")
+    return text_spacing_findings(snapshot, route, width, theme)
+
+
 def theme_palette_is_identical(dark: dict[str, str], light: dict[str, str],
                                required_tokens: tuple[str, ...]) -> bool:
     """Flag only when every core surface/text token is unchanged across themes."""
@@ -401,6 +456,7 @@ def run_audit(base_url: str, paths: list[str], widths: list[int], themes: list[s
                         for item in snap["clippedControls"]:
                             findings.append(finding("error","interactive_control_clipped",route,width,theme,**item))
                         findings.extend(contrast_findings(snap["contrastSamples"],route,width,theme))
+                        findings.extend(test_text_spacing_override(page,route,width,theme))
                         if snap["manualContrastReviewCount"]:
                             findings.append(finding("info","gradient_contrast_manual_review",route,width,theme,
                                                     candidates=snap["manualContrastReviewCount"]))
