@@ -106,3 +106,15 @@ For future improvements, add:
 **Reusable rule:** Before redesign implementation, audit the existing cascade and scripts; replace stacked override layers with a shared source of truth when pages genuinely share a system. Privacy copy must be mapped to actual runtime code and third-party tags, not inferred from product marketing claims.
 
 **Limitations:** A successful Pages workflow is not proof of fresh CDN content. Static source validation does not replace browser rendering, keyboard/touch testing or a live fetch.
+
+
+## 2026-12-27 — UI audit orchestration and dual-theme enforcement
+
+**Area:** Central playbook and Video Frame Extractor branch vf.
+
+- Added a reusable UI audit/repair protocol with complete dark/light semantic theme requirements, WCAG AA contrast targets, screenshot matrix, responsive/layout/network checks, sanitized agent tasks and a run/pass-specific success handshake.
+- The handshake requires both a central context update and a fetched-back central commit that is verifiably reachable from main before the orchestrator runs the post-repair audit.
+- Reusable implementation is being introduced in VF as a Playwright Python runner, targeted helper tests, local context/rules, and a scheduled/on-change GitHub Actions screenshot audit.
+- Raw user-message text is excluded from repository records, reports, agent tasks, commit messages and telemetry. Artifacts are limited to technical diagnostics and fixture/blank-state screenshots.
+
+**Reusable rule:** A process exit is not an agent success signal. Wait for a run/pass-matched signal and verify its playbook commit on main before re-auditing. Keep visual heuristic findings distinct from confirmed defects, bound repair passes and preserve screenshots/reports as CI artifacts instead of source changes.
