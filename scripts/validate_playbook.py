@@ -18,6 +18,7 @@ REQUIRED = (
     "docs/agent-autonomy-and-self-improvement.md",
     "docs/agent-context-and-learning.md",
     "docs/command-understanding-and-clarification.md",
+    "docs/command-execution-and-verification.md",
     "docs/mandatory-repository-change-gate.md",
     "docs/github-command-patterns.md",
     "docs/ui-and-code-standards.md",
@@ -37,8 +38,8 @@ REQUIRED = (
     "tools/video-frame-extractor/test_diagnostics.py",
     "tools/video-frame-extractor/test_ui_audit.py",
     "tools/video-frame-extractor/test_workflow_monitor.py",
-    "scripts/validate_playbook.py", "scripts/verify_pages.py",
-    "scripts/test_verify_pages.py",
+    "scripts/validate_playbook.py", "scripts/test_validate_playbook.py",
+    "scripts/verify_pages.py", "scripts/test_verify_pages.py",
     "templates/AI-CONTEXT.md", "templates/AGENTS.md",
     "templates/SESSION-HANDOFF.md", "templates/DECISIONS.md",
     "templates/REPOSITORY-OPERATION-RECORD.md",
@@ -65,6 +66,17 @@ FENCE_START = re.compile(r"^\s{0,3}(\x60{3,}|~{3,})")
 ACTION_LINE = re.compile(r"^\s*uses:\s*([^\s#]+)")
 COMMIT_SHA = re.compile(r"\b[0-9a-f]{40}\b", re.IGNORECASE)
 ACTIONS_RUN_ID = re.compile(r"\b[0-9]{10,}\b")
+LEGACY_CENTRAL_REPO_URL = re.compile(
+    r"https://github\.com/toptstudio/ToptStudio-Agent-Playbook(?:/|\b)",
+    re.IGNORECASE,
+)
+
+
+def check_central_repo_urls(markdown: str, source: str) -> list[str]:
+    """Reject links to the pre-rename central repository path."""
+    if LEGACY_CENTRAL_REPO_URL.search(markdown):
+        return [f"Stale central playbook URL in {source}; use toptstudio/Agent-Playbook."]
+    return []
 
 
 def _inline_link_targets(line: str):
@@ -163,6 +175,7 @@ def main() -> int:
         except UnicodeDecodeError:
             errors.append(f"Not UTF-8 Markdown: {source}")
             continue
+        errors.extend(check_central_repo_urls(content, source))
         if COMMIT_SHA.search(content) or ACTIONS_RUN_ID.search(content):
             errors.append(f"Transient commit/run identifiers must not be stored in Markdown: {source}")
         for target in local_targets(content):
@@ -175,7 +188,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"OK: {len(REQUIRED)} required files exist, retired files are absent, local Markdown links resolve and workflow actions are SHA-pinned.")
+    print(f"OK: {len(REQUIRED)} required files exist, retired files are absent, local Markdown links resolve, central URLs are current and workflow actions are SHA-pinned.")
     return 0
 
 

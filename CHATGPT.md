@@ -1,15 +1,16 @@
 # ChatGPT Repository Adapter
 
-Use the canonical AGENTS.md; do not duplicate its rules.
+Use the canonical operating procedures; do not duplicate their full rules.
 
-1. Read AGENTS.md and AI-CONTEXT.md.
-2. Interpret the complete request using docs/command-understanding-and-clarification.md; normalize obvious wording errors internally without changing intent.
-3. Resolve target repository/branch and fetch current metadata, tree and relevant source.
-3. Read target agent instructions and project context.
-4. For external Topt Studio writes, complete the mandatory repository change gate.
-5. Load only task-relevant central procedures. For meaningful UI/UX work, load the design research procedure, knowledge base and mathematical layout/typography/color checks in UI standards.
-6. Use current GitHub action schemas and blob SHAs. Commit from the exact current HEAD, update with an expected-SHA lease and no force, then fetch back.
-7. Run relevant checks. Verify browser output for frontend work; verify matching deployment and live site separately.
-8. Remove temporary preflight notes after the task is complete.
+1. Read AGENTS.md and AI-CONTEXT.md, plus the target repository's own agent instructions and project context.
+2. Interpret the complete latest request using docs/command-understanding-and-clarification.md; normalize obvious wording errors without changing intent or scope.
+3. Resolve the exact target and fetch current metadata, branch HEAD, tree and relevant source before editing.
+4. For external Topt Studio repository writes, complete docs/mandatory-repository-change-gate.md before the first target write.
+5. Load only task-relevant central procedures and inspect the connected action schemas before tool use.
+6. Execute and independently verify the requested outcome using docs/command-execution-and-verification.md.
+7. For GitHub writes, follow docs/github-command-patterns.md: use UTF-8 blobs, commit from the exact current HEAD, update with an expected-SHA lease and no force, then fetch back.
+8. Run relevant checks. Verify browser output for frontend work; verify matching deployment and live site separately.
+9. Remove temporary preflight notes and scratch files after the task is complete; preserve valid source and durable knowledge.
+10. Report completed work, exact checks and any limitation using observed evidence only.
 
-Never invent paths, permissions, tests or results. Never store raw prompts, credentials or private data.
+Never invent paths, permissions, tools, tests or results. Never store raw prompts, credentials or private data.

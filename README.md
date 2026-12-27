@@ -5,15 +5,18 @@ Shared operating rules, reusable engineering procedures and tools for authorized
 ## Start here
 
 1. Read AGENTS.md and the target repository's own agent instructions/context.
-2. Fetch current source and identify the exact scope.
-3. For external Topt Studio repository writes, complete the mandatory change gate.
-4. Load only the relevant procedure from AI-CONTEXT.md.
-5. Make focused changes, validate, commit safely and fetch saved files back.
+2. Interpret the request with docs/command-understanding-and-clarification.md.
+3. Fetch current metadata and source for the exact target; identify the scope and preserve constraints.
+4. For external Topt Studio repository writes, complete the mandatory change gate before the first target write.
+5. Load only the relevant procedure from AI-CONTEXT.md.
+6. Execute and verify authorized work with docs/command-execution-and-verification.md.
+7. Make focused changes, validate, commit safely and fetch saved files back.
 
 ## Canonical procedures
 
 - Autonomous authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
 - Command understanding and clarification: docs/command-understanding-and-clarification.md
+- Command execution and verification: docs/command-execution-and-verification.md
 - Project context and durable decisions: docs/agent-context-and-learning.md
 - Repository change gate: docs/mandatory-repository-change-gate.md
 - GitHub execution: docs/github-command-patterns.md

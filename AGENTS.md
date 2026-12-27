@@ -5,9 +5,10 @@ Canonical operating rules for authorized work across Topt Studio repositories. P
 ## Task entry
 
 1. Interpret the complete latest request using docs/command-understanding-and-clarification.md; resolve target, outcome, scope, exclusions and acceptance checks.
-2. Read the target agent entry point, project context and relevant current source.
-3. Read only the central procedures needed for this task. AI-CONTEXT.md is the procedure index.
-4. Follow the latest user instruction and current source; do not revive superseded decisions.
+2. Resolve the exact target. Read its agent entry point, project context and relevant current source before editing.
+3. Read only the central procedures needed for this task. AI-CONTEXT.md is the procedure index. Complete the mandatory repository change gate before writing to another Topt Studio repository.
+4. Follow docs/command-execution-and-verification.md to establish authority, discover the correct capability, plan and execute the work, handle failures and independently verify the outcome.
+5. Follow the latest user instruction and current source; do not revive superseded decisions.
 
 ## Authority and precedence
 
@@ -21,7 +22,7 @@ Before writing to another Topt Studio repository, complete docs/mandatory-reposi
 
 ## Quality
 
-Inspect callers, data flow, dynamic references, dependencies and tests before editing. Preserve public interfaces, URLs, formats, accessibility and working behavior. Prefer existing tools; remove duplicates only when equivalence is proven. Keep source readable; minify only production output through the existing build pipeline. Test meaningful changes and fetch committed files back.
+Inspect callers, data flow, dynamic references, dependencies and tests before editing. Preserve public interfaces, URLs, formats, accessibility and working behavior. Prefer existing tools; remove duplicates only when equivalence is proven. Keep source readable; minify only production output through the existing build pipeline. Test meaningful changes, independently verify saved results and fetch committed files back.
 
 For frontend work, follow docs/ui-and-code-standards.md and the UI audit procedure. For design research, use the canonical research procedure and knowledge base.
 

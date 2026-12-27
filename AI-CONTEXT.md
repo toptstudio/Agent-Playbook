@@ -9,7 +9,8 @@ Purpose: locate canonical rules, procedures, tools and project facts. Read only 
 
 ## Core procedures
 - docs/agent-autonomy-and-self-improvement.md: delegated scope and playbook learning.
-- docs/command-understanding-and-clarification.md: normalize imperfect wording, preserve intent and ask only material clarifications.
+- docs/command-understanding-and-clarification.md: interpret imperfect wording, preserve intent and decide whether clarification is material.
+- docs/command-execution-and-verification.md: authority, capability discovery, execution, failure recovery, independent verification and closeout.
 - docs/agent-context-and-learning.md: project context and durable decisions.
 - docs/mandatory-repository-change-gate.md: preflight before external Topt Studio repository writes.
 - docs/github-command-patterns.md: GitHub reads, SHA-safe writes, commits and fetch-back.
