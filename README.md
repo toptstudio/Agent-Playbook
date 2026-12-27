@@ -19,7 +19,7 @@ A portable operating core for GitHub-connected AI agents: safe execution, contex
 | Private backup | User-approved project context snapshots | A separate verified private repository or secure storage |
 | Temporary session | Unfinished task state only | Active conversation or temporary handoff |
 
-The public backups/ folder contains backup policy/templates and the intentionally preserved public Video Frame Extractor archive. It is not private backup storage; never commit personal or private backup payloads here. Never commit actual personal context or private backups here. Read [Context, Memory, Backups and Shared Knowledge Governance](docs/agent-context-and-learning.md) before importing or backing up project context.
+The public backups/ folder contains backup policy/templates and the intentionally preserved public Video Frame Extractor archive. It is not private backup storage; never commit personal context or private backup payloads here. Read [Context, Memory, Backups and Shared Knowledge Governance](docs/agent-context-and-learning.md) before importing or backing up project context.
 
 ## Adoption
 
