@@ -80,6 +80,8 @@ Never accept an old signal, a signal from another run, a nonzero agent exit, or 
 
 Use the schema described in `templates/UI-AUDIT-AGENT-SIGNAL.md`. The playbook commit must be a full Git SHA fetched back from central `main`; the orchestrator must verify it exists or receive a trusted verification result before accepting the signal. The target may be a ready worktree or a target commit, but it must be explicit.
 
+The run-specific signal must explicitly contain `playbook_fetched_back: true` in addition to `playbook_updated: true`; the runner verifies that the reported commit is an ancestor of central `main` before it begins post-repair checks.
+
 The agent must:
 - read central and target context;
 - make the smallest coherent fix, preserving working behavior;
