@@ -37,9 +37,37 @@ Inspect current source, references and user modifications. Preserve product beha
 - Preserve service-worker scope, cache paths, manifests and all asset consumers during file moves.
 - Base privacy disclosures on actual code, storage, hosting and third-party behavior.
 
+## Automatic production asset minification
+
+For every authorised frontend change that affects browser-delivered HTML, CSS or JavaScript, agents **must ensure production assets are minified automatically as part of the project's build/release path**. Treat this as a required production step, not an optional cleanup or a one-time manual command.
+
+1. Inspect the repository's actual build, deployment and asset-reference contracts first. Extend the existing build/bundler/CI minification stage when one exists.
+2. When no suitable build stage exists, add the smallest deterministic project-local minification step and connect it to the authorised build/release workflow. Do not silently change the hosting provider, Pages source branch/root, published URL paths or deployment contract. When wiring a build would cross the user's authorised scope or cannot preserve deployment behavior, report the blocker instead of claiming minification is complete.
+3. Minify the production HTML, CSS and JavaScript outputs that the browser actually receives, including inline CSS/JS only through a parser-aware HTML minifier. Do not minify documentation, tests, source maps, vendor code, already-minified files or non-browser source files indiscriminately.
+4. Use maintained, language-aware tools rather than regular expressions or whitespace deletion:
+   - JavaScript: [Terser](https://github.com/terser/terser) or the existing bundler's maintained minifier.
+   - CSS: [cssnano with PostCSS](https://cssnano.github.io/cssnano/docs/introduction/) or the existing bundler's maintained CSS minifier.
+   - HTML: [html-minifier-terser](https://github.com/terser/html-minifier-terser) or the existing HTML-aware build tool.
+5. Keep canonical source files readable and reviewable. Write minified outputs to the configured build directory (commonly `dist/`) or the repository's established generated-asset destination; never overwrite maintained source files by default. Deploy the generated output only when the verified deployment contract expects it.
+6. Pin build-tool versions and retain the project's lockfile. Make the build fail clearly if a required minifier fails. Avoid unpinned network-fetched `npx latest` commands in production.
+7. Configure HTML minification deliberately: HTML minifier options are configurable and many are disabled by default. Preserve meaningful whitespace in text-sensitive elements, required comments, license/copyright notices, structured data, accessibility attributes, custom-element fragments and runtime-sensitive markup. Preserve source maps and legal comment banners when required.
+8. Do not double-minify inputs or produce competing copies of the same asset. Keep asset names, import paths, cache headers, CSP/SRI hashes, manifest references and service-worker precache entries consistent with the generated output.
+
+### Minification verification
+
+Before calling the task complete:
+
+- Confirm the release pipeline consumes the minified outputs rather than the readable source by accident.
+- Parse/validate generated HTML, CSS and JavaScript; check every generated asset reference, module/import path, source-map URL, manifest and service-worker cache entry.
+- Run the project's tests and a real-browser smoke/regression check against the generated production output at representative desktop and mobile widths. Confirm scripts, styles, navigation, forms and core product behavior still work.
+- Compare source/output byte sizes and report the actual reduction. Never claim a performance gain from byte-size reduction alone.
+- Fetch generated outputs back or inspect the build artifact; distinguish source committed, minification build passed, deployment succeeded and public live output verified.
+
+If a static repository serves source files directly and no safe generated-output route exists, do not replace them in-place merely to meet this rule. First establish a reversible build/deployment path within the user's authority; otherwise disclose the blocker.
+
 ## Code optimization
 
-Use the existing formatter, linter, compiler, bundler and minifier. Keep maintained source readable. Generate minified production output only when the project's build/deployment pipeline expects it; preserve required licences and source maps. Do not add tooling or generated files solely to reduce line count.
+Use the existing formatter, linter, compiler, bundler and language-specific tools. Keep maintained source readable. For browser-delivered HTML, CSS and JavaScript, follow the mandatory production minification procedure above.
 
 Before consolidating or deleting code, prove equivalence and inspect side effects. Run focused tests and regression checks; compare size/performance where meaningful. If behavior cannot be verified, do not perform the optimization autonomously.
 

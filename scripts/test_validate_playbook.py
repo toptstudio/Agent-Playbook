@@ -5,11 +5,40 @@ from validate_playbook import (
     check_central_audit_handshake,
     check_central_checkout_refs,
     check_central_repo_urls,
+    check_frontend_minification_policy,
     check_readme_title,
 )
 
 
 class CentralRepositoryReferenceTests(unittest.TestCase):
+    def test_accepts_automatic_production_minification_policy(self):
+        policy = """
+## Automatic production asset minification
+
+Agents must automatically minify production HTML, CSS and JavaScript.
+Use Terser, cssnano and html-minifier-terser. Keep readable source files,
+preserve source maps, and run minification verification.
+"""
+        self.assertEqual(check_frontend_minification_policy(policy), [])
+
+    def test_rejects_missing_automatic_minification_policy(self):
+        errors = check_frontend_minification_policy("# UI Standards\\n")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("automatic production asset minification", errors[0])
+
+    def test_rejects_incomplete_minifier_toolchain(self):
+        policy = """
+## Automatic production asset minification
+
+Automatically minify production HTML, CSS and JavaScript.
+Keep readable source files, source maps and minification verification.
+"""
+        errors = check_frontend_minification_policy(policy)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("terser", errors[0])
+        self.assertIn("cssnano", errors[0])
+        self.assertIn("html-minifier-terser", errors[0])
+
     def test_accepts_agent_playbook_product_title(self):
         self.assertEqual(check_readme_title("# Agent Playbook\n\nShared agent core."), [])
 

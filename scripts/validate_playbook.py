@@ -101,6 +101,23 @@ def check_readme_title(markdown: str) -> list[str]:
     return []
 
 
+def check_frontend_minification_policy(markdown: str) -> list[str]:
+    """Require the shared automatic production minification contract."""
+    heading = "## Automatic production asset minification"
+    if heading not in markdown:
+        return ["UI/code standards must define automatic production asset minification."]
+    section = markdown.split(heading, 1)[1].split("\n## ", 1)[0].lower()
+    required = (
+        "automatically", "production", "html", "css", "javascript",
+        "terser", "cssnano", "html-minifier-terser", "readable",
+        "source maps", "minification verification",
+    )
+    missing = [term for term in required if term not in section]
+    if missing:
+        return ["Automatic minification policy is incomplete; missing: " + ", ".join(missing) + "."]
+    return []
+
+
 def check_central_repo_urls(markdown: str, source: str) -> list[str]:
     """Reject stale central repository names and default-branch links."""
     errors = []
@@ -234,6 +251,12 @@ def main() -> int:
     readme_path = ROOT / "README.md"
     if readme_path.is_file():
         errors.extend(check_readme_title(readme_path.read_text(encoding="utf-8")))
+
+    ui_standards_path = ROOT / "docs/ui-and-code-standards.md"
+    if ui_standards_path.is_file():
+        errors.extend(check_frontend_minification_policy(
+            ui_standards_path.read_text(encoding="utf-8")
+        ))
 
     for rel in WORKFLOWS:
         path = ROOT / rel
