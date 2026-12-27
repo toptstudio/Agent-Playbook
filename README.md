@@ -1,18 +1,28 @@
 # Topt Studio Agent Playbook
 
-Shared operating rules, reusable engineering procedures and tools for authorized Topt Studio repository work.
+Reusable operating rules, engineering procedures and context templates for GitHub-connected AI agents.
 
 ## Start here
 
-1. Read AGENTS.md and the target repository's own agent instructions/context.
-2. Interpret the request with docs/command-understanding-and-clarification.md.
-3. Fetch current metadata and source for the exact target; identify the scope and preserve constraints.
-4. For external Topt Studio repository writes, complete the mandatory change gate before the first target write.
-5. Load only the relevant procedure from AI-CONTEXT.md.
-6. Execute and verify authorized work with docs/command-execution-and-verification.md.
-7. Make focused changes, validate, commit safely and fetch saved files back.
+- For a first-time adoption or a fresh agent environment without a verified onboarding record, complete the First-Session Onboarding and Repository Adoption procedure in full before project work.
+- After onboarding, read the target repository's own instructions and verified context, interpret the request with docs/command-understanding-and-clarification.md, and load only the task-relevant procedures from AI-CONTEXT.md.
+- Fetch current metadata and source for the exact target; identify the scope and preserve constraints.
+- For external Topt Studio repository writes, complete the mandatory change gate before the first target write.
+- Execute and verify authorized work with docs/command-execution-and-verification.md.
+- Make focused changes, validate, commit safely and fetch saved files back.
+
+## Use it in your own AI workspace
+
+**Short description:** A portable operating playbook for GitHub-connected AI agents, with safe repository workflows, project-context continuity, engineering standards and independent verification.
+
+1. Fork this repository into your GitHub account, or copy/adapt its entry points into an existing project repository.
+2. Connect the supported GitHub integration in your AI workspace and authorize the intended repository.
+3. Ask the agent to complete the first-session onboarding procedure. It reads the full rule set before asking which project repository and project name should receive isolated context.
+
+The playbook does not install the GitHub integration, create a fork automatically, guarantee support on every model/account, or unlock paid features. Connector availability and permissions depend on the AI service and the user's account.
 
 ## Canonical procedures
+- First-session onboarding and repository adoption: docs/first-session-onboarding-and-repository-adoption.md
 
 - Autonomous authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
 - Command understanding and clarification: docs/command-understanding-and-clarification.md

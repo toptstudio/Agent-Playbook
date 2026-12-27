@@ -1,6 +1,9 @@
 # Playbook Context Map
 
-Purpose: locate canonical rules, procedures, tools and project facts. Read only what the task needs.
+Purpose: locate canonical rules, procedures, tools and project facts. On first adoption or when no valid onboarding record exists, follow docs/first-session-onboarding-and-repository-adoption.md and read the complete rule set; after that, load only what the task needs.
+
+## First-session onboarding
+- docs/first-session-onboarding-and-repository-adoption.md: complete initial read-through, understanding check, destination-project selection, GitHub connection and context backup/adoption rules.
 
 ## Entry points
 - AGENTS.md: shared authority, precedence, safety and quality contract.

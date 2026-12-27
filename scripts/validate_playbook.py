@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "README.md", "AGENTS.md", "CHATGPT.md", "AI-CONTEXT.md",
+    "docs/first-session-onboarding-and-repository-adoption.md",
     "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
     ".github/workflows/verify-pages-live.yml",
     ".github/workflows/playbook-validation.yml",

@@ -2,6 +2,8 @@
 
 Use the canonical operating procedures; do not duplicate their full rules.
 
+On first adoption or without a verified onboarding record, complete docs/first-session-onboarding-and-repository-adoption.md in full before starting project work. Read every canonical rule document and reusable template end to end, confirm understanding, then resolve the destination repository and project name. Do not assume a new chat has loaded the playbook.
+
 1. Read AGENTS.md and AI-CONTEXT.md, plus the target repository's own agent instructions and project context.
 2. Interpret the complete latest request using docs/command-understanding-and-clarification.md; normalize obvious wording errors without changing intent or scope.
 3. Resolve the exact target and fetch current metadata, branch HEAD, tree and relevant source before editing.

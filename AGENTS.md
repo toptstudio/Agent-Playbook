@@ -2,6 +2,10 @@
 
 Canonical operating rules for authorized work across Topt Studio repositories. Project facts stay in the target repository or projects/<slug>/.
 
+## First-session initialization
+
+When this playbook is first adopted in an AI workspace, or no verified onboarding record exists for the current playbook revision, complete docs/first-session-onboarding-and-repository-adoption.md before project work. Read every canonical rule document and reusable template in full, then summarize the operating rules and identify the target project. Do not assume a fresh chat has loaded this repository. Reuse a valid onboarding record and read only changed rules on later sessions.
+
 ## Task entry
 
 1. Interpret the complete latest request using docs/command-understanding-and-clarification.md; resolve target, outcome, scope, exclusions and acceptance checks.
