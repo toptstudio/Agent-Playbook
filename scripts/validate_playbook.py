@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate core playbook files and local Markdown links; reject retired duplicates."""
+"""Check required playbook files, local Markdown links and immutable action refs."""
 from __future__ import annotations
 
 import re
@@ -16,12 +16,12 @@ REQUIRED = (
     ".github/workflows/reusable-vf-ui-audit.yml",
     ".github/workflows/reusable-vf-workflow-monitor.yml",
     "docs/agent-autonomy-and-self-improvement.md",
-    "docs/design-research-and-knowledge.md",
-    "docs/design-knowledge-base.md",
     "docs/agent-context-and-learning.md",
     "docs/mandatory-repository-change-gate.md",
     "docs/github-command-patterns.md",
     "docs/ui-and-code-standards.md",
+    "docs/design-research-and-knowledge.md",
+    "docs/design-knowledge-base.md",
     "docs/automated-ui-audit-and-repair.md",
     "docs/workflow-run-monitoring-and-cleanup.md",
     "docs/deployment-and-live-verification.md",
@@ -30,47 +30,113 @@ REQUIRED = (
     "projects/video-frame-extractor/AI-CONTEXT.md",
     "tools/video-frame-extractor/README.md",
     "tools/video-frame-extractor/requirements.txt",
+    "tools/video-frame-extractor/diagnostics.py",
     "tools/video-frame-extractor/ui_audit.py",
     "tools/video-frame-extractor/workflow_monitor.py",
+    "tools/video-frame-extractor/test_diagnostics.py",
     "tools/video-frame-extractor/test_ui_audit.py",
     "tools/video-frame-extractor/test_workflow_monitor.py",
+    "scripts/validate_playbook.py", "scripts/verify_pages.py",
+    "scripts/test_verify_pages.py",
     "templates/AI-CONTEXT.md", "templates/AGENTS.md",
     "templates/SESSION-HANDOFF.md", "templates/DECISIONS.md",
     "templates/REPOSITORY-OPERATION-RECORD.md",
     "templates/UI-AUDIT-AGENT-SIGNAL.md",
-    "scripts/validate_playbook.py", "scripts/verify_pages.py",
 )
 RETIRED = (
     "docs/chatgpt-codex-compatibility.md",
     "docs/other-repository-editing.md",
     "docs/repository-adoption.md",
     "docs/research-based-ui-engineering.md",
+    "docs/operations/vf-public-pages-repair.md",
     "templates/improvement-log-entry.md",
     "templates/project-adoption-checklist.md",
     "templates/WORK-LOG.md",
 )
-LINK = re.compile(r"!??\[[^\]]*\]\(([^)]+)\)")
-FENCE = chr(96) * 3
+WORKFLOWS = (
+    ".github/workflows/verify-pages-live.yml",
+    ".github/workflows/playbook-validation.yml",
+    ".github/workflows/reusable-vf-ui-audit.yml",
+    ".github/workflows/reusable-vf-workflow-monitor.yml",
+)
+LINK_START = re.compile(r"!?\[[^\]]*\]\(")
+FENCE_START = re.compile(r"^\s{0,3}(\x60{3,}|~{3,})")
+ACTION_LINE = re.compile(r"^\s*uses:\s*([^\s#]+)")
 COMMIT_SHA = re.compile(r"\b[0-9a-f]{40}\b", re.IGNORECASE)
 ACTIONS_RUN_ID = re.compile(r"\b[0-9]{10,}\b")
 
 
+def _inline_link_targets(line: str):
+    """Yield inline Markdown destinations, including balanced URL parentheses."""
+    line = re.sub(chr(96) + r"+.*?" + chr(96) + r"+", "", line)
+    for match in LINK_START.finditer(line):
+        index = match.end()
+        if index < len(line) and line[index] == "<":
+            end = line.find(">", index + 1)
+            if end != -1:
+                yield line[index + 1:end]
+            continue
+        start = index
+        depth = 0
+        escaped = False
+        while index < len(line):
+            char = line[index]
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == "(":
+                depth += 1
+            elif char == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif char.isspace() and depth == 0:
+                break
+            index += 1
+        target = line[start:index].strip()
+        if target:
+            yield target
+
+
 def local_targets(markdown: str):
-    in_fence = False
+    fence_char = None
+    fence_length = 0
     for line in markdown.splitlines():
-        if line.lstrip().startswith(FENCE) or line.lstrip().startswith("~~~"):
-            in_fence = not in_fence
+        fence = FENCE_START.match(line)
+        if fence:
+            marker = fence.group(1)
+            char = marker[0]
+            if fence_char is None:
+                fence_char, fence_length = char, len(marker)
+            elif char == fence_char and len(marker) >= fence_length:
+                fence_char, fence_length = None, 0
             continue
-        if in_fence:
+        if fence_char is not None:
             continue
-        for raw in LINK.findall(line):
-            target = raw.strip().split()[0].strip("<>")
+        for raw in _inline_link_targets(line):
+            target = raw.strip()
             parsed = urlsplit(target)
             if parsed.scheme or parsed.netloc or target.startswith("#"):
                 continue
             path = unquote(parsed.path)
             if path:
                 yield path
+
+
+def check_action_pins(path: Path) -> list[str]:
+    errors = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        match = ACTION_LINE.match(line)
+        if not match:
+            continue
+        action = match.group(1)
+        if action.startswith("./"):
+            continue
+        revision = action.rsplit("@", 1)[-1] if "@" in action else ""
+        if not re.fullmatch(r"[0-9a-f]{40}", revision, re.IGNORECASE):
+            errors.append(f"{path.relative_to(ROOT)}:{number}: external action must use a full 40-character commit SHA")
+    return errors
 
 
 def main() -> int:
@@ -80,7 +146,12 @@ def main() -> int:
             errors.append(f"Missing required file: {rel}")
     for rel in RETIRED:
         if (ROOT / rel).exists():
-            errors.append(f"Retired duplicate file remains: {rel}")
+            errors.append(f"Retired or temporary file remains: {rel}")
+
+    for rel in WORKFLOWS:
+        path = ROOT / rel
+        if path.is_file():
+            errors.extend(check_action_pins(path))
 
     for doc in ROOT.rglob("*.md"):
         if ".git" in doc.parts:
@@ -103,7 +174,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"OK: {len(REQUIRED)} core files exist, retired duplicates are absent and local Markdown links resolve.")
+    print(f"OK: {len(REQUIRED)} required files exist, retired files are absent, local Markdown links resolve and workflow actions are SHA-pinned.")
     return 0
 
 

@@ -1,4 +1,7 @@
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 import workflow_monitor as monitor
 
 
@@ -93,6 +96,28 @@ class WorkflowMonitorTests(unittest.TestCase):
         self.assertEqual(
             monitor.eligible_cancelled_runs([forked], "vf", self.head, self.audit, self.pages), []
         )
+
+    def test_cleanup_stops_if_branch_head_changes_before_delete(self):
+        cancelled = run(97, monitor.UI_AUDIT_NAME, "b" * 40, "completed", "cancelled",
+                        "2026-12-27T09:00:00Z")
+        with (
+            patch.object(monitor, "branch_head", side_effect=[self.head, "c" * 40]),
+            patch.object(monitor, "collect_runs", return_value=[self.audit, self.pages]),
+            patch.object(monitor, "collect_failure_summaries", return_value=[]),
+            patch.object(monitor, "current_release_gate",
+                         return_value=(True, "Release gate passed.", self.audit, self.pages)),
+            patch.object(monitor, "eligible_cancelled_runs", return_value=[cancelled]),
+            patch.object(monitor, "api_request") as delete_run,
+            patch.object(monitor, "append_step_summary"),
+            redirect_stdout(StringIO()),
+        ):
+            report = monitor.run_monitor(
+                monitor.EXPECTED_REPOSITORY, "test-token", "vf", True, 3
+            )
+        self.assertEqual(report["candidate_count"], 0)
+        self.assertEqual(report["deleted_runs"], [])
+        self.assertIn("HEAD changed", report["cleanup_gate"])
+        delete_run.assert_not_called()
 
     def test_log_sanitization_removes_query_and_secret(self):
         line = monitor.sanitize_log_line(

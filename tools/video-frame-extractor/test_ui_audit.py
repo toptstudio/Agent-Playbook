@@ -43,6 +43,15 @@ class UiAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ui_audit.validate_signal_shape(dict(signal,playbook_fetched_back=False),"r1",2)
 
+    def test_theme_palette_allows_shared_brand_colours(self):
+        dark={"--page":"#101010","--surface":"#202020","--ink":"#ffffff","--accent":"#08f"}
+        light={"--page":"#ffffff","--surface":"#f5f5f5","--ink":"#111111","--accent":"#08f"}
+        self.assertFalse(ui_audit.theme_palette_is_identical(dark,light,("--page","--surface","--ink")))
+
+    def test_identical_core_theme_palette_is_detected(self):
+        palette={"--page":"#fff","--surface":"#fff","--ink":"#111"}
+        self.assertTrue(ui_audit.theme_palette_is_identical(palette,palette,("--page","--surface","--ink")))
+
     def test_both_theme_modes_are_required(self):
         ui_audit.validate_required_themes(["light", "dark"])
         ui_audit.validate_required_themes(["dark", "light", "dark"])

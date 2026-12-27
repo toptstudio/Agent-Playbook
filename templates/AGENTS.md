@@ -1,10 +1,7 @@
 # Project Agent Instructions
 
-Keep this file short and project-specific; shared rules live in the central playbook.
+Keep this file project-specific; shared rules live in the central playbook.
 
-Before substantial work:
-1. Read this repository's project context and README.
-2. Inspect current source, configuration, workflows and tests relevant to the request.
-3. Read central AGENTS.md and the mandatory repository change gate.
+Before substantial work, read the target README/context, inspect current source and relevant tests, then follow the central AGENTS.md and only the procedures needed. Complete the mandatory change gate before external Topt Studio repository writes.
 
-Record only durable project constraints. Fetch current source before writing, preserve unrelated behavior, run applicable checks and fetch changed files back. Never store raw prompts, secrets or private data.
+Record durable constraints only. Preserve unrelated behavior, validate changes and fetch committed files back. Never store raw prompts, credentials or private data.

@@ -1,18 +1,14 @@
-# Video Frame Extractor — Project Rules
+# Video Frame Extractor — Project Constraints
 
-## Product constraints
+## Product invariants
 
-- Video processing and frame extraction stay in the browser. Do not add an upload endpoint or analytics service without explicit authorization.
-- Preserve locale loading, RTL behavior and the vtf-locale preference.
-- Preserve the vtf-theme preference, guide/privacy/app navigation, metadata, service-worker scope/cache and existing output/download formats unless the task explicitly changes them.
-- Base privacy statements on actual storage, service-worker, advertising and hosting behavior. Local processing does not mean the whole site is offline or request-free.
+- Video decoding, frame extraction and downloads remain browser-side. Do not add media uploads, a processing backend or analytics without explicit authorization.
+- Preserve locales, RTL support and the vtf-locale preference.
+- Preserve vtf-theme, guide/privacy/app navigation, metadata, service-worker scope/cache, output formats and download behavior unless explicitly changed.
+- Base privacy statements on observed browser storage, service-worker, advertising, hosting and third-party behavior.
 
-## Frontend verification
+## Operations
 
-Follow the central UI/code standards and audit protocol. The audit and workflow tools live in tools/video-frame-extractor/; reusable workflows live in .github/workflows/reusable-vf-*.yml. Inspect screenshots and investigate heuristic warnings before calling them defects.
+The workflow monitor is restricted to this repository's vf branch and allowlisted audit/Pages workflows. Preserve failed, successful, queued, pending and active runs; cancellation deletion is gated by current-HEAD audit and deployment success, no active workflows and a maximum of three per pass. It is deterministic automation, not an AI coding agent.
 
-## Workflow monitor
-
-The monitor is restricted to VF's own vf branch and allowlisted audit/Pages workflows. Preserve failed, successful, queued, pending and active runs. It may remove at most three superseded completed cancellations per pass, only after current-HEAD audit and deployment gates pass and no monitored workflow is active. It is deterministic automation, not an AI coding agent.
-
-Read current target source and latest user scope before every edit. Shared operating rules are in the central AGENTS.md.
+Follow central AGENTS.md and relevant procedures. Fetch current source and latest user scope before every edit.

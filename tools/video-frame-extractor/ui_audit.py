@@ -20,8 +20,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urljoin, urlsplit, urlunsplit
+from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import Request, urlopen
+
+from diagnostics import safe_text, safe_url
 
 try:
     from playwright.sync_api import Page, sync_playwright
@@ -44,14 +46,8 @@ APP_TOKENS = (
     "--ink-2", "--muted", "--accent", "--accent-hover", "--on-accent",
     "--focus", "--focus-ring", "--field", "--frame", "--scrim", "--veil",
 )
-GUIDE_THEME_PAIRS = (
-    "--page", "--surface", "--surface-soft", "--ink", "--body", "--muted",
-    "--line", "--accent", "--link", "--header-bg", "--toc-bg",
-)
-APP_THEME_PAIRS = (
-    "--bg", "--panel", "--panel-2", "--ink", "--ink-2", "--muted",
-    "--line", "--accent", "--field",
-)
+GUIDE_THEME_PAIRS = ("--page", "--surface", "--ink")
+APP_THEME_PAIRS = ("--bg", "--panel", "--ink")
 
 LAYOUT_SCRIPT = r"""
 () => {
@@ -128,7 +124,8 @@ LAYOUT_SCRIPT = r"""
     if (!name && !n.closest("label")) missingNames.push(selector(n));
   }
   const ids=[...document.querySelectorAll("[id]")].map(n=>n.id);
-  const duplicateIds=ids.filter((id,i)=>ids.indexOf(id)!==i);
+  const seenIds=new Set(), duplicateIds=new Set();
+  for(const id of ids){if(seenIds.has(id))duplicateIds.add(id);else seenIds.add(id);}
   const brokenAnchors=[...document.querySelectorAll("a[href^='#']")]
     .map(a=>a.getAttribute("href").slice(1)).filter(id=>id&&!document.getElementById(id));
   const rootStyle=getComputedStyle(document.documentElement);
@@ -204,22 +201,6 @@ LAYOUT_SCRIPT = r"""
 )
 
 
-def safe_url(value: str) -> str:
-    """Remove query parameters and fragments from diagnostic URLs."""
-    try:
-        parts = urlsplit(value)
-        return urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
-    except ValueError:
-        return "[invalid-url]"
-
-
-def safe_text(value: str, limit: int = 260) -> str:
-    """Bound technical diagnostics and redact common credential-shaped values."""
-    value = re.sub(r"https?://[^\s)]+", lambda m: safe_url(m.group(0)), value or "")
-    value = re.sub(r"(?i)(token|password|secret|authorization)=\S+", r"\1=[redacted]", value)
-    return re.sub(r"[\r\n\t]+", " ", value)[:limit]
-
-
 def parse_rgb(value: str) -> tuple[float, float, float, float] | None:
     match = re.search(r"rgba?\(([^)]+)\)", value or "")
     if not match:
@@ -268,7 +249,7 @@ def contrast_findings(samples: list[dict[str, Any]], route: str, width: int,
         weight=str(sample.get("font_weight","400"))
         large=size>=24 or (size>=18.66 and weight in {"600","700","800","900","bold"})
         threshold=3.0 if large else 4.5
-        if ratio+0.01<threshold:
+        if ratio+0.0001<threshold:
             findings.append({"severity":"warning","category":"text_contrast","route":route,
                 "viewport":width,"theme":theme,"selector":sample.get("selector","unknown"),
                 "ratio":round(ratio,2),"required":threshold,
@@ -328,6 +309,12 @@ def test_theme_control(page: Page, expected: str, route: str, width: int) -> lis
         issues.append(finding("error","theme_interaction_failed",route,width,expected,
                               detail=safe_text(type(exc).__name__+": "+str(exc))))
     return issues
+
+
+def theme_palette_is_identical(dark: dict[str, str], light: dict[str, str],
+                               required_tokens: tuple[str, ...]) -> bool:
+    """Flag only when every core surface/text token is unchanged across themes."""
+    return bool(required_tokens) and all(dark.get(name) == light.get(name) for name in required_tokens)
 
 
 def run_audit(base_url: str, paths: list[str], widths: list[int], themes: list[str],
@@ -443,8 +430,9 @@ def run_audit(base_url: str, paths: list[str], widths: list[int], themes: list[s
             if dark is None or light is None:continue
             pairs=APP_THEME_PAIRS if route.endswith("/app.html") else GUIDE_THEME_PAIRS
             same=[name for name in pairs if dark.get(name)==light.get(name)]
-            if same:findings.append(finding("error","theme_palette_not_distinct",route,width,"both",
-                                              identical_tokens=same))
+            if theme_palette_is_identical(dark,light,pairs):
+                findings.append(finding("error","theme_palette_not_distinct",route,width,"both",
+                                        identical_tokens=same))
     dedup={json.dumps(item,sort_keys=True):item for item in findings}
     findings=list(dedup.values())
     return {"stage":stage,"timestamp_utc":datetime.now(timezone.utc).isoformat(),

@@ -1,69 +1,37 @@
-# UI, Design and Code Standards
+# UI and Code Standards
 
-## Preserve before improving
+## Preserve first
 
-- Inspect current branch/source before edits.
-- Preserve working layout, copy, navigation, URLs, IDs, product behavior and privacy/security boundaries unless the user requests a change.
-- Prefer the smallest targeted fix over a rewrite. Reuse existing design tokens, typography, spacing and interaction patterns.
-- Remove duplicated controls/copy and decoration that obscures the main task. Do not add containers, dependencies or promotional claims without a clear purpose.
+Inspect current source, references and user modifications. Preserve product behavior, public interfaces, URLs, IDs, data formats, accessibility, brand identity and privacy/security unless the request changes them. Prefer focused corrections over rewrites.
 
-## Hierarchy and responsive layout
+## Interface quality
 
-- Make purpose, accepted input, expected output and primary action clear early.
-- Use one primary action; keep documentation links secondary. Use clear, familiar labels.
-- Use a coherent type scale, readable line length (often 60–75 characters) and consistent spacing/grid.
-- Build mobile-first with content-driven breakpoints, Grid/Flexbox and fluid sizing. Useful primitives include `minmax(0,1fr)`, `min()`, `max()` and `clamp()`.
-- Check 320, 360, 390, 768, 1024 and 1440 CSS px as applicable. Prevent horizontal page scroll, collisions, clipped controls and unexpected wrapping.
-- Sticky headers/TOCs must not hide anchors or keyboard focus. Preserve direct hashes, back/forward navigation and reduced motion.
-- Two-sided footer rows should use a full-width grid such as `minmax(0,1fr) auto` and explicit right alignment.
+- Make purpose, required input, expected output and primary action clear.
+- Use semantic landmarks, native controls, clear labels and visible keyboard focus.
+- Use fluid layouts and content-driven breakpoints; prevent horizontal overflow, clipped controls and overlapping layers.
+- Support zoom, keyboard/touch/pointer, reduced motion, themes and localisation when the product supports them.
+- Check text contrast against WCAG 2.2 AA targets; manually review gradients, imagery, overlays and focus indicators.
+- Give users clear loading, success, failure and recovery states.
 
-## Visual layering and assets
+## Frontend engineering
 
-- Keep gradients, rings and pseudo-elements behind meaningful content. Use `pointer-events:none` for non-interactive decoration.
-- Label static illustrations as illustrative; never imply they show live application state.
-- Use consistent SVG icon weight/spacing. Label functional icon-only controls and hide decorative SVGs from assistive technology.
-- If a suitable brand SVG exists, use it as the only source for favicon/PWA exports. Derive only required formats; do not draw a second logo. Update HTML, manifest and service-worker cache together.
-- Keep routes at the root when hosting/routing depends on them. When moving assets, update every consumer, dynamic loader and cached path in the same change; preserve root worker scope.
+- Keep shared tokens/styles and common behavior in one source of truth.
+- Inspect CSS cascade, specificity, media queries and script initialization before removing code.
+- Avoid duplicate listeners, unnecessary dependencies, fonts, images, requests and abstractions.
+- Remove code only after checking imports, callers, dynamic references, registrations and runtime effects.
+- Preserve service-worker scope, cache paths, manifests and all asset consumers during file moves.
+- Base privacy disclosures on actual code, storage, hosting and third-party behavior.
 
-## Accessibility, themes and interaction
+## Code optimization
 
-- Use semantic landmarks and native controls with meaningful names.
-- Preserve visible keyboard focus, logical DOM/tab order, Escape/outside-click behavior and browser zoom.
-- Light and dark themes must include surfaces, text, borders, accents, controls, overlays, status states and focus. Switching themes must not reset content, selection, progress or navigation.
-- Target WCAG 2.2 AA text contrast: 4.5:1 normal text, 3:1 large text. Review non-text/focus contrast separately.
-- Gradients, opacity, images and pseudo-elements require screenshot/manual inspection; computed-color sampling alone is not proof.
-- Do not override native semantics with ARIA without a clear need.
+Use the existing formatter, linter, compiler, bundler and minifier. Keep maintained source readable. Generate minified production output only when the project's build/deployment pipeline expects it; preserve required licences and source maps. Do not add tooling or generated files solely to reduce line count.
 
-## Network, privacy and errors
+Before consolidating or deleting code, prove equivalence and inspect side effects. Run focused tests and regression checks; compare size/performance where meaningful. If behavior cannot be verified, do not perform the optimization autonomously.
 
-- Base privacy claims on actual code, storage, service-worker behavior, hosting and third-party integrations.
-- Distinguish local processing from network-dependent actions. Local processing does not mean the whole site is offline or never makes requests.
-- Give network actions understandable loading, success, failure, timeout and recovery states. Distinguish offline state from an individual failed request.
-- Prefer non-blocking accessible status regions over modal alerts for recoverable errors. Never report success when a request failed or cached content is stale.
+## SEO and static sites
 
-## CSS, JavaScript and performance
+Preserve canonical URLs, metadata, robots/sitemap directives, verification records, structured data and page-specific navigation. Check local links/assets. Where the project uses both sitemap.txt and sitemap.xml, retain its established order; Topt Studio sites conventionally list TXT first.
+ 
+## Design knowledge
 
-- Keep one source of truth for shared tokens/styles. Check cascade and specificity before removing overrides.
-- Keep page scripts focused; initialize after required elements exist, fail safely when optional APIs are unavailable and avoid duplicate event handlers.
-- Preserve hash/history behavior and use safe DOM APIs such as `textContent` for text.
-- Keep maintained source readable. Remove only demonstrably unused code and meaningless status comments; preserve licences, TODO/FIXME, directives, security notes and API documentation.
-- Avoid unnecessary UI libraries, fonts, images, requests and dependencies. Reserve media dimensions to reduce layout shifts.
-- Generate minified production outputs only through a real build pipeline; never minify maintained source in place.
-
-## Autonomous cleanup and optimization
-
-When the user has authorized work in a repository, agents may independently apply focused, low-risk improvements discovered in the code they inspect. This includes removing verified duplicate logic/styles/markup, consolidating repeated behavior behind an existing shared abstraction, deleting code proven unreachable or unused, simplifying expensive operations, improving loading/performance and correcting clear accessibility or reliability defects. Do not refactor merely to reduce line count; measure duplication and preserve the project's established architecture.
-
-Treat minification as a build optimization, not a source-editing style. Use the repository's existing minifier/bundler to generate production outputs when its build/release process expects them. Keep maintained source readable, preserve source maps when configured, retain required licences/copyright banners and verify generated output against source. Do not add a minification dependency or commit generated artifacts when the project does not already use that workflow.
-
-For every optimization, inspect callers and side effects, preserve public APIs and user-visible behavior, run focused tests plus relevant regression checks, and compare output/size/performance where meaningful. If equivalence cannot be established, do not perform the optimization autonomously.
-
-## SEO and static-site hygiene
-
-Preserve canonical URLs, page titles/descriptions, robots/sitemap directives, verification metadata, structured data and page-specific navigation. Check local links/assets. Keep TXT sitemap before XML sitemap where that is the project's established convention.
-
-## Evidence-based design learning
-
-Use [Design Research and Persistent Knowledge](design-research-and-knowledge.md) as the canonical process for studying trusted sources, separating evidence from inspiration, learning from human feedback and preserving reusable lessons in the [design knowledge base](design-knowledge-base.md). Established guidance informs decisions; it is not a template to copy.
-
-Use product comparators and visual showcases for inspiration only. Do not copy their branding, assets, proprietary implementation, upload model or unsupported claims. Validate the selected pattern against this product's users, requirements, accessibility needs and actual browser behaviour.
+For research, trusted references, user feedback and reusable design principles, use docs/design-research-and-knowledge.md and docs/design-knowledge-base.md. Do not duplicate those rules here.

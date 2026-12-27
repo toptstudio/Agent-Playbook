@@ -40,13 +40,13 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Check out the exact deployed project commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ inputs.deployment_sha }}
           persist-credentials: false
 
       - name: Check out the central verifier
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: toptstudio/ToptStudio-Agent-Playbook
           ref: main

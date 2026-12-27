@@ -13,8 +13,10 @@ import re
 import sys
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode, urlsplit, urlunsplit
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
+
+from diagnostics import sanitize_log_line
 
 API_ROOT = "https://api.github.com"
 UI_AUDIT_NAME = "Responsive UI Audit"
@@ -23,7 +25,6 @@ MONITORED_NAMES = {UI_AUDIT_NAME, PAGES_NAME}
 MAX_DELETE_PER_PASS = 3
 EXPECTED_REPOSITORY = "toptstudio/Video-Frame-Extractor"
 EXPECTED_BRANCH = "vf"
-ANSI_ESCAPE = re.compile(r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")
 
 
 def _headers(token: str) -> dict[str, str]:
@@ -55,6 +56,14 @@ def api_json(repo: str, token: str, path: str) -> dict[str, Any]:
     return json.loads(payload.decode("utf-8"))
 
 
+def branch_head(repo: str, token: str, branch: str) -> str:
+    data = api_json(repo, token, "/branches/" + quote(branch, safe=""))
+    sha = data.get("commit", {}).get("sha", "")
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", str(sha)):
+        raise RuntimeError("Could not determine a valid branch HEAD; cleanup blocked.")
+    return str(sha)
+
+
 def trusted_run(run: dict[str, Any], repo: str, branch: str) -> bool:
     head_repo = run.get("head_repository") or {}
     base_repo = run.get("repository") or {}
@@ -63,27 +72,6 @@ def trusted_run(run: dict[str, Any], repo: str, branch: str) -> bool:
         and head_repo.get("full_name") == repo
         and base_repo.get("full_name", repo) == repo
     )
-
-
-def safe_url(value: str) -> str:
-    try:
-        parts = urlsplit(value)
-        return urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
-    except ValueError:
-        return "[invalid-url]"
-
-
-def sanitize_log_line(line: str, max_chars: int = 220) -> str:
-    """Return a short technical log line without query data or credential values."""
-    value = ANSI_ESCAPE.sub("", line).strip()
-    value = re.sub(r"https?://[^\s)]+", lambda m: safe_url(m.group(0)), value)
-    value = re.sub(
-        r"(?i)(authorization|token|password|secret|api[_-]?key)(\s*[:=]\s*)[^\s,;]+",
-        r"\1\2[redacted]",
-        value,
-    )
-    value = re.sub(r"[\r\n\t]+", " ", value)
-    return value[:max_chars]
 
 
 def classify_failure(log_text: str) -> str:
@@ -233,10 +221,7 @@ def append_step_summary(report: dict[str, Any]) -> None:
 
 
 def run_monitor(repo: str, token: str, branch: str, apply: bool, max_delete: int) -> dict[str, Any]:
-    branch_data = api_json(repo, token, "/branches/" + quote(branch, safe=""))
-    head_sha = branch_data.get("commit", {}).get("sha")
-    if not head_sha:
-        raise RuntimeError("Could not determine current branch HEAD; cleanup blocked.")
+    head_sha = branch_head(repo, token, branch)
     runs = collect_runs(repo, token, branch)
     failures = collect_failure_summaries(repo, token, runs, branch)
     ready, gate_message, audit_run, pages_run = current_release_gate(runs, branch, head_sha)
@@ -245,12 +230,35 @@ def run_monitor(repo: str, token: str, branch: str, apply: bool, max_delete: int
         candidates = eligible_cancelled_runs(runs, branch, head_sha, audit_run, pages_run, max_delete)
 
     deleted = []
-    if apply and ready:
-        for run in candidates:
-            status, _ = api_request(repo, token, "/actions/runs/{}".format(run["id"]), method="DELETE")
-            if status == 204:
-                deleted.append({"run_id": run["id"], "workflow": run.get("name"),
-                                "head_sha": str(run.get("head_sha", ""))[:12]})
+    if apply and ready and candidates:
+        if branch_head(repo, token, branch) != head_sha:
+            ready = False
+            gate_message = "Branch HEAD changed during monitoring; no cleanup performed."
+            candidates = []
+        else:
+            fresh_runs = collect_runs(repo, token, branch)
+            fresh_ready, fresh_message, fresh_audit, fresh_pages = current_release_gate(
+                fresh_runs, branch, head_sha
+            )
+            if not fresh_ready or not fresh_audit or not fresh_pages:
+                ready = False
+                gate_message = "Final cleanup recheck failed: " + fresh_message
+                candidates = []
+            else:
+                candidates = eligible_cancelled_runs(
+                    fresh_runs, branch, head_sha, fresh_audit, fresh_pages, max_delete
+                )
+                for run in candidates:
+                    if branch_head(repo, token, branch) != head_sha:
+                        ready = False
+                        gate_message = "Branch HEAD changed during cleanup; remaining deletions skipped."
+                        break
+                    status, _ = api_request(
+                        repo, token, "/actions/runs/{}".format(run["id"]), method="DELETE"
+                    )
+                    if status == 204:
+                        deleted.append({"run_id": run["id"], "workflow": run.get("name"),
+                                        "head_sha": str(run.get("head_sha", ""))[:12]})
 
     report = {
         "branch": branch,

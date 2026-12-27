@@ -30,6 +30,8 @@ Keep this concise and verified. Do not store routine commit, test or deployment 
 - Central entry: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md
 - Context lifecycle: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/agent-context-and-learning.md
 - GitHub execution: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/github-command-patterns.md
+- UI/code standards: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/ui-and-code-standards.md
+- Design research and knowledge: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/design-research-and-knowledge.md
 - Deployment verification: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/deployment-and-live-verification.md
 
 Re-fetch current source before relying on this map. Never store credentials, secrets, private endpoints, personal data or raw user messages.

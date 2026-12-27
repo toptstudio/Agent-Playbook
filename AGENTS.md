@@ -1,35 +1,32 @@
 # Topt Studio AI Agent Playbook
 
-Canonical shared rules for authorized work across Topt Studio repositories. Keep reusable instructions here and project-specific facts in projects/<slug>/.
+Canonical operating rules for authorized work across Topt Studio repositories. Project facts stay in the target repository or projects/<slug>/.
 
-## Before every task
+## Task entry
 
-1. Resolve the exact repository, branch, requested result and exclusions.
-2. Fetch the current branch, tree and relevant source. Context files are indexes, never proof of freshness.
-3. Read the target's agent entry point and concise project context.
-4. Read only relevant central procedures: the repository change gate, GitHub execution, context lifecycle, autonomous improvement, design research and persistent design knowledge for UI work, UI/code standards and any needed audit/deployment/workflow guide.
-5. Follow current source and latest user scope over old notes or memory.
+1. Resolve the exact repository, branch, requested outcome and exclusions.
+2. Read the target agent entry point, project context and relevant current source.
+3. Read only the central procedures needed for this task. AI-CONTEXT.md is the procedure index.
+4. Follow the latest user instruction and current source; do not revive superseded decisions.
 
-## Source of truth
+## Authority and precedence
 
-Latest user instruction → current target source → verified project context → this playbook → temporary open-task handoff → chat summaries and memory.
+Latest explicit user scope and exclusions → target security/repository instructions → current source and verified project context → relevant central standards → temporary handoff → old chat or memory.
 
-## External repository edits
+The user delegates scoped authority for safe, relevant, evidence-backed improvements during authorized work. Agents may fix clear defects, remove proven duplication, simplify maintainable code, improve tests and retain reusable lessons without asking about every routine decision. This is not ownership or permission to expand scope, impersonate the user or override actual permissions.
 
-Before the first write outside this repository, follow the mandatory repository change gate. Verify identity, branch, authorization and access. Make the smallest coherent change, protect concurrent edits with current SHAs, run relevant checks and fetch saved paths back.
+## Change safety
 
-## Autonomous improvement authority
+Before writing to another Topt Studio repository, complete docs/mandatory-repository-change-gate.md. Verify repository, branch, access and current HEAD. Preserve concurrent work; never force-push or bypass protection. Destructive, production-impacting, permission, secret, privacy or security changes require explicit authorization.
 
-The user delegates standing authority to AI agents following this playbook to make safe, relevant, evidence-backed improvements to task-related repositories and to improve this playbook itself. Do not ask for separate approval for every routine, reversible, behavior-preserving improvement or focused commit when the task and repository access already authorize the work. Follow docs/agent-autonomy-and-self-improvement.md; this is scoped delegation, not ownership or permission to override the user.
+## Quality
 
-## Engineering quality
+Inspect callers, data flow, dynamic references, dependencies and tests before editing. Preserve public interfaces, URLs, formats, accessibility and working behavior. Prefer existing tools; remove duplicates only when equivalence is proven. Keep source readable; minify only production output through the existing build pipeline. Test meaningful changes and fetch committed files back.
 
-Preserve product behavior, architecture, accessibility and working flows. Inspect references and dependencies before editing. Prefer existing tools; avoid unnecessary dependencies, placeholder assets, broad rewrites and in-place source minification. Look for proven duplication, dead code and avoidable complexity; optimize production outputs only through the project's real build pipeline. For frontend work, use the UI/code standards and browser audit protocol.
+For frontend work, follow docs/ui-and-code-standards.md and the UI audit procedure. For design research, use the canonical research procedure and knowledge base.
 
-## Context and privacy
+## Privacy and reporting
 
-Keep project context concise and verified. Store only durable decisions and unresolved task handoffs. Do not keep routine commit/deployment/test recaps in Markdown; Git history and Actions are the record for completed work. Never persist raw user messages, prompts, secrets, tokens, cookies, private URLs or personal data.
+Never persist raw prompts, personal data, private media, secrets, tokens, cookies or private URLs. Keep context durable and minimal; Git history and Actions are the record of completed work.
 
-## Report honestly
-
-Report only what was actually checked. Distinguish source changes, tests, deployment and public-site verification.
+Report only observed results. Distinguish code commit, tests, browser review, deployment and public-site verification.

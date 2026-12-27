@@ -1,40 +1,35 @@
-# Topt Studio Agent Playbook — Context Map
+# Playbook Context Map
 
-Purpose: canonical agent rules, project-specific context, reusable tools and release verification for Topt Studio repositories.
+Purpose: locate canonical rules, procedures, tools and project facts. Read only what the task needs.
 
 ## Entry points
-
-- AGENTS.md: shared operating contract and standing autonomous-improvement authority.
-- CHATGPT.md: ChatGPT/GitHub workflow.
-- CLAUDE.md, GEMINI.md, .github/copilot-instructions.md: short agent adapters.
+- AGENTS.md: shared authority, precedence, safety and quality contract.
+- CHATGPT.md: ChatGPT/GitHub execution adapter.
+- CLAUDE.md, GEMINI.md, .github/copilot-instructions.md: short agent pointers.
 
 ## Core procedures
+- docs/agent-autonomy-and-self-improvement.md: delegated scope and playbook learning.
+- docs/agent-context-and-learning.md: project context and durable decisions.
+- docs/mandatory-repository-change-gate.md: preflight before external Topt Studio repository writes.
+- docs/github-command-patterns.md: GitHub reads, SHA-safe writes, commits and fetch-back.
+- docs/ui-and-code-standards.md: implementation, accessibility and performance.
+- docs/design-research-and-knowledge.md and docs/design-knowledge-base.md: research and durable UX learning.
+- docs/automated-ui-audit-and-repair.md: browser audit and repair contract.
+- docs/workflow-run-monitoring-and-cleanup.md: Actions state and cancellation safety.
+- docs/deployment-and-live-verification.md: exact-commit Pages checks.
+- docs/improvement-log.md: concise, reusable engineering lessons.
 
-- docs/mandatory-repository-change-gate.md: temporary preflight before external repository writes.
-- docs/agent-autonomy-and-self-improvement.md: delegated autonomy, safe repository optimization and AI-led playbook updates.
-- docs/design-research-and-knowledge.md: trusted UI/UX research, learning from user feedback, validation and persistence rules.
-- docs/design-knowledge-base.md: reusable human-centred design and visual-craft principles.
-- docs/github-command-patterns.md: safe GitHub reads/writes, SHA-aware commits and fetch-back.
-- docs/agent-context-and-learning.md: concise context and durable decisions.
-- docs/ui-and-code-standards.md: frontend, accessibility, deduplication and production optimization.
-- docs/automated-ui-audit-and-repair.md: browser screenshots and bounded agent repair.
-- docs/workflow-run-monitoring-and-cleanup.md: failure triage and safe cancellation cleanup.
-- docs/deployment-and-live-verification.md: exact-commit deployment and live-site checks.
-- docs/improvement-log.md: short reusable engineering lessons.
+## Resources
+- projects/video-frame-extractor/: VF constraints and project facts.
+- tools/video-frame-extractor/: UI audit, workflow monitor, dependencies and tests.
+- scripts/validate_playbook.py: required-file, Markdown-link and workflow pin checks.
+- scripts/verify_pages.py: exact-byte static-site verifier.
+- .github/workflows/: playbook validation and reusable workflows.
 
-## Central project resources
-
-- projects/video-frame-extractor/: VF-specific constraints and context.
-- tools/video-frame-extractor/: UI audit, workflow monitor, tests, requirements and commands.
-- scripts/validate_playbook.py: playbook structure and Markdown-link check.
-- scripts/verify_pages.py: reusable exact-byte verifier for compatible static sites.
-- .github/workflows/: playbook validation, reusable VF tools and Pages verification.
-
-## Commands
-
+## Validation commands
     python scripts/validate_playbook.py
     python -m py_compile scripts/*.py tools/video-frame-extractor/*.py
-    cd tools/video-frame-extractor
-    python -m unittest -v test_ui_audit.py test_workflow_monitor.py
+    python -m unittest discover -s scripts -p 'test_*.py' -v
+    python -m unittest discover -s tools/video-frame-extractor -p 'test_*.py' -v
 
-A central URL is not automatically loaded into an agent. Fetch current target source and the relevant playbook files explicitly.
+A remote playbook URL is not automatically loaded by an agent. Fetch current target instructions and the relevant central procedures explicitly.

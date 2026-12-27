@@ -1,33 +1,21 @@
-# Mandatory Repository Change Gate
+# Mandatory External-Repository Change Gate
 
-Before writing to any Topt Studio repository other than this central playbook, save a short temporary preflight note here and fetch it back. This prevents target changes from starting without a recorded scope and preservation plan.
+Applies before the first write to any Topt Studio repository other than this central playbook.
 
-## Before target writes
+## Preflight
 
-1. Fetch current central main and read its entry point and relevant procedure.
-2. Fetch the target repository, exact branch, current tree and relevant source.
-3. Create one temporary note under docs/operations/ from templates/REPOSITORY-OPERATION-RECORD.md.
-4. Record only the target repository/branch, requested scope, exclusions, verified architecture constraints, a short plan and checks to run. Do not paste the raw user message or store commit/run IDs.
-5. Commit the preflight note to central main and fetch it back. Do not write to the target before this succeeds.
+1. Read current central main and this procedure.
+2. Fetch target repository metadata, exact branch/HEAD/tree, local agent instructions, project context and relevant source.
+3. Create one temporary note in docs/operations/ from templates/REPOSITORY-OPERATION-RECORD.md.
+4. Record only repository/branch, authorized scope, exclusions, verified constraints, plan and checks. Never copy the raw prompt or private data.
+5. Commit the note to central main and fetch it back. Do not write to the target until that succeeds.
 
 ## Target work
 
-1. Re-check the target branch and relevant files immediately before writing.
-2. Make only the authorized, smallest coherent change; protect concurrent edits.
-3. Run relevant checks and verify the saved target paths.
-4. For deployments, check the matching workflow and public site separately.
+Recheck target HEAD and file SHAs immediately before writing. Make the smallest authorized change, preserve concurrent work, run relevant checks and fetch changed files back. Verify deployment and live content separately when relevant.
 
-## After verification
+## Closeout
 
-Delete the temporary preflight Markdown from central main and fetch back the deletion. Do not append a completion report, target commit SHA, workflow run ID, test transcript or deployment status to Markdown files. Git commits and GitHub Actions are the source of truth for completed work. The final response should provide necessary evidence links.
+After target verification, delete the temporary preflight note from central main and fetch back the deletion. If work remains blocked, retain only the minimal unresolved state until resolved. Do not store task completion, commit/run IDs or test transcripts in Markdown.
 
-If work is genuinely blocked or unfinished, retain only the minimal open scope and next safe action; remove that temporary note when the task is resolved.
-
-## Safety
-
-- Verify repository identity, branch, permission and explicit authorization. Public visibility is not write authorization.
-- Never bypass a failed preflight write or overwrite unseen concurrent changes.
-- Never store raw prompts, credentials, tokens, cookies, private URLs or personal data.
-- Preserve failed, successful, queued, pending and active workflow runs.
-- A source commit, successful deployment and fresh public website are separate outcomes.
-- For UI changes, follow docs/automated-ui-audit-and-repair.md; report only checks actually performed.
+Never bypass this gate, invent permission, or proceed after a failed preflight write.

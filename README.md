@@ -1,37 +1,35 @@
 # Topt Studio Agent Playbook
 
-The canonical shared rules and reusable tools for AI-assisted work across Topt Studio repositories.
+Shared operating rules, reusable engineering procedures and tools for authorized Topt Studio repository work.
 
 ## Start here
 
-1. Read AGENTS.md; ChatGPT can also use CHATGPT.md.
-2. Fetch the target's current branch, project context and relevant source.
-3. Before any external repository write, follow the mandatory repository change gate.
-4. Follow the autonomous improvement authority for safe code and playbook improvements.
-5. Read only the engineering, UI, deployment or workflow procedure relevant to the task.
-6. Make focused changes, run applicable checks and fetch committed files back.
-7. Delete the temporary preflight Markdown after verification; use Git history and Actions for completed-change evidence.
+1. Read AGENTS.md and the target repository's own agent instructions/context.
+2. Fetch current source and identify the exact scope.
+3. For external Topt Studio repository writes, complete the mandatory change gate.
+4. Load only the relevant procedure from AI-CONTEXT.md.
+5. Make focused changes, validate, commit safely and fetch saved files back.
 
-## Core procedures
+## Canonical procedures
 
-- Autonomous agent authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
-- Design research and persistent knowledge: docs/design-research-and-knowledge.md
-- Reusable human-centred design principles: docs/design-knowledge-base.md
-- Context lifecycle: docs/agent-context-and-learning.md
+- Autonomous authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
+- Project context and durable decisions: docs/agent-context-and-learning.md
+- Repository change gate: docs/mandatory-repository-change-gate.md
 - GitHub execution: docs/github-command-patterns.md
-- UI and code standards: docs/ui-and-code-standards.md
-- Automated UI audit: docs/automated-ui-audit-and-repair.md
-- Deployment verification: docs/deployment-and-live-verification.md
-- Workflow monitoring: docs/workflow-run-monitoring-and-cleanup.md
-- Reusable improvement lessons: docs/improvement-log.md
+- UI/code standards: docs/ui-and-code-standards.md
+- Design research and persistent knowledge: docs/design-research-and-knowledge.md
+- Design knowledge library: docs/design-knowledge-base.md
+- Browser audit and repair: docs/automated-ui-audit-and-repair.md
+- Workflow monitoring and cleanup: docs/workflow-run-monitoring-and-cleanup.md
+- Deployment and live verification: docs/deployment-and-live-verification.md
+- Reusable lessons: docs/improvement-log.md
 
-## Project resources
+## Shared resources
 
-- projects/<slug>/: centrally hosted project context when explicitly requested.
-- tools/<project>/: reusable scripts, tests, dependencies and command guides.
-- templates/: starter files with distinct ongoing purposes.
-- scripts/verify_pages.py: exact-byte Pages verification for compatible static sites.
+- projects/video-frame-extractor/: verified VF constraints and context.
+- tools/video-frame-extractor/: browser audit, workflow monitor and tests.
+- templates/: concise project context and handoff formats.
+- scripts/: playbook validation and exact-deployment verification.
+- .github/workflows/: validation and reusable workflows.
 
-VF's full context and development tools live in projects/video-frame-extractor/ and tools/video-frame-extractor/. Its website repository keeps only an auto-discovery pointer and thin Actions callers.
-
-This playbook guides authorized work; it does not grant repository permissions. Never force-push, overwrite concurrent changes, create unrequested assets or claim unobserved verification.
+This playbook guides authorized work; it does not grant access or permissions. Never force-push, overwrite concurrent changes, or claim verification that did not run.

@@ -1,35 +1,30 @@
-# VF Development Tools
+# Central VF Development Tools
 
-These are development/verification tools, not website runtime assets. Keep them in the central Agent Playbook.
+These are development/verification tools, not website runtime assets. Keep them in the central playbook.
 
-## Responsive UI audit
+## Responsive browser audit
 
-Install from the central playbook root:
-
+From the central playbook root, install:
     python -m pip install -r tools/video-frame-extractor/requirements.txt
     python -m playwright install chromium
 
 In a VF checkout, start the static site:
-
     python -m http.server 8765
 
-Run from the central playbook checkout:
-
+Run from the central playbook root:
     python tools/video-frame-extractor/ui_audit.py --base-url http://127.0.0.1:8765 --paths / /privacy.html /app.html --widths 320 360 390 768 1024 1440 --themes light dark --stage after
 
-Audit outputs are temporary screenshots/reports. Do not commit them or capture private user media/form values. Optional AI repair requires an explicitly configured external runner and a fresh matching success signal; process exit alone is not success.
+The audit records browser diagnostics, responsive geometry, theme tokens, contrast candidates and screenshots. Inspect screenshots for visual findings; geometry and automated contrast checks are not proof of a defect or full accessibility.
 
 ## Workflow monitor
 
-The monitor classifies sanitized failure excerpts and considers only older completed cancelled runs. It preserves failed, successful, queued, pending and active runs. Cleanup requires successful current-HEAD UI audit and Pages deployment, no active monitored workflow, trusted repository/branch/workflow checks and a maximum of three deletions.
-
-Dry-run using an authorized read token:
-
+Run a dry-run only with authorized access:
     GITHUB_TOKEN=... GITHUB_REPOSITORY=toptstudio/Video-Frame-Extractor python tools/video-frame-extractor/workflow_monitor.py --branch vf
 
-The reusable workflow alone invokes --apply with minimum Actions: write permission. Do not use --apply ad hoc.
+Only the reusable workflow invokes --apply with minimum Actions: write permission. The monitor preserves failed/successful/active runs and can delete only strictly superseded completed cancellations under the central cleanup gate.
 
-Unit tests:
+## Tests
 
-    cd tools/video-frame-extractor
-    python -m unittest -v test_ui_audit.py test_workflow_monitor.py
+    python -m unittest discover -s tools/video-frame-extractor -p 'test_*.py' -v
+
+Shared diagnostics redaction is in diagnostics.py. Tests cover credentials, URLs, browser-audit helpers, themes and cleanup eligibility. Never commit audit reports, screenshots, raw logs or personal values.
