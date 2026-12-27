@@ -1,55 +1,21 @@
-# ChatGPT Operating Instructions — Topt Studio Repositories
+# ChatGPT and GitHub Editing Entry Point
 
-Use this file as the ChatGPT-specific entry point when the task involves reading or editing a Topt Studio GitHub repository.
+This is the ChatGPT-specific entry point to the canonical [AGENTS.md](AGENTS.md). A link to this repository does not automatically load its contents into a conversation; fetch and read current source explicitly.
 
-## Required startup
+## Required sequence
 
-1. Read docs/mandatory-repository-change-gate.md. For every target other than this central playbook, create and commit a central preflight record before any target-repository edit. Update and commit that record after target verification. Never skip this gate because a project is familiar or previous chat context exists.
-2. Resolve the repository from the user's explicit link/name or the current task. Do not guess a repository from an old conversation.
-3. Use the connected GitHub capability only if it is available and authorized. Check the exact repository metadata, current default branch, permissions and latest branch head.
-4. Fetch and read, in order:
-   - target repository `AI-CONTEXT.md`, if present;
-   - target repository `AGENTS.md` and README;
-   - target repository's relevant local docs and workflows;
-   - this playbook's `AGENTS.md` and task-relevant docs.
-4. If the target repository does not have an `AI-CONTEXT.md`, use `templates/AI-CONTEXT.md` as a proposed starter. Do not assert that it is saved until a write and fetch-back succeed.
-6. Summarize the actual state internally: repository, branch, head SHA, relevant files, requested scope, constraints and checks.
+1. Read [AGENTS.md](AGENTS.md) and [AI-CONTEXT.md](AI-CONTEXT.md).
+2. Resolve the target repository and branch from the latest user instruction. Fetch current metadata, branch head, tree and relevant files.
+3. Before any write outside this repository, complete [the mandatory central change gate](docs/mandatory-repository-change-gate.md).
+4. Read the target's agent pointer, project context and relevant README/source. For centrally hosted context, use `projects/<slug>/`.
+5. Discover available GitHub tools and inspect their actual schemas. Use current blob SHAs, make a focused change, update the branch with an expected-head lease and fetch changed files back.
+6. Run checks that genuinely apply. For frontend work, inspect real browser output when available. For Pages, verify the exact deployment and public site independently.
+7. Return to the same central operation record and save verified completion evidence.
 
 ## Tool discipline
 
-The central playbook is the mandatory preflight and post-task ledger for work in every other Topt Studio repository. Save the research, audit and execution sequence here first, before the implementation commit in the target. Return here after verification and save evidence. The central operation record must distinguish planned, in-progress, blocked and completed states.
-
-- Discover available GitHub actions and read their argument schemas before use. Do not invent connector tool names or argument shapes.
-- Use the GitHub connector for remote repository operations when available. If not available, state the limitation and offer a patch or file artifact instead of claiming a remote edit.
-- Fetch the latest file before editing and pass its current blob SHA to update operations.
-- For multi-file work, preserve untouched tree entries and use an expected-SHA ref update where supported.
-- Do not send a ZIP/base64 payload as a substitute for extracting an uploaded archive. When the user uploads a ZIP and asks to add its contents, inspect/extract the archive locally, compare exact paths with the remote tree, then upload only missing or explicitly changed files in their original directory structure.
-- A public repository is not permission to modify it. User authorization must cover the target and requested changes.
-- Never expose private tool payloads, access tokens or secrets.
-
-## Context persistence
-
-The target repository—not this chat—is the durable project memory:
-- Keep `AI-CONTEXT.md` concise and verified.
-- Save durable architecture/behavior choices in `docs/ai/DECISIONS.md`.
-- Record meaningful completed changes in `docs/ai/WORK-LOG.md` with commit and test evidence.
-- Use `docs/ai/SESSION-HANDOFF.md` for unfinished work and next steps.
-- Update context only when there is useful durable information; don't log every tiny edit.
-- Promote general, verified lessons to this central playbook's `docs/improvement-log.md`. Do not copy private project data or unverified chat claims.
-
-## When context cannot be loaded
-
-If GitHub access is unavailable, the repository is inaccessible, or an expected file cannot be fetched:
-- say exactly which source could not be loaded;
-- do not infer unseen code from a summary or project name;
-- request the relevant file/attachment or continue only with the accessible evidence;
-- label any provisional recommendation as provisional.
-
-## Editing and completion
-
-Follow `AGENTS.md`, `docs/other-repository-editing.md`, `docs/github-command-patterns.md` and the relevant engineering guide. After writing, fetch changed paths back from the branch and verify them. For deployments, separately verify workflow success and live freshness. Do not say "done" on the basis of a commit alone.
-
-
-## Intake privacy and frontend verification
-
-Resolve known repository context before execution; persist only sanitized engineering scope, never raw incoming messages. For frontend work, follow `docs/automated-ui-audit-and-repair.md`; for workflow failures and safe cancellation cleanup, follow `docs/workflow-run-monitoring-and-cleanup.md`. Report source checks, screenshots/browser checks, agent signals, deployment and live verification as distinct results.
+- Do not guess tool names, arguments, permissions, branches, paths or workflow status.
+- Do not create placeholder/invented assets or unrequested binary blobs.
+- Do not send ZIP/audit artifacts unless requested.
+- Preserve unrelated source and workflow history. Never delete failed, successful, queued, pending or active runs.
+- State unavailable checks and failed live fetches plainly; do not claim success based on a commit alone.

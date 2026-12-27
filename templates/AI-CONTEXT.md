@@ -1,77 +1,43 @@
 # AI Project Context
 
-> Keep this file concise and verified. It is a map for agents, not a replacement for source inspection.
-> Last verified: YYYY-MM-DD against commit `<short-sha>`.
+> Keep this concise and verified. Last checked: YYYY-MM-DD against commit `<short-sha>`.
 
-## Repository identity
-- Repository: `owner/name`
-- URL:
-- Default branch:
-- Primary working branch(es):
-- Project purpose:
+## Identity
+- Repository and URL:
+- Default/working branches:
+- Purpose and user-facing routes:
 
-## Product and architecture
-- Main user-facing entry points:
-- Languages/frameworks:
-- Runtime/platform:
-- Architecture summary:
-- Important data flow:
+## Architecture
+- Languages/frameworks/platform:
+- Key source paths:
+- Data flow and important contracts:
 
-## Key paths
-| Path | Purpose | Notes |
-|---|---|---|
-| `path/to/file` | | |
-
-## Development commands
-- Install:
-- Build:
-- Test:
-- Lint/format:
+## Commands
+- Install/build/test/lint:
 - Local run:
 - Validation notes:
 
 ## Deployment
-- Provider:
-- Workflow:
-- Source branch:
+- Provider/workflow/source branch:
 - Published URL:
-- Build output directory:
-- Post-deployment verification:
-- Cache/service-worker considerations:
+- Build output/cache/service-worker notes:
+- Post-deploy verification:
 
-## Compatibility and constraints
-- Browser/device/platform support:
-- Required APIs/dependencies:
-- Accessibility/theme requirements:
-- Public interfaces or file formats to preserve:
-- Explicitly fragile areas:
+## Constraints
+- Accessibility/theme/browser requirements:
+- APIs, formats, storage keys or behavior to preserve:
+- Fragile files and explicit exclusions:
 
-## Agent workflow
-- Read first:
-- Files to inspect before common changes:
-- Files that should not be touched without explicit request:
-- Test expectations:
-- Context files:
-  - `docs/ai/DECISIONS.md`
-  - `docs/ai/WORK-LOG.md`
-  - `docs/ai/SESSION-HANDOFF.md`
-
-## Recent verified state
-- Latest relevant commit:
-- Known open issue:
+## Current verified state
+- Last checked commit/date:
 - Last successful deployment:
 - Last live verification:
-- Next planned work (mark as proposed, not completed):
+- Known open issue (label proposals as unverified):
 
-## Shared engineering playbook
-- Central instructions: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md
+## Shared rules
+- Central entry: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md
 - Context lifecycle: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/agent-context-and-learning.md
-- GitHub editing: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/github-command-patterns.md
-- Other repository editing: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/other-repository-editing.md
+- GitHub execution: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/github-command-patterns.md
 - Deployment verification: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/deployment-and-live-verification.md
 
-## Context maintenance rules
-- Re-check facts against current repository files before relying on them.
-- Update this file only when durable project facts change.
-- Never store secrets, credentials, private endpoints or personal data.
-- Keep hypotheses and unfinished work in the session handoff, not as verified facts.
+Re-fetch source before relying on this snapshot. Never store credentials, secrets, private endpoints, personal data or raw user messages.

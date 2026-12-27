@@ -1,51 +1,46 @@
-# AI Context — Topt Studio Agent Playbook
+# Topt Studio Agent Playbook — AI Context
 
-> Last verified: 2026-12-27 against branch main after central repository gate and UI research additions. Re-fetch before relying on this snapshot.
+> Last verified: 2026-12-27 against central `main`. Re-fetch before relying on this index.
 
 ## Identity
 
 - Repository: `toptstudio/ToptStudio-Agent-Playbook`
-- Default branch: `main`
-- Purpose: shared operating rules, durable context conventions, GitHub editing patterns and deployment verification for Topt Studio repositories.
-- Public repository: yes.
-- This file is a project map; current GitHub source always wins over this snapshot.
+- Branch: `main`
+- Purpose: canonical agent instructions, verified project context, safe GitHub editing patterns, reusable tools and release verification.
 
 ## Entry points
 
-- ChatGPT: `CHATGPT.md`
-- Codex / AGENTS-compatible agents: `AGENTS.md`
-- Claude Code: `CLAUDE.md`
+- Shared instructions: `AGENTS.md`
+- ChatGPT/GitHub workflow: `CHATGPT.md`
+- Claude: `CLAUDE.md`
 - Gemini CLI: `GEMINI.md`
 - GitHub Copilot: `.github/copilot-instructions.md`
 
-## Structure
+These files are short adapters, not competing copies of the same manual.
 
-- `docs/`: operating procedures, ChatGPT/Codex compatibility, mandatory cross-repository gate, research-based frontend engineering, UI audit/repair, workflow-run monitoring, context lifecycle, safe editing and improvement log.
-- `docs/operations/`: dated preflight and completion records for work in other Topt Studio repositories.
-- `templates/`: per-project context, local agent rules, session handoff, decisions, work-log, adoption and central operation-record templates.
-- `scripts/verify_pages.py`: reusable exact-byte static Pages verifier; not suitable unchanged for build systems that transform output.
-- `docs/automated-ui-audit-and-repair.md`: two-theme, Playwright screenshot, signal-gated AI repair and verification contract.
-- `templates/UI-AUDIT-AGENT-SIGNAL.md`: run-specific JSON success-signal requirements.
-- `docs/workflow-run-monitoring-and-cleanup.md`: failure-log triage and safe, deployment-gated cleanup of superseded cancellations.
-- `docs/workflow-run-monitoring-and-cleanup.md`: failure-log review, workflow state guards and capped stale-cancellation cleanup.
-- `scripts/validate_playbook.py`: dependency-free check for required files and local Markdown links.
-- `.github/workflows/verify-pages-live.yml`: reusable `workflow_call` verifier.
-- `.github/workflows/playbook-validation.yml`: playbook structure and link checks.
+## Core procedures
 
-## Working conventions
+- `docs/mandatory-repository-change-gate.md`: central preflight and completion record for other repositories.
+- `docs/github-command-patterns.md`: current-state reads, authorization, SHA-aware writes and reusable workflows.
+- `docs/agent-context-and-learning.md`: project memory, decisions, work logs and learning promotion.
+- `docs/ui-and-code-standards.md`: responsive, accessible, maintainable interface and code standards.
+- `docs/automated-ui-audit-and-repair.md`: Playwright matrix and bounded agent-repair handshake.
+- `docs/workflow-run-monitoring-and-cleanup.md`: failure triage and safe cancellation cleanup.
+- `docs/deployment-and-live-verification.md`: exact-commit deployment and cache-busted live verification.
+- `docs/improvement-log.md`: verified cross-project lessons.
 
-- Load the target project's own AI-CONTEXT.md and local AGENTS.md first.
-- Verify current branch/HEAD and source files on every task.
-- Use current blob SHAs, protect concurrent changes and fetch committed files back.
-- Keep project-specific memory in that project's repository.
-- Promote only validated reusable lessons into docs/improvement-log.md.
-- Distinguish commits, deployments and live verification.
+## Project contexts and tools
+
+- `projects/video-frame-extractor/`: centrally maintained VF project rules and verified architecture context.
+- `tools/video-frame-extractor/`: Playwright UI audit and GitHub workflow monitor, tests, requirements and usage guide.
+- `scripts/validate_playbook.py`: required-file and Markdown-link validation.
+- `scripts/verify_pages.py`: exact-byte Pages verifier for compatible static sites.
+- `.github/workflows/`: validation, reusable VF audit/monitor and reusable Pages verification.
 
 ## Validation
 
 - `python scripts/validate_playbook.py`
-- `python -m py_compile scripts/validate_playbook.py scripts/verify_pages.py`
+- `python -m py_compile scripts/*.py tools/video-frame-extractor/*.py`
+- `cd tools/video-frame-extractor && python -m unittest -v test_ui_audit.py test_workflow_monitor.py`
 
-## Known limitation
-
-A link to this repository does not automatically load its contents into another AI agent. Each project must adopt a local instruction pointer/snapshot, and the assistant must fetch/read the documents during the task.
+A central link is not automatically loaded by another agent. Read current central and target files explicitly; current GitHub source always wins over this index.

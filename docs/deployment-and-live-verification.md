@@ -1,40 +1,31 @@
 # Deployment and Live-Site Verification
 
-A commit, a queued deployment, and a live updated website are three different states. Report them separately.
+A source commit, a queued deployment and a fresh public website are different states. Report them separately.
 
 ## Required sequence
 
-1. Commit the source change to the intended branch.
-2. Find the Pages workflow run associated with that exact commit SHA.
+1. Commit to the intended branch and identify the exact source SHA.
+2. Find the Pages/deployment workflow run associated with that SHA.
 3. Wait for that run to complete successfully; queued/in-progress is not success.
-4. Trigger the live-site verifier only after a successful `deployment_status` event.
-5. Check every configured HTML page and every required icon/manifest asset.
-6. Compare the live bytes with the source at the deployed commit, not with an unpinned branch that may have moved.
-7. Send cache-busting query strings and `Cache-Control: no-cache, no-store` / `Pragma: no-cache` headers.
-8. Retry at most three total attempts, with delays (default 10 and 20 seconds) between attempts.
-9. If another commit has superseded the deployment, skip the older comparison and let the newer deployment verify itself.
-10. Fail visibly if the live page or any required asset remains stale/missing.
+4. Run live verification only after the matching successful deployment.
+5. Check every configured HTML route and required static asset.
+6. Compare against the exact deployed commit, not a moving branch.
+7. Send cache-busting query strings and no-cache headers.
+8. Retry stale responses up to three total attempts (typical delays: 10s and 20s).
+9. Skip an older comparison when a newer commit supersedes it.
+10. Fail visibly if required pages/assets remain stale or missing.
 
-## Recommended report states
+## Report states
 
-- **Source committed:** commit SHA and files changed.
-- **Deployment:** queued, in progress, success or failure; link to the exact workflow run.
+- **Source:** commit SHA and changed paths.
+- **Deployment:** queued, in progress, success or failure with exact run link.
 - **Live verification:** passed, stale after retries, missing asset, HTTP error, or skipped as superseded.
-- **Next action:** only what is actually needed; do not label queued as complete.
+- **Remaining work:** only an observed next action.
 
 ## Reusable workflow
 
-The `.github/workflows/verify-pages-live.yml` workflow in this playbook is a `workflow_call` workflow. Each project adds a short caller workflow listening to `deployment_status` and invokes it only when the deployment state is `success`.
+`.github/workflows/verify-pages-live.yml` is the central `workflow_call` verifier. A project adds a short caller triggered only after a successful `deployment_status` and supplies its site URL, exact deployed SHA, page list and asset list.
 
-The script verifies:
+It compares configured static files by SHA-256, checks HTTP 200/non-empty responses and supports bounded cache-busted retries. Do not use byte-for-byte comparison on hosts that transform output; define stable semantic markers and explain the limitation instead.
 
-- configured HTML pages by exact SHA-256 match against the deployed commit checkout;
-- configured static assets by exact SHA-256 match;
-- HTTP 200 and a non-empty response;
-- up to three attempts with cache busting and configurable delays.
-
-For complex applications or sites whose host transforms HTML, replace exact-byte checks with explicit stable markers or semantic checks and document why. Do not silently weaken checks just to make a workflow green.
-
-## CBI Unlimited Clipboard reference
-
-The CBI project already has a project-specific verifier at `.github/workflows/verify-pages-live.yml`. It runs after a successful deployment status, checks the deployed commit, compares homepage/app/privacy HTML and manifest/icon assets, and retries stale responses up to three times. Its site URL and file list are CBI-specific; new projects should use the reusable workflow with their own values.
+A successful Actions run proves only what that workflow tested. It does not prove a user's browser loaded a fresh page.

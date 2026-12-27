@@ -1,78 +1,40 @@
 # Agent Context and Learning Lifecycle
 
-## Purpose
+Keep durable project knowledge useful, brief, verified and easy to refresh. Do not turn context files into chat transcripts or duplicate full operating manuals.
 
-Preserve useful context between sessions and agents without turning chat transcripts into noisy, stale or sensitive project memory. Every note must have an owner, a purpose and a freshness rule.
+## Project memory
 
-## The five-file project memory pattern
-
-| File | Role | Update rule |
+| Resource | Keep | Update |
 |---|---|---|
-| `AI-CONTEXT.md` | Verified project map and entry-point summary | Update when durable project facts change; re-check source first |
-| `AGENTS.md` | Local operating rules and central-playbook pointer | Update when workflow, safety or project conventions change |
-| `docs/ai/DECISIONS.md` | Durable technical/product decisions and rationale | Add only decisions intended to remain in force |
-| `docs/ai/WORK-LOG.md` | Concise record of meaningful completed work | Append after meaningful commits, with evidence |
-| `docs/ai/SESSION-HANDOFF.md` | Temporary current task state and next actions | Update when work is unfinished or crosses sessions; clear/archive when resolved |
+| `AI-CONTEXT.md` | Verified purpose, stack, key paths, commands, deployment and fragile behavior | When durable facts change; verify against source first |
+| `AGENTS.md` | Project-specific constraints and a pointer to central rules | When local workflow or preservation requirements change |
+| `docs/ai/DECISIONS.md` | Decisions intended to remain in force and their rationale | Only when a durable decision is accepted or superseded |
+| `docs/ai/WORK-LOG.md` | Meaningful completed work with commit and test evidence | After significant verified changes |
+| `docs/ai/SESSION-HANDOFF.md` | Open task state and the next safe action | Only while work is unfinished or crosses sessions |
 
-Templates for these files are under `templates/`.
+Templates are in `templates/`. Prefer local `AI-CONTEXT.md` and root `AGENTS.md` for automatic discovery. When the user explicitly chooses central storage, put full project context under `projects/<slug>/` here and leave only a minimal local `AGENTS.md` pointer. Do not maintain full duplicate copies.
 
-## Session loading sequence
+## Load context efficiently
 
-1. Read the local AI-CONTEXT.md and root AGENTS.md.
-2. Read README and the docs/files named by the context index.
-3. Fetch current branch head and relevant source; the context file may be stale.
-4. Compare noted branches, paths, scripts and deployment settings with actual repository state.
-5. Read relevant decisions and recent work-log entries.
-6. Read the central playbook docs needed for the task.
-7. Use the user's latest request to set the active scope; do not revive an old unfinished task unless it is relevant.
+1. Identify the exact target repository and branch.
+2. Read its agent entry point, context map and README.
+3. Fetch current branch head and relevant source; context does not prove freshness.
+4. Read only decisions, work-log entries and central guides relevant to the task.
+5. Use the latest user scope; do not revive unrelated unfinished work.
 
-## What belongs in AI-CONTEXT.md
+## What to retain
 
-Keep it short enough to load quickly. Include:
-- verified repository URL/name, default and working branches;
-- project purpose and user-facing entry points;
-- languages/frameworks and build/test commands;
-- key folders/files and what they do;
-- deployment workflow, deployment source branch and live URL (public only);
-- important compatibility constraints and non-obvious behavior;
-- links to detailed architecture, decisions and work logs;
-- last verified commit/date and what must be refreshed.
+Project context should contain only verified repository identity, working branches, purpose, actual stack, key paths, build/test commands, deployment source, non-obvious behavior and compatibility constraints. Include the last-verified commit/date and a short list of facts that must be refreshed.
 
-Do not put passwords, access tokens, API keys, cookies, secret values, personal data or private endpoints in context. Do not include a speculative branch, unverified tech stack or stale file path.
+Use decisions for durable rationale, work logs for meaningful finished tasks and handoffs for temporary open work. Do not duplicate these roles.
 
-## What belongs in each supporting file
+## Learning promotion
 
-### Decisions
+1. Observe a repeat issue or useful technique.
+2. Verify it with source, tests, workflow or reproducible behavior.
+3. Generalize it without copying private project implementation details.
+4. Record project-specific evidence in its context/work log.
+5. Promote only broadly reusable lessons to `docs/improvement-log.md`.
+6. Validate links, commands and affected workflows.
 
-Record the date, decision, context/problem, chosen approach, alternatives rejected, consequences and evidence. Do not use the decisions file for routine task notes or temporary hypotheses.
-
-### Work log
-
-Record date, goal, changed files, commit SHA/link, tests run and outcomes. Keep entries concise. A commit without verification must say so. Never claim a test passed when it was not run.
-
-### Session handoff
-
-Record current branch/HEAD, user's goal and constraints, files inspected/changed, actions completed, checks, deployment status, unresolved blocker and the next safe action. A handoff is a snapshot, not a substitute for re-fetching.
-
-## Learning promotion loop
-
-1. **Observe:** identify a repeat problem or useful successful technique.
-2. **Verify:** confirm the outcome using source diff, tests, deployment or reproducible behavior.
-3. **Generalize:** separate reusable engineering guidance from project-specific facts.
-4. **Record locally:** update the target project's context, decision or work log as appropriate.
-5. **Promote centrally:** add a concise entry to this playbook's `docs/improvement-log.md` only when the lesson applies to multiple projects or agents.
-6. **Validate:** check links, commands, workflows and affected templates.
-7. **Reference evidence:** cite a commit, PR, test or workflow run. Mark missing evidence explicitly.
-
-## What must not be promoted
-
-- unverified guesses or proposed changes;
-- private project code copied wholesale;
-- credentials, secrets, personal information or private URLs;
-- one-off preferences that do not generalize;
-- outdated project facts presented as current;
-- a long transcript with no extracted lesson.
-
-## Context freshness
-
-At minimum, update the `Last verified` commit/date whenever the context snapshot itself is refreshed. If the current branch head is newer than the note, use the repository source and then update the note if durable facts changed. Never let a remembered SHA block an edit or prove the file is current.
+Never promote guesses, raw conversations, private data, credentials, unverified claims or one-off details without broader value. Refresh the last-verified commit/date whenever context changes.

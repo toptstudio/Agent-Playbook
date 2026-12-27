@@ -22,13 +22,17 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      - name: Validate required context files and Markdown links
+      - name: Validate required context, tools and Markdown links
         run: python scripts/validate_playbook.py
 
-      - name: Compile Python scripts
-        run: python -m py_compile scripts/validate_playbook.py scripts/verify_pages.py
+      - name: Compile Python scripts and project tools
+        run: python -m py_compile scripts/validate_playbook.py scripts/verify_pages.py tools/video-frame-extractor/*.py
+
+      - name: Test centralized VF audit and monitor tools
+        working-directory: tools/video-frame-extractor
+        run: python -m unittest -v test_ui_audit.py test_workflow_monitor.py
 
       - name: Check whitespace errors
         run: git diff --check

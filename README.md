@@ -1,63 +1,45 @@
 # Topt Studio Agent Playbook
 
-A shared, versioned operating system for AI-assisted work across Topt Studio repositories. It is designed to reduce lost context, unsafe edits, repeated discovery and inconsistent deployment reporting when work moves between ChatGPT, Codex, GitHub Copilot, Claude, Gemini and separate sessions.
+The canonical, versioned operating guide and reusable tool collection for AI-assisted work across Topt Studio repositories.
 
-**Durable repository files are the source of truth.** Chat history and model memory are supporting context only.
+**Current repository source and the user's latest scope are authoritative.** Chat history, memory and context files are navigation aids only.
 
 ## Start here
 
-1. Read [CHATGPT.md](CHATGPT.md) when working through ChatGPT, or [AGENTS.md](AGENTS.md) for Codex/agentic coding sessions.
-2. Read the target project's root [AI-CONTEXT.md](templates/AI-CONTEXT.md) (or its local equivalent) and local AGENTS.md.
-3. For any different target repository, complete the mandatory central repository change gate in docs/mandatory-repository-change-gate.md.
-4. Save a dated preflight, audit and execution plan here and commit it before editing the target repository.
-5. Read the relevant research and engineering guidance, then fetch the target's latest branch and files.
-6. Make focused changes, run relevant checks, commit and fetch the saved files back.
-7. Return here and commit verified outcomes in the same operation record.
-8. Promote only verified, reusable lessons into this central playbook.
+1. Read [AGENTS.md](AGENTS.md); ChatGPT users can also start at [CHATGPT.md](CHATGPT.md).
+2. Resolve the target repository and branch, then fetch its current source and instructions.
+3. Before changing another repository, complete the [mandatory central change gate](docs/mandatory-repository-change-gate.md).
+4. Read only the relevant engineering, UI, deployment or workflow procedure.
+5. Make focused changes, run applicable checks, fetch saved files back and record verified outcomes centrally.
 
-## Core files
+A central URL does not automatically load into every agent. Each target needs an entry point that the agent actually reads.
 
-- **CHATGPT.md** — operating instructions tailored for ChatGPT with GitHub access.
-- **AGENTS.md** — shared rules for Codex and other agents that read AGENTS.md.
-- **AI-CONTEXT.md** — current context map for this central repository.
-- **CLAUDE.md / GEMINI.md / .github/copilot-instructions.md** — short adapters for those agent environments.
-- **docs/agent-context-and-learning.md** — context lifecycle, durable notes and improvement promotion.
-- **docs/chatgpt-codex-compatibility.md** — what each assistant can and cannot load automatically.
-- **docs/other-repository-editing.md** — safe procedure for editing a different GitHub repository.
-- **docs/mandatory-repository-change-gate.md** — required central preflight/save gate for every other repository task.
-- **docs/research-based-ui-engineering.md** — research-backed UI, UX, HTML, CSS, JavaScript and accessibility playbook.
-- **docs/automated-ui-audit-and-repair.md** — complete dark/light theme, Playwright screenshot matrix, AI-agent wait/signal contract and bounded repair loop.
-- **docs/workflow-run-monitoring-and-cleanup.md** — failure-log triage and safe, deployment-gated cleanup of superseded cancellations.
-- **docs/github-command-patterns.md** — current-state reads, SHA-aware writes, commits and fetch-back.
-- **docs/deployment-and-live-verification.md** — deployment and live-site freshness checks.
-- **docs/ui-and-code-standards.md** — behavior-preserving UI and code standards.
-- **docs/improvement-log.md** — validated cross-project lessons with evidence.
-- **templates/** — project context, local instructions, session handoff, decisions, work logs, central operation records and UI-agent signal contract.
-- **scripts/verify_pages.py** — exact-byte Pages verifier for compatible static sites.
+## Canonical guides
 
-## The standard project context layout
+- [Context lifecycle](docs/agent-context-and-learning.md): project memory, decisions, work logs and learning promotion.
+- [GitHub execution](docs/github-command-patterns.md): safe reads/writes, SHAs, commits and reusable workflows.
+- [UI and code standards](docs/ui-and-code-standards.md): practical design, responsive, accessibility and maintainability rules.
+- [Automated UI audit](docs/automated-ui-audit-and-repair.md): screenshots, route/theme matrix and signal-gated repair.
+- [Deployment verification](docs/deployment-and-live-verification.md): exact commit, workflow and cache-busted live checks.
+- [Workflow monitoring](docs/workflow-run-monitoring-and-cleanup.md): failure triage and safe run-history cleanup.
+- [Improvement log](docs/improvement-log.md): verified lessons reusable across projects.
 
-Each adopting repository should have:
-- `AI-CONTEXT.md` at the root: concise, verified project map and current branch/deployment facts.
-- `AGENTS.md` at the root: local rules plus a pointer to the central playbook.
-- `docs/ai/DECISIONS.md`: durable decisions and rationale.
-- `docs/ai/WORK-LOG.md`: concise record of meaningful completed tasks and evidence.
-- `docs/ai/SESSION-HANDOFF.md`: temporary state only when work is unfinished or crosses sessions.
+## Shared resources
 
-Copy the templates and fill them with verified project-specific facts. Never copy secrets or another project's implementation details.
+- `projects/<slug>/`: project-specific agent rules and verified context when central storage is requested.
+- `tools/<project>/`: reusable audit, validation and workflow-support scripts.
+- `templates/`: concise starter files for projects using local context.
+- `scripts/verify_pages.py`: exact-byte Pages verifier for compatible static sites.
 
-## How central guidance reaches an agent
+VF's full project context and audit/monitor tools live centrally under [its project directory](projects/video-frame-extractor/AI-CONTEXT.md) and [its tools](tools/video-frame-extractor/README.md). Its website repository retains only a small auto-discovery pointer and thin Actions callers.
 
-A central repository does **not** automatically load itself into every ChatGPT conversation, Codex workspace, Copilot session or other agent. The target project must include a local instruction pointer or synchronized copy, and the agent must actually fetch/read the central documents. See [docs/chatgpt-codex-compatibility.md](docs/chatgpt-codex-compatibility.md).
+## Validate
 
-## Validation
+```bash
+python scripts/validate_playbook.py
+python -m py_compile scripts/*.py tools/video-frame-extractor/*.py
+cd tools/video-frame-extractor
+python -m unittest -v test_ui_audit.py test_workflow_monitor.py
+```
 
-Run:
-- `python scripts/validate_playbook.py`
-- `python -m py_compile scripts/validate_playbook.py scripts/verify_pages.py`
-
-The Playbook Validation GitHub Actions workflow runs these checks on pushes and pull requests.
-
-## Safety and scope
-
-Before changing any other Topt Studio repository, save the task's preflight and execution plan here first; then return here to record verified outcomes. This playbook guides authorized development; it does not grant repository permissions. Before editing another repository, verify access, exact owner/repository/branch and user-authorized scope. Never force-push, overwrite concurrent work, expose credentials or claim an unobserved deployment succeeded.
+This playbook guides authorized work; it does not grant repository permissions. Never force-push, overwrite concurrent work, create unrequested assets, expose secrets or claim unobserved tests/deployment/live verification.

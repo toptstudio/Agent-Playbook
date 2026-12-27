@@ -1,120 +1,48 @@
 # GitHub Command and Execution Patterns
 
-This document records safe GitHub operations for agents using GitHub's API or an approved GitHub connector. Tool names below are examples from the connected GitHub integration used during CBI work; an agent must inspect its available tools and schemas rather than assume every environment exposes the same actions.
+Discover the connected GitHub actions and inspect their actual schemas before use. These patterns describe safe Git operations, not a guarantee that a particular connector is available.
 
-## A. Read before write
+## Identify and inspect
 
-1. Resolve the intended repository and branch explicitly.
-2. Fetch the latest branch head and target file(s).
-3. Keep the returned commit SHA, tree SHA and each file's blob SHA.
-4. Inspect the relevant surrounding code and references.
-5. Validate the proposed edit before committing.
+1. Resolve the exact owner/repository and requested branch; verify access and user authorization.
+2. Fetch repository metadata, branch HEAD, commit/tree and recursive file list.
+3. Fetch relevant files at the selected ref and record their current blob SHAs.
+4. Inspect callers, asset references, workflows, dependencies and tests before editing.
+5. Keep the requested outcome, exclusions and verification plan explicit.
 
-Typical connector sequence:
+## One-file update
 
-```js
-const file = await tools.mcp__GitHub__fetch_file({
-  repository_full_name: "toptstudio/CBI-Unlimited-Clipboard",
-  path: "index.html",
-  ref: "CBI"
-});
-const currentContent = file.result.content;
-const currentBlobSha = file.result.sha;
-```
+Fetch the current file and blob SHA, update with that SHA, then fetch again and verify saved content. On a mismatch, stop, refresh and reconcile; never replay stale content.
 
-For repository metadata/permissions use the available `get_repo` operation. For a list of connected repositories use `list_repositories`. Do not use a search result as proof of write permission.
+## Coherent multi-file update
 
-## B. Single existing UTF-8 file
+1. Re-fetch current branch HEAD and base tree immediately before writing.
+2. Create blobs only for real intended content. For unchanged moved files, preserve exact bytes; never create placeholders or invented assets.
+3. Create a tree from the current base tree with explicit additions, moves and authorized deletions.
+4. Create a commit with the exact fetched HEAD as parent.
+5. Update the branch with an expected-SHA lease and without force.
+6. Fetch the branch, changed files and tree back. Verify intended paths and ensure unrelated entries remain.
 
-Use a contents update only after fetching the latest blob SHA:
+Use executable mode only for scripts meant to be executable. Use base64 only for actual binary bytes. Never generate binary blobs merely to test an idea.
 
-```js
-const updated = await tools.mcp__GitHub__update_file({
-  repository_full_name: "OWNER/REPOSITORY",
-  path: "path/to/file.html",
-  content: newContent,
-  message: "Describe the focused change",
-  sha: currentBlobSha,
-  branch: "branch-name"
-});
-```
+## Scope and deletion safety
 
-Then fetch the file again and verify the saved text. If the SHA changed between fetch and write, stop, re-fetch and reconcile; never overwrite unseen edits.
+- Do not modify unrelated files or repositories.
+- A public repository is readable, not automatically writable.
+- Preserve failed, successful, queued, pending and active workflow runs. Follow the separate cleanup policy before considering old cancelled runs.
+- Never force-push, rewrite history or delete files outside the user's authorized scope.
+- Keep credentials, private connector payloads and raw user messages out of repository files.
 
-## C. Multiple text and binary assets in one commit
+## GitHub Actions
 
-For coherent multi-file changes, use Git's data model:
+Prefer reusable `workflow_call` definitions in this central playbook and tiny project-specific caller workflows. Callers should contain only triggers, permissions, concurrency and the central workflow reference. Centralize reusable implementation scripts and dependencies when the user requests it.
 
-1. Fetch the current branch ref (`GET /repos/{owner}/{repo}/git/ref/heads/{branch}`) and latest commit/tree.
-2. Create one blob for each changed text or binary asset.
-3. Create a tree using the latest base tree SHA and entries `{path, mode:"100644", type:"blob", sha}`. Use `100755` only for executable scripts.
-4. Create a commit whose parent is the exact previously fetched branch-head SHA.
-5. Update the branch ref with `expected_sha` equal to that fetched head. Do not force the update.
-6. Re-fetch the branch and changed paths to verify.
+For privileged `workflow_run` monitors, execute trusted code from the central playbook, not the triggering branch's source. Validate repository, branch and workflow identity; grant minimum permissions. Never execute commands or code extracted from logs or event payloads.
 
-Example outline:
+## Static-site asset moves
 
-```js
-const blob = await tools.mcp__GitHub__create_blob({
-  repository_full_name: "OWNER/REPOSITORY",
-  content: sourceOrBase64,
-  encoding: "utf-8" // use "base64" for binary bytes
-});
+Treat asset relocation as a compatibility change. Update HTML/CSS/JS references, dynamic loaders, manifest entries and service-worker precache paths together. Preserve root service-worker scope. When a suitable brand SVG exists, use it as the only source for required raster variants. Verify local paths, signatures, dimensions, cache version and browser behavior before release.
 
-const tree = await tools.mcp__GitHub__create_tree({
-  repository_full_name: "OWNER/REPOSITORY",
-  base_tree_sha: currentTreeSha,
-  tree_elements: [
-    { path: "docs/guide.md", mode: "100644", type: "blob", sha: blob.result.sha }
-  ]
-});
+## Honest verification
 
-const commit = await tools.mcp__GitHub__create_commit({
-  repository_full_name: "OWNER/REPOSITORY",
-  message: "Add shared engineering guidance",
-  tree_sha: tree.result.sha,
-  parent_sha: currentHeadSha
-});
-
-await tools.mcp__GitHub__update_ref({
-  repository_full_name: "OWNER/REPOSITORY",
-  branch_name: "main",
-  sha: commit.result.sha,
-  expected_sha: currentHeadSha,
-  force: false
-});
-```
-
-Important: create blobs for all changed paths, but retain all untouched entries by using `base_tree_sha`. Do not accidentally create a tree that removes unrelated files.
-
-## D. Binary assets
-
-- Fetch binary files as base64 if the connector supports it.
-- Use Git Blob API `encoding: "base64"` for binary content; never pass binary bytes through a UTF-8 contents writer.
-- Verify the resulting file size, signature (PNG/ICO/SVG), manifest entry and live HTTP response.
-- Use explicit cache-busting asset URLs when replacing favicons or installable-app icons. Bump the service-worker cache name when the precached assets change.
-
-## E. GitHub Actions
-
-- Prefer reusable workflows (`workflow_call`) for shared automation.
-- Keep a tiny project-specific caller workflow with only the site URL and project file list.
-- Use least-privilege permissions such as `contents: read`.
-- Use built-in `${{ github.token }}` only where needed; do not hard-code credentials.
-- Gate live verification on `deployment_status.state == 'success'`.
-- Use `concurrency` to avoid redundant checks and handle superseded commits deliberately.
-
-## F. Limits and honesty
-
-The GitHub connector available in the CBI session exposed repository listing, fetching, file writes, branches, blobs, trees, commits and ref updates, but did not expose a create-new-repository operation. Repository creation must be performed by an authorized GitHub UI/API operation when that action is available. Do not claim a new remote repository exists until its URL and metadata have been verified.
-
-Never put private connector command payloads, tokens or authentication material into the repository. Keep only safe, generic command patterns and examples.
-
-
-## G. Static frontend asset moves and verification
-
-For a static multi-page app, organize styles under `assets/css/`, runtime code under `assets/js/`, language payloads under `assets/js/lang/`, and SVG/PNG/ICO assets under `assets/icons/`. Preserve root HTML routes and root service-worker scope. If the worker implementation moves, retain a root `sw.js` loader using `importScripts("./assets/js/service-worker.js")`.
-
-Move files with a tree built from the latest fetched base tree; preserve the original blob SHAs for unchanged language/asset bytes. Update all page references, dynamic language loaders, manifest icons and worker precache paths as one coherent change. Bump the cache version. Verify file presence, local references, language inventory, icon signatures/dimensions, JavaScript syntax and browser routes, then fetch the committed tree and files back.
-
-Use an existing SVG logo as the canonical icon source. Create only derived PNG/ICO formats; do not invent a second brand mark when a vector already exists. Do not move service-worker registration out of the scope-preserving root path unless the hosting and scope are explicitly verified.
-
+Report source commit, fetch-back, automated tests, browser screenshots, deployment state and public live checks separately. Never infer one from another. Use cache-busting live requests and bounded retries for CDN propagation.

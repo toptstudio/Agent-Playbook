@@ -1,9 +1,3 @@
-## YYYY-MM-DD — Project / branch
+# Improvement Log Entry — Pointer
 
-- **Goal:**
-- **Files/subsystem:**
-- **Change committed:**
-- **Verification:**
-- **Commit/PR:**
-- **Reusable rule:**
-- **Project-specific limitations:**
+Use the current entry structure in [docs/improvement-log.md](../docs/improvement-log.md#entry-template). Do not maintain a second template.

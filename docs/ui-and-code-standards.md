@@ -2,99 +2,64 @@
 
 ## Preserve before improving
 
-- Inspect the current implementation before changing it.
-- Keep the working layout, copy, navigation, URLs, IDs and behaviour unless the request calls for a change.
-- Prefer a targeted CSS or markup patch over a wholesale rewrite.
-- Reuse the project's existing design tokens, typography, radii, spacing and interaction patterns.
-- When matching two pages, compare the actual shared CSS and structure rather than approximating from memory.
+- Inspect current branch/source before edits.
+- Preserve working layout, copy, navigation, URLs, IDs, product behavior and privacy/security boundaries unless the user requests a change.
+- Prefer the smallest targeted fix over a rewrite. Reuse existing design tokens, typography, spacing and interaction patterns.
+- Remove duplicated controls/copy and decoration that obscures the main task. Do not add containers, dependencies or promotional claims without a clear purpose.
 
-## Responsive layout
+## Hierarchy and responsive layout
 
-- Test wide desktop, tablet, 390px mobile and 360px compact mobile.
-- Prevent header controls, navigation, logos and footer text from colliding or wrapping unpredictably.
-- For two-sided footer rows, use a full-width layout and explicit right alignment for the right item. Example:
+- Make purpose, accepted input, expected output and primary action clear early.
+- Use one primary action; keep documentation links secondary. Use clear, familiar labels.
+- Use a coherent type scale, readable line length (often 60–75 characters) and consistent spacing/grid.
+- Build mobile-first with content-driven breakpoints, Grid/Flexbox and fluid sizing. Useful primitives include `minmax(0,1fr)`, `min()`, `max()` and `clamp()`.
+- Check 320, 360, 390, 768, 1024 and 1440 CSS px as applicable. Prevent horizontal page scroll, collisions, clipped controls and unexpected wrapping.
+- Sticky headers/TOCs must not hide anchors or keyboard focus. Preserve direct hashes, back/forward navigation and reduced motion.
+- Two-sided footer rows should use a full-width grid such as `minmax(0,1fr) auto` and explicit right alignment.
 
-```css
-.footer-title-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 16px;
-  width: 100%;
-}
-.footer-copyright {
-  justify-self: end;
-  text-align: right;
-  white-space: nowrap;
-}
-```
+## Visual layering and assets
 
-- At compact widths, reduce type and gap thoughtfully; if content cannot fit, allow a deliberate stacked layout rather than visual collision.
+- Keep gradients, rings and pseudo-elements behind meaningful content. Use `pointer-events:none` for non-interactive decoration.
+- Label static illustrations as illustrative; never imply they show live application state.
+- Use consistent SVG icon weight/spacing. Label functional icon-only controls and hide decorative SVGs from assistive technology.
+- If a suitable brand SVG exists, use it as the only source for favicon/PWA exports. Derive only required formats; do not draw a second logo. Update HTML, manifest and service-worker cache together.
+- Keep routes at the root when hosting/routing depends on them. When moving assets, update every consumer, dynamic loader and cached path in the same change; preserve root worker scope.
 
-## Visual layering
+## Accessibility, themes and interaction
 
-- Keep decorative gradients, circles, rings and pseudo-elements behind meaningful content.
-- Decorative layers must not overlap labels, buttons or status text in a way that reduces legibility.
-- Use `pointer-events:none` for non-interactive decoration where appropriate.
-- Give important cards sufficient opaque or translucent backgrounds to separate text from decoration.
-- Keep illustrative content explicitly identified as illustrative; do not imply a static diagram reports live application state.
+- Use semantic landmarks and native controls with meaningful names.
+- Preserve visible keyboard focus, logical DOM/tab order, Escape/outside-click behavior and browser zoom.
+- Light and dark themes must include surfaces, text, borders, accents, controls, overlays, status states and focus. Switching themes must not reset content, selection, progress or navigation.
+- Target WCAG 2.2 AA text contrast: 4.5:1 normal text, 3:1 large text. Review non-text/focus contrast separately.
+- Gradients, opacity, images and pseudo-elements require screenshot/manual inspection; computed-color sampling alone is not proof.
+- Do not override native semantics with ARIA without a clear need.
 
-## Icons and SVG
+## Network, privacy and errors
 
-- Use a consistent icon family, stroke weight, line caps and rounded joins.
-- Use SVG paths for crisp checkmarks and action icons rather than text glyphs where fidelity matters.
-- Provide clear internal padding and avoid detail that disappears at 16–24px.
-- Mark decorative SVGs `aria-hidden="true"`; label functional icon-only buttons.
-- When creating a favicon family, keep the vector source and raster exports visually consistent, include 96px favicon, ICO, Apple touch icon, 192px and 512px app icons, plus maskable icon when needed.
-- Update `manifest.webmanifest`, HTML icon references and service-worker cache together. Use versioned URLs or a deliberate cache invalidation strategy.
+- Base privacy claims on actual code, storage, service-worker behavior, hosting and third-party integrations.
+- Distinguish local processing from network-dependent actions. Local processing does not mean the whole site is offline or never makes requests.
+- Give network actions understandable loading, success, failure, timeout and recovery states. Distinguish offline state from an individual failed request.
+- Prefer non-blocking accessible status regions over modal alerts for recoverable errors. Never report success when a request failed or cached content is stale.
 
-## Accessibility and interaction
+## CSS, JavaScript and performance
 
-- Use semantic elements (`nav`, `header`, `main`, `footer`, `button`, `a`, `details/summary`) and meaningful labels.
-- Preserve keyboard focus visibility, Escape/outside-click behaviour where applicable, and reduced-motion settings.
-- Do not add ARIA roles that change native semantics without a real need.
-- Maintain readable text contrast in light and dark themes.
+- Keep one source of truth for shared tokens/styles. Check cascade and specificity before removing overrides.
+- Keep page scripts focused; initialize after required elements exist, fail safely when optional APIs are unavailable and avoid duplicate event handlers.
+- Preserve hash/history behavior and use safe DOM APIs such as `textContent` for text.
+- Keep maintained source readable. Remove only demonstrably unused code and meaningless status comments; preserve licences, TODO/FIXME, directives, security notes and API documentation.
+- Avoid unnecessary UI libraries, fonts, images, requests and dependencies. Reserve media dimensions to reduce layout shifts.
+- Generate minified production outputs only through a real build pipeline; never minify maintained source in place.
 
 ## SEO and static-site hygiene
 
-- Preserve canonical URLs, descriptions, robots directives, verification metadata, structured data and page-specific titles.
-- Keep sitemap entries in the intended order where requested; for the known Topt Studio pattern, place the TXT sitemap before the XML sitemap.
-- Confirm links and assets are local/valid and do not add duplicate calls to action or duplicate nav entries.
+Preserve canonical URLs, page titles/descriptions, robots/sitemap directives, verification metadata, structured data and page-specific navigation. Check local links/assets. Keep TXT sitemap before XML sitemap where that is the project's established convention.
 
-## Code hygiene
+## Evidence-based references
 
-- Follow the local language, formatting and naming conventions.
-- Avoid duplicated CSS rules and stale responsive overrides.
-- Keep JavaScript small, scoped and defensive around browser storage and optional APIs.
-- Do not add dependencies for a small static-site requirement without a clear reason.
-- Run the project's existing checks and inspect the final diff for accidental changes.
+Use established guidance as evidence, not a template to copy:
+- [Nielsen Norman Group usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) and [homepage usability](https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/).
+- [MDN responsive design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design), [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries) and [CSS cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction).
+- [Apple HIG layout](https://developer.apple.com/design/human-interface-guidelines/layout) and [typography](https://developer.apple.com/design/human-interface-guidelines/typography).
+- [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) and [web.dev responsive design](https://web.dev/articles/responsive-web-design-basics).
 
-
-## Asset architecture and release optimization
-
-For static multi-page projects, keep entry documents (for example `index.html`, `privacy.html`, `app.html`) at the root when their routing/hosting contract depends on it, and group runtime assets by type:
-
-- `assets/css/`: shared site styles and app-specific styles.
-- `assets/js/`: shared scripts, application runtime, service-worker implementation and small bootstraps.
-- `assets/js/lang/`: dynamically loaded translation modules.
-- `assets/icons/`: canonical vector artwork and derived favicon/app-icon formats.
-
-Do not move an entry point or change a worker scope casually. A service worker registered from the root must remain available at the root to retain its scope; the root file may be a tiny loader that imports the implementation from `assets/js/`.
-
-Before/after an asset move, verify every HTML/CSS/JS/manifest reference, dynamic import/script URL, language path, offline-cache entry, and local file. Check that no stale paths remain. Run JavaScript syntax checks for every moved runtime/locale file and a static asset-layout verifier. Increment the service-worker cache version when cached paths or content change.
-
-### Existing-brand icon conversion
-
-Inspect existing brand files first. If an appropriate SVG logo already exists, use it as the sole source of favicon/PWA variants. Do not generate replacement logo artwork or visually similar duplicate marks. Derive transparent raster assets and ICO output from the SVG, retaining the visual identity and sufficient safe padding. Common outputs are 32px/96px favicons, 180px Apple touch icon, 192px and 512px PWA icons, and a maskable 512px icon when installability requires it. Use the exact available set relevant to the project.
-
-Update HTML icon links, manifest entries, and service-worker precache/cache version together. Validate PNG/ICO signatures and actual dimensions, and fetch the committed files back before deployment.
-
-### Optimization without source damage
-
-Keep editable CSS/JS readable unless the project has an explicit build pipeline. Prefer measured, targeted optimizations: remove duplicated code/rules and redundant network requests, defer noncritical scripts, scope caching correctly, avoid unnecessary dependencies, and use production minification only as a generated build output. Never minify source in place just to make files shorter.
-
-### Professional-minimal interface and network recovery
-
-Keep only controls and content that serve the current task. Remove unsupported promotional claims, duplicate FAQ/help sections already present on the guide, repeated cancel/actions, decorative placeholders that resemble unavailable content, and redundant containers when they do not add usability. Preserve required functionality and accessibility.
-
-Every network-dependent action should provide clear status, understandable failure behavior and a recovery path. Distinguish offline state from a failed individual request; do not label local processing as network-dependent. Prefer a non-blocking accessible status region over modal alerts for recoverable errors. Handle online/offline events, loading state, timeout/fallback behavior, cached-resource availability and retry where appropriate. Never report success when a network request failed or a fallback is stale.
+Use product comparators for workflow inspiration only, not for copying their branding, upload model or unsupported claims.
