@@ -1,0 +1,63 @@
+name: Reusable live GitHub Pages verification
+
+on:
+  workflow_call:
+    inputs:
+      site_url:
+        description: Published site root URL
+        required: true
+        type: string
+      deployment_sha:
+        description: Exact source commit SHA for the successful Pages deployment
+        required: true
+        type: string
+      expected_files:
+        description: JSON array of HTML paths to compare byte-for-byte
+        required: false
+        default: '["index.html"]'
+        type: string
+      asset_files:
+        description: JSON array of static asset paths to compare byte-for-byte
+        required: false
+        default: '[]'
+        type: string
+      retry_delays:
+        description: JSON array of up to two retry delays in seconds
+        required: false
+        default: '[10,20]'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-live-verification-${{ inputs.deployment_sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify-live-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the exact deployed project commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.deployment_sha }}
+          persist-credentials: false
+
+      - name: Check out the central verifier
+        uses: actions/checkout@v4
+        with:
+          repository: toptstudio/ToptStudio-Agent-Playbook
+          ref: main
+          path: .toptstudio-agent-playbook
+          persist-credentials: false
+
+      - name: Verify live HTML and assets
+        env:
+          SITE_URL: ${{ inputs.site_url }}
+          DEPLOYMENT_SHA: ${{ inputs.deployment_sha }}
+          EXPECTED_FILES: ${{ inputs.expected_files }}
+          ASSET_FILES: ${{ inputs.asset_files }}
+          RETRY_DELAYS: ${{ inputs.retry_delays }}
+        run: python3 .toptstudio-agent-playbook/scripts/verify_pages.py
