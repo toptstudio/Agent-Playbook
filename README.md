@@ -8,11 +8,12 @@ A shared, versioned operating system for AI-assisted work across Topt Studio rep
 
 1. Read [CHATGPT.md](CHATGPT.md) when working through ChatGPT, or [AGENTS.md](AGENTS.md) for Codex/agentic coding sessions.
 2. Read the target project's root [AI-CONTEXT.md](templates/AI-CONTEXT.md) (or its local equivalent) and local AGENTS.md.
-3. Read the relevant guidance in docs/ before acting.
-4. Fetch the latest target repository branch and inspect current files; never trust remembered branch names or SHAs.
-5. Make focused changes, run relevant checks, commit and fetch the saved files back.
-6. Update the target project's context/work log only when there is durable new information.
-7. Promote only verified, reusable lessons into this central playbook.
+3. For any different target repository, complete the mandatory central repository change gate in docs/mandatory-repository-change-gate.md.
+4. Save a dated preflight, audit and execution plan here and commit it before editing the target repository.
+5. Read the relevant research and engineering guidance, then fetch the target's latest branch and files.
+6. Make focused changes, run relevant checks, commit and fetch the saved files back.
+7. Return here and commit verified outcomes in the same operation record.
+8. Promote only verified, reusable lessons into this central playbook.
 
 ## Core files
 
@@ -23,11 +24,13 @@ A shared, versioned operating system for AI-assisted work across Topt Studio rep
 - **docs/agent-context-and-learning.md** — context lifecycle, durable notes and improvement promotion.
 - **docs/chatgpt-codex-compatibility.md** — what each assistant can and cannot load automatically.
 - **docs/other-repository-editing.md** — safe procedure for editing a different GitHub repository.
+- **docs/mandatory-repository-change-gate.md** — required central preflight/save gate for every other repository task.
+- **docs/research-based-ui-engineering.md** — research-backed UI, UX, HTML, CSS, JavaScript and accessibility playbook.
 - **docs/github-command-patterns.md** — current-state reads, SHA-aware writes, commits and fetch-back.
 - **docs/deployment-and-live-verification.md** — deployment and live-site freshness checks.
 - **docs/ui-and-code-standards.md** — behavior-preserving UI and code standards.
 - **docs/improvement-log.md** — validated cross-project lessons with evidence.
-- **templates/** — project context, local instructions, session handoff, decisions and work logs.
+- **templates/** — project context, local instructions, session handoff, decisions, work logs and central operation records.
 - **scripts/verify_pages.py** — exact-byte Pages verifier for compatible static sites.
 
 ## The standard project context layout
@@ -55,4 +58,4 @@ The Playbook Validation GitHub Actions workflow runs these checks on pushes and 
 
 ## Safety and scope
 
-This playbook guides authorized development; it does not grant repository permissions. Before editing another repository, verify access, exact owner/repository/branch and user-authorized scope. Never force-push, overwrite concurrent work, expose credentials or claim an unobserved deployment succeeded.
+Before changing any other Topt Studio repository, save the task's preflight and execution plan here first; then return here to record verified outcomes. This playbook guides authorized development; it does not grant repository permissions. Before editing another repository, verify access, exact owner/repository/branch and user-authorized scope. Never force-push, overwrite concurrent work, expose credentials or claim an unobserved deployment succeeded.

@@ -4,17 +4,20 @@ Use this file as the ChatGPT-specific entry point when the task involves reading
 
 ## Required startup
 
-1. Resolve the repository from the user's explicit link/name or the current task. Do not guess a repository from an old conversation.
-2. Use the connected GitHub capability only if it is available and authorized. Check the exact repository metadata, current default branch, permissions and latest branch head.
-3. Fetch and read, in order:
+1. Read docs/mandatory-repository-change-gate.md. For every target other than this central playbook, create and commit a central preflight record before any target-repository edit. Update and commit that record after target verification. Never skip this gate because a project is familiar or previous chat context exists.
+2. Resolve the repository from the user's explicit link/name or the current task. Do not guess a repository from an old conversation.
+3. Use the connected GitHub capability only if it is available and authorized. Check the exact repository metadata, current default branch, permissions and latest branch head.
+4. Fetch and read, in order:
    - target repository `AI-CONTEXT.md`, if present;
    - target repository `AGENTS.md` and README;
    - target repository's relevant local docs and workflows;
    - this playbook's `AGENTS.md` and task-relevant docs.
 4. If the target repository does not have an `AI-CONTEXT.md`, use `templates/AI-CONTEXT.md` as a proposed starter. Do not assert that it is saved until a write and fetch-back succeed.
-5. Summarize the actual state internally: repository, branch, head SHA, relevant files, requested scope, constraints and checks.
+6. Summarize the actual state internally: repository, branch, head SHA, relevant files, requested scope, constraints and checks.
 
 ## Tool discipline
+
+The central playbook is the mandatory preflight and post-task ledger for work in every other Topt Studio repository. Save the research, audit and execution sequence here first, before the implementation commit in the target. Return here after verification and save evidence. The central operation record must distinguish planned, in-progress, blocked and completed states.
 
 - Discover available GitHub actions and read their argument schemas before use. Do not invent connector tool names or argument shapes.
 - Use the GitHub connector for remote repository operations when available. If not available, state the limitation and offer a patch or file artifact instead of claiming a remote edit.

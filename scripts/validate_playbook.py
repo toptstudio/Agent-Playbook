@@ -21,6 +21,9 @@ REQUIRED = (
     "docs/agent-context-and-learning.md",
     "docs/chatgpt-codex-compatibility.md",
     "docs/other-repository-editing.md",
+    "docs/mandatory-repository-change-gate.md",
+    "docs/research-based-ui-engineering.md",
+    "docs/operations/2026-12-27--video-frame-extractor--ui-privacy-overhaul.md",
     "docs/github-command-patterns.md",
     "docs/ui-and-code-standards.md",
     "docs/deployment-and-live-verification.md",
@@ -30,6 +33,7 @@ REQUIRED = (
     "templates/SESSION-HANDOFF.md",
     "templates/DECISIONS.md",
     "templates/WORK-LOG.md",
+    "templates/REPOSITORY-OPERATION-RECORD.md",
     "scripts/verify_pages.py",
 )
 
