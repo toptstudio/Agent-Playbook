@@ -1,6 +1,6 @@
 # Topt Studio AI Agent Playbook
 
-Canonical operating rules for authorized work across Topt Studio repositories. Project facts stay in the target repository or projects/<slug>/.
+Canonical operating rules for authorized work in repositories that adopt this playbook. Keep project-specific facts in the target repository or its projects/<slug>/ entry.
 
 ## First-session initialization
 

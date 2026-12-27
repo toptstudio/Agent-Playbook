@@ -4,7 +4,7 @@ Reusable operating rules, engineering procedures and context templates for GitHu
 
 ## Start here
 
-- For a first-time adoption or a fresh agent environment without a verified onboarding record, complete the First-Session Onboarding and Repository Adoption procedure in full before project work.
+- For a first-time adoption or a fresh agent environment without a verified onboarding record, complete the [First-Session Onboarding and Repository Adoption](docs/first-session-onboarding-and-repository-adoption.md) procedure in full before project work.
 - After onboarding, read the target repository's own instructions and verified context, interpret the request with docs/command-understanding-and-clarification.md, and load only the task-relevant procedures from AI-CONTEXT.md.
 - Fetch current metadata and source for the exact target; identify the scope and preserve constraints.
 - For external Topt Studio repository writes, complete the mandatory change gate before the first target write.
@@ -22,8 +22,8 @@ Reusable operating rules, engineering procedures and context templates for GitHu
 The playbook does not install the GitHub integration, create a fork automatically, guarantee support on every model/account, or unlock paid features. Connector availability and permissions depend on the AI service and the user's account.
 
 ## Canonical procedures
-- First-session onboarding and repository adoption: docs/first-session-onboarding-and-repository-adoption.md
 
+- First-session onboarding and repository adoption: docs/first-session-onboarding-and-repository-adoption.md
 - Autonomous authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
 - Command understanding and clarification: docs/command-understanding-and-clarification.md
 - Command execution and verification: docs/command-execution-and-verification.md
