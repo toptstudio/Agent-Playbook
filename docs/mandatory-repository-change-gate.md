@@ -37,3 +37,12 @@ Chat messages, memory summaries and verbal plans are not substitutes for the cen
 ## Naming
 
 Use docs/operations/YYYY-MM-DD--repository-slug--short-task.md. Update an existing active record rather than making duplicates.
+
+
+## Additional gate for automated UI audit and repair
+
+For UI/frontend changes, read `docs/automated-ui-audit-and-repair.md` before target writes. The operation record must identify both theme states, routes, viewport matrix, screenshot location, browser/static checks, agent wait/signal contract, retry limit and deployment/live gates.
+
+Do not accept an agent process exit as completion. The orchestrator must wait for a fresh run/pass-matched success signal proving that target work is ready and central playbook context was updated and fetched back. Reverify only after the signal passes validation.
+
+At task intake, derive a sanitized internal brief. Never persist the raw user message in code, docs, commit messages, reports, telemetry, artifacts or agent task files. Persist only the minimal technical scope and verifiable outcomes.
