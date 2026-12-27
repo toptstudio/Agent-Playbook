@@ -1,6 +1,6 @@
 # Video Frame Extractor — asset architecture and optimization
 
-- **Status:** PREFLIGHT-SAVED
+- **Status:** PARTIALLY-COMPLETED
 - **Prepared:** 2026-12-27 (Asia/Dhaka)
 - **Target repository:** toptstudio/Video-Frame-Extractor
 - **Target branch:** vf
@@ -45,15 +45,19 @@
 
 ## Execution result
 
-- Target commit:
-- Changed paths:
-- Checks actually run:
-- Fetch-back result:
-- Deployment status/run:
-- Live verification attempts:
-- Remaining/unverified issues:
+- **Target commit:** `973f1ce3f8b525dec35ae489574cbba005132a70` — https://github.com/toptstudio/Video-Frame-Extractor/commit/973f1ce3f8b525dec35ae489574cbba005132a70
+- **Central playbook commits:** preflight `29a37e70e7f0df39d2ac40fef814efdfc3a14b8d`; centralized VF context/tools `7a5ca789f042f6aecd3160ceb985dd63d144b4d0`; consolidated playbook `a4bd52f10b331f800a75a38518a2a595398ba2f0`.
+- **Changed VF paths:** root `AGENTS.md` reduced to a central discovery pointer; `README.md` updated with links to central project docs/tools; `.github/workflows/ui-audit.yml` and `.github/workflows/workflow-monitor.yml` now call central reusable workflows. Removed `AI-CONTEXT.md`, `docs/UI-AUDIT.md`, `scripts/ui_audit.py`, `scripts/workflow_monitor.py`, both test files and `requirements-ui-audit.txt` after central copies were committed.
+- **Website preservation:** `index.html`, `privacy.html`, `app.html`, `site.css`, `site.js`, `sw.js`, `manifest.json` and `icon.svg` retain their exact prior blob SHAs. No website UI/runtime code, image, icon, or extraction behavior changed in this cleanup.
+- **Central fetch-back:** all central VF context, tools, tests, requirement and workflow files were fetched back; the central tree contained each required path.
+- **Target fetch-back:** the VF branch and tree were fetched after commit; all seven agent/tool-only paths are absent; all eight protected website files retained their original blob SHAs; both workflow callers point to central reusable workflows.
+- **Central validation:** successful run [52093208586](https://github.com/toptstudio/ToptStudio-Agent-Playbook/actions/runs/52093208586) for central HEAD `a4bd52f10b331f800a75a38518a2a595398ba2f0`.
+- **Target UI audit:** run [52093389538](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52093389538) is in progress for target commit `973f1ce3f8b525dec35ae489574cbba005132a70`; target checkout and central tools checkout succeeded.
+- **Target Pages deployment:** run [52093387417](https://github.com/toptstudio/Video-Frame-Extractor/actions/runs/52093387417) is queued for the same target commit; no deployment/live success is claimed.
+- **Remaining:** confirm both target runs finish; then verify public site freshness. The prior public custom-domain fetch was unavailable, so live CDN freshness remains unverified.
+- **Scope note:** this operation completed the agent/documentation/tool centralization and playbook deduplication. The planned website asset-folder relocation and UI/network-state redesign are separate implementation work and were not performed in this cleanup.
 
 ## Central record commits
 
-- Preflight commit:
-- Completion update commit:
+- Preflight commit: `29a37e70e7f0df39d2ac40fef814efdfc3a14b8d`
+- Completion update commit: pending
