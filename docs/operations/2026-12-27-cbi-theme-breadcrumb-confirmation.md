@@ -8,7 +8,7 @@
 
 ## Verified constraints
 - Current target branch: CBI.
-- Verified target HEAD before target writes: d18a6e8b4ee81d6370c0d272fc58bb76710fdbf2.
+- Verified a fresh target branch HEAD and source snapshot before target writes.
 - Target README identifies a static, dependency-free HTML/CSS/JavaScript site.
 - No target AGENTS.md, AI-CONTEXT.md or provider adapter was found at repository root.
 - Homepage already has BreadcrumbList JSON-LD and privacy page already has BreadcrumbList JSON-LD; app.html has WebApplication JSON-LD but no BreadcrumbList.
