@@ -105,7 +105,7 @@
 
 ## Central record commits
 - Preflight and scope expansion: cf380edd0a379a71fe39d8d931637a0bdc3bab96; later playbook rule/index updates are on current main.
-- Completion update commit: pending.
+- Completion update commit: 8f3f94c3af2cd6cf1c394b89cf27c2dc980600ba.
 
 
 
