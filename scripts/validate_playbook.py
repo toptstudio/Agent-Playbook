@@ -16,6 +16,8 @@ REQUIRED = (
     ".github/workflows/reusable-vf-ui-audit.yml",
     ".github/workflows/reusable-vf-workflow-monitor.yml",
     "docs/agent-autonomy-and-self-improvement.md",
+    "docs/design-research-and-knowledge.md",
+    "docs/design-knowledge-base.md",
     "docs/agent-context-and-learning.md",
     "docs/mandatory-repository-change-gate.md",
     "docs/github-command-patterns.md",

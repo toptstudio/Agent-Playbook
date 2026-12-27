@@ -12,6 +12,8 @@ Purpose: canonical agent rules, project-specific context, reusable tools and rel
 
 - docs/mandatory-repository-change-gate.md: temporary preflight before external repository writes.
 - docs/agent-autonomy-and-self-improvement.md: delegated autonomy, safe repository optimization and AI-led playbook updates.
+- docs/design-research-and-knowledge.md: trusted UI/UX research, learning from user feedback, validation and persistence rules.
+- docs/design-knowledge-base.md: reusable human-centred design and visual-craft principles.
 - docs/github-command-patterns.md: safe GitHub reads/writes, SHA-aware commits and fetch-back.
 - docs/agent-context-and-learning.md: concise context and durable decisions.
 - docs/ui-and-code-standards.md: frontend, accessibility, deduplication and production optimization.

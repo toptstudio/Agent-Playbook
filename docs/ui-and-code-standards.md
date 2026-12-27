@@ -62,12 +62,8 @@ For every optimization, inspect callers and side effects, preserve public APIs a
 
 Preserve canonical URLs, page titles/descriptions, robots/sitemap directives, verification metadata, structured data and page-specific navigation. Check local links/assets. Keep TXT sitemap before XML sitemap where that is the project's established convention.
 
-## Evidence-based references
+## Evidence-based design learning
 
-Use established guidance as evidence, not a template to copy:
-- [Nielsen Norman Group usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) and [homepage usability](https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/).
-- [MDN responsive design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design), [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries) and [CSS cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction).
-- [Apple HIG layout](https://developer.apple.com/design/human-interface-guidelines/layout) and [typography](https://developer.apple.com/design/human-interface-guidelines/typography).
-- [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) and [web.dev responsive design](https://web.dev/articles/responsive-web-design-basics).
+Use [Design Research and Persistent Knowledge](design-research-and-knowledge.md) as the canonical process for studying trusted sources, separating evidence from inspiration, learning from human feedback and preserving reusable lessons in the [design knowledge base](design-knowledge-base.md). Established guidance informs decisions; it is not a template to copy.
 
-Use product comparators for workflow inspiration only, not for copying their branding, upload model or unsupported claims.
+Use product comparators and visual showcases for inspiration only. Do not copy their branding, assets, proprietary implementation, upload model or unsupported claims. Validate the selected pattern against this product's users, requirements, accessibility needs and actual browser behaviour.

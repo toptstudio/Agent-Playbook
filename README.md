@@ -15,6 +15,8 @@ The canonical shared rules and reusable tools for AI-assisted work across Topt S
 ## Core procedures
 
 - Autonomous agent authority and self-improvement: docs/agent-autonomy-and-self-improvement.md
+- Design research and persistent knowledge: docs/design-research-and-knowledge.md
+- Reusable human-centred design principles: docs/design-knowledge-base.md
 - Context lifecycle: docs/agent-context-and-learning.md
 - GitHub execution: docs/github-command-patterns.md
 - UI and code standards: docs/ui-and-code-standards.md

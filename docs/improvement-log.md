@@ -36,6 +36,10 @@ This is a short collection of durable techniques, not a task history. Do not add
 - Preserve failed, successful, queued, pending and active workflow runs. Only superseded completed cancellations may be considered under strict release gates and a small deletion cap.
 - Distinguish source commits, test results, deployments and live-site freshness; never infer one from another.
 
+## Design knowledge retention
+
+Durable, cross-project UI/UX principles belong in the central [design knowledge base](design-knowledge-base.md), supported by the [research and learning procedure](design-research-and-knowledge.md). Store only verified, reusable principles; keep product-specific preferences in the project's context and preserve the source and conditions behind each lesson.
+
 ## Static-site discovery
 
 Where both sitemap.txt and sitemap.xml are used, preserve the project's established order. The Topt Studio convention is TXT before XML; verify the canonical URL before updating each project.

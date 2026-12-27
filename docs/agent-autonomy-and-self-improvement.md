@@ -17,6 +17,7 @@ When relevant to the authorized task and supported by evidence, the agent may:
 - Improve tests, validation, developer guidance and project context to cover verified gaps.
 - Use an existing build pipeline to optimize or minify production assets when that is already part of the project's intended release process.
 - Make focused, evidence-backed improvements to this playbook and its validation when a reusable process gap is discovered.
+- Research established UI/UX guidance, evaluate visual and interaction patterns, and retain durable design lessons in the shared design knowledge base when relevant to authorized frontend work.
 - Commit verified changes through the repository's normal safe workflow when the task, user delegation, branch and connected permissions authorize those changes.
 
 Do not ask for confirmation for every small, reversible, behavior-preserving improvement that is clearly within the requested work. If an improvement is unrelated, broad, speculative or likely to alter product direction, leave it out and report it as a future consideration only when useful.
@@ -61,6 +62,14 @@ The agent is allowed—and expected—to improve the shared rules when work prov
 8. **Learn selectively:** Add only durable, broadly useful lessons to docs/improvement-log.md. Do not record routine task histories, raw prompts, private user information, secrets, run IDs or commit identifiers.
 
 An agent may make these normal, low-risk rule and documentation improvements without separately asking the user. Changes that alter the authority model, user consent, repository permissions, destructive-action gates, privacy/security obligations or other safety boundaries are not ordinary self-improvements: preserve the existing boundary and require explicit user direction before changing it.
+
+## Design learning and human feedback
+
+For meaningful UI, UX and website-design work, follow [Design Research and Persistent Knowledge](design-research-and-knowledge.md) and consult the [Persistent Design Knowledge Base](design-knowledge-base.md). Learn from current, primary and well-maintained standards, official design systems, recognized usability research, platform documentation and carefully chosen live product examples. Verify source dates and context; separate normative requirements, research findings, heuristics, project observations and aesthetic preferences.
+
+When user feedback improves a design, first implement the explicit request in its project context. Then identify the underlying transferable principle and save it centrally only when it is durable, supported and useful across projects. Learn from other repositories in the same way: generalize verified patterns, do not copy their brand, private implementation or product-specific requirements. Preserve the latest project instruction and user feedback over older shared preferences.
+
+The design knowledge base is version-controlled external memory. Agents must load it on applicable tasks; updating it does not alter model weights or guarantee that every AI system has loaded it. Keep entries concise, sourced, contextual and validated. Do not silently discard established useful lessons: merge duplicates, or mark superseded guidance with a reason and replacement.
 
 ## Playbook quality
 

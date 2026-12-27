@@ -7,7 +7,7 @@ Canonical shared rules for authorized work across Topt Studio repositories. Keep
 1. Resolve the exact repository, branch, requested result and exclusions.
 2. Fetch the current branch, tree and relevant source. Context files are indexes, never proof of freshness.
 3. Read the target's agent entry point and concise project context.
-4. Read only relevant central procedures: the repository change gate, GitHub execution, context lifecycle, autonomous improvement, UI/code standards and any needed audit/deployment/workflow guide.
+4. Read only relevant central procedures: the repository change gate, GitHub execution, context lifecycle, autonomous improvement, design research and persistent design knowledge for UI work, UI/code standards and any needed audit/deployment/workflow guide.
 5. Follow current source and latest user scope over old notes or memory.
 
 ## Source of truth
