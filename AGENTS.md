@@ -80,3 +80,15 @@ Report:
 - unresolved issues and limitations.
 
 Never claim a tool ran, a file was saved, a deployment succeeded or a site is fresh without observed evidence.
+
+## Mandatory central repository gate — applies to every other project
+
+Before modifying any repository other than toptstudio/ToptStudio-Agent-Playbook:
+
+1. Read docs/mandatory-repository-change-gate.md.
+2. Create a dated operation record from templates/REPOSITORY-OPERATION-RECORD.md in this central repository. Record the target repository, branch, initial HEAD SHA, scope, audit/research findings, ordered implementation plan, preservation requirements and verification plan.
+3. Commit that preflight record to central main and fetch it back to verify the saved content.
+4. Only after the central preflight commit is confirmed may any target-repository file be edited.
+5. After target edits are committed and verified, return to the central repository and update the same operation record with the target commit, changed files, tests, deployment/live status and remaining issues. Commit and fetch back the completion record.
+
+If central repository access or write fails, do not silently bypass this gate. Explain the exact blocker and obtain an alternate workflow from the user. This is mandatory for all target repositories, not only VF.
