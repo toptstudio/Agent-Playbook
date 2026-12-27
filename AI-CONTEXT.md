@@ -20,10 +20,10 @@
 
 ## Structure
 
-- `docs/`: operating procedures, ChatGPT/Codex compatibility, mandatory central repository change gate, research-based frontend engineering, context lifecycle, safe cross-repository editing, engineering standards and improvement log.
+- `docs/`: operating procedures, ChatGPT/Codex compatibility, mandatory central repository change gate, research-based frontend engineering, automated UI audit/repair and agent-signal contract, context lifecycle, safe cross-repository editing, engineering standards and improvement log.
 - `docs/operations/`: dated preflight and completion records for work in other Topt Studio repositories.
 - `templates/`: per-project context, local agent rules, session handoff, decisions, work-log, adoption and central operation-record templates.
-- `scripts/verify_pages.py`: reusable exact-byte static Pages verifier; not suitable unchanged for build systems that transform output.
+- `scripts/verify_pages.py`: reusable exact-byte static Pages verifier; not suitable unchanged for build systems that transform output.\n- `docs/automated-ui-audit-and-repair.md`: two-theme, Playwright screenshot, signal-gated AI repair and verification contract.\n- `templates/UI-AUDIT-AGENT-SIGNAL.md`: run-specific JSON success-signal requirements.
 - `scripts/validate_playbook.py`: dependency-free check for required files and local Markdown links.
 - `.github/workflows/verify-pages-live.yml`: reusable `workflow_call` verifier.
 - `.github/workflows/playbook-validation.yml`: playbook structure and link checks.
