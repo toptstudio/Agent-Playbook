@@ -130,7 +130,7 @@ def check_central_audit_handshake(runner: str, signal_template: str) -> list[str
     stale_main = re.compile(
         r"\b(?:central|playbook)\b.{0,100}\bmain\b|"
         r"\bmain\b.{0,100}\b(?:central|playbook)\b",
-        re.IGNORECASE | re.DOTALL,
+        re.IGNORECASE,
     )
     if stale_main.search(runner):
         errors.append("UI audit runner contains a stale central-main reference.")
@@ -139,6 +139,7 @@ def check_central_audit_handshake(runner: str, signal_template: str) -> list[str
     if "central `AI`" not in signal_template or "current `AI` branch" not in signal_template:
         errors.append("UI audit signal template must identify the central AI default branch.")
     return errors
+
 
 def _inline_link_targets(line: str):
     """Yield inline Markdown destinations, including balanced URL parentheses."""

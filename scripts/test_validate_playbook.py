@@ -12,7 +12,8 @@ class CentralRepositoryReferenceTests(unittest.TestCase):
     def test_accepts_current_audit_handshake_refs(self):
         runner = (
             'parser.add_argument("--playbook-repo", default="toptstudio/Agent-Playbook")\n'
-            'url = ".../compare/{}...AI"'
+            'url = ".../compare/{}...AI"\n'
+            'def main() -> int:\\n    return 0'
         )
         signal = "central `AI` default branch; reachable from the current `AI` branch"
         self.assertEqual(check_central_audit_handshake(runner, signal), [])
@@ -26,6 +27,7 @@ class CentralRepositoryReferenceTests(unittest.TestCase):
         signal = "commit fetched from central `main` and reachable from the current `main` branch"
         errors = check_central_audit_handshake(runner, signal)
         self.assertEqual(len(errors), 5)
+
     def test_rejects_pre_rename_repository_path(self):
         markdown = "https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md"
         errors = check_central_repo_urls(markdown, "example.md")

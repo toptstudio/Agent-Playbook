@@ -25,6 +25,7 @@ class UiAuditTests(unittest.TestCase):
         with patch("sys.argv", ["ui_audit.py", "--base-url", "http://127.0.0.1:8765"]):
             args = ui_audit.parse_args()
         self.assertEqual(args.playbook_repo, "toptstudio/Agent-Playbook")
+
     def test_safe_url_removes_query_and_fragment(self):
         self.assertEqual(ui_audit.safe_url("https://example.test/p?secret=x#section"),
                          "https://example.test/p")
