@@ -4,7 +4,7 @@
 - Target branch: LanScanner
 - Prepared: 2026-12-27
 - Authorized scope: Move page CSS and executable JavaScript from the root HTML documents into assets/css/ and assets/js/; preserve the root routes index.html, privacy.html and app.html; update references and the service worker so app.html is the only cached HTML document while the scanner's required local assets remain available offline.
-- Explicit exclusions: Do not rewrite page copy, canonical URLs, SEO metadata, sitemap/robots policy, AdSense behavior, privacy disclosures, PWA identity or icon artwork; do not change GitHub Pages hosting configuration or add a new build/deployment workflow.
+- Explicit exclusions: Do not rewrite general page copy, canonical URLs, SEO metadata, sitemap/robots policy, AdSense behavior, unrelated privacy disclosures, PWA identity or icon artwork. Permit only the service-worker caching paragraph in privacy.html to be corrected so it accurately describes the new app-only HTML cache. Do not change GitHub Pages hosting configuration or add a new build/deployment workflow.
 
 ## Verified constraints
 - Target repository is toptstudio/LanScanner; default/working branch is LanScanner and push permission is available.
