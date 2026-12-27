@@ -3,28 +3,28 @@
 - Target repository: toptstudio/LanScanner
 - Target branch: LanScanner
 - Prepared: 2026-12-27
-- Authorized scope: Audit and repair non-HTML scanner JavaScript, non-HTML CSS, service-worker/cache configuration and inaccurate README claims; improve scanner accessibility and motion handling; preserve existing root HTML files byte-for-byte.
-- Explicit exclusions: Do not modify index.html, app.html or privacy.html. Do not move or rename existing root icon files while the unchanged HTML references their current paths. Do not add duplicate image copies, change hosting/DNS, or add a new build/deployment system.
+- Authorized scope: Move all root-level image/icon assets into the appropriate `assets/images/` folder; update only the HTML, manifest, stylesheet, JavaScript, README and service-worker references required by that relocation; audit and repair confirmed related defects in scanner JavaScript, CSS, cache policy and inaccurate README feature claims; improve directly affected accessibility/responsive behavior.
+- Explicit exclusions: Do not rewrite page content or redesign unrelated sections. HTML changes are limited to asset-reference corrections needed for the image move and any other directly proven broken asset references. Keep `index.html`, `app.html` and `privacy.html` at the root. Keep the homepage and privacy HTML network-only; `app.html` must remain the sole cached HTML document. Do not change hosting/DNS or add an unrelated build/deployment system.
 
 ## Verified constraints
-- Target branch HEAD and repository tree were fetched; previous asset-split commit is the baseline.
-- Root HTML pages reference icon.svg and app icon PNGs by their current root URLs; the PWA manifest also references the PNGs at root paths.
-- The extracted app.js includes scanner validation, WebRTC IP detection, probe classification and unused background gateway probing.
-- The extracted app.css disables native input focus outline without a replacement focus-visible rule and has motion effects without a reduced-motion override.
-- The extracted site.js updates the mobile section label using the full link text, including the section number.
-- README claims manual IP entry, configurable /16–/30 prefixes and 4,096 host selection; current app UI exposes only host offsets 1–254, timeout, concurrency and neighbor radius, and derives a /24 from detected IPv4.
-- No existing package/build/test workflow was found in the target repository.
+- Target repository identity, default branch `LanScanner`, branch HEAD and complete recursive tree were fetched.
+- Root images currently present: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, and `icon.svg`.
+- Existing HTML, manifest and service-worker references must be inspected and synchronized when the files move.
+- Existing page CSS and JavaScript are already split under `assets/css/` and `assets/js/`.
+- No project `AGENTS.md` or `AI-CONTEXT.md`, package/build/test manifest, or GitHub Actions workflow is present in the fetched target tree.
+- Previous asset-split commit is the verified baseline; preserve its route and cache behavior except as required to fix confirmed defects.
 
 ## Plan
-1. Correct probe result classification, restrict scanner activity to the selected host range, bound all numeric settings, and make WebRTC detection close resources on timeout/cancellation.
-2. Add keyboard focus and reduced-motion styles; correct the mobile contents-label text.
-3. Bump the service-worker cache version for the changed app assets; preserve the app-only HTML cache rule.
-4. Correct README feature and range claims, then run syntax, reference, input-validation, scanner-behavior, CSS and cache-policy checks.
-5. Fetch changed files back and prove that all three HTML files remain byte-for-byte unchanged.
+1. Read the target HTML, manifest, service worker, README, all CSS/JS assets and icon files; inventory every direct and indirect image reference.
+2. Move image/icon binaries into `assets/images/` with their bytes and names preserved; update only the required references in HTML, manifest, scripts, docs and precache logic.
+3. Audit related JavaScript, CSS, service-worker/cache and SEO/documentation issues; repair only confirmed, scoped defects while preserving scanner behavior.
+4. Check all asset URLs, MIME/manifest references, accessibility, responsive UI, JS/CSS syntax and app-only HTML caching.
+5. Fetch changed source and moved binary blobs back, compare image hashes, inspect the final diff, and report deployment/live verification separately.
 
 ## Verification required
-- Exact HTML SHA comparison against the preflight source.
-- JavaScript syntax and targeted behavior tests for invalid/zero concurrency, timeout/radius bounds, private IP filtering, cancellation cleanup, redirect policy and no extra background probes.
-- CSS block balance, focus-visible, reduced-motion and selector/reference checks.
-- Service-worker simulation proving only app.html is cached as HTML and required app assets still work offline.
-- Commit fetch-back; deployment and live verification reported separately if the hosting environment supports them.
+- All four image files exist only under `assets/images/` and their blob bytes match the original files.
+- No stale root image references remain; HTML/manifest/service-worker references resolve to the new destination.
+- `app.html` is the only cached HTML document; homepage and privacy routes remain network-only.
+- JavaScript syntax and targeted scanner behavior checks; CSS structure, focus and reduced-motion checks.
+- Root HTML changed only where required for the asset path migration; page content/layout otherwise remains unchanged.
+- Commit fetch-back and public deployment/live checks reported separately.
