@@ -34,9 +34,11 @@ Chat messages, memory summaries and verbal plans are not substitutes for the cen
 - Never put secrets, tokens, private URLs, personal data or unnecessary private details into this public repository.
 - Keep the record factual and concise.
 
-## Naming
+## Naming and date rollover
 
-Use docs/operations/YYYY-MM-DD--repository-slug--short-task.md. Update an existing active record rather than making duplicates.
+Use docs/operations/YYYY-MM-DD--repository-slug--short-task.md, where the date is the actual current calendar date in Asia/Dhaka at task intake. Update an existing active record rather than making duplicates.
+
+When a task remains active into a later calendar day and the user resumes work, rename the same active operation Markdown file to the new local date (for example, 2026-12-27 becomes 2026-12-28), update its Prepared date, and preserve its history/content. Commit and fetch the rename/update back to central main before modifying the target repository that day. Do not rename completed historical records, create a second duplicate active record, or imply that a scheduled background rename will occur. The rollover happens at the next actual task session on the new date.
 
 
 ## Additional gate for automated UI audit and repair
