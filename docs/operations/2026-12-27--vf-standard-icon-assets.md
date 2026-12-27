@@ -3,25 +3,26 @@
 - Target repository: toptstudio/Video-Frame-Extractor
 - Target branch: vf
 - Prepared: 2026-12-27
-- Authorized scope: Rename the existing brand SVG to assets/icons/icon.svg; derive standard SVG/ICO/PNG favicon, PWA and Apple touch icon variants from that artwork; update app/home/privacy references, PWA manifest, app-only worker precache and README inventory.
-- Explicit exclusions: Do not redesign page layouts, modify extraction logic, edit translations, change service-worker scope, or create a second logo design.
+- Authorized scope: Rename the canonical brand SVG to assets/icons/icon.svg; derive standard favicon, PWA PNG and Apple touch icon variants from that source; update all page, manifest, worker and README references.
+- Explicit exclusions: Do not redesign pages, modify extractor behavior, edit translations, or change the app-only service-worker scope.
 
 ## Verified constraints
-- Existing canonical artwork is assets/icons/vf-icon.svg.
-- index.html, privacy.html and app.html currently reference that SVG for branding/icon display; the manifest and root sw.js also use it.
-- app.html alone registers the root service worker for app.html scope.
-- Root sw.js contains the app-only offline implementation; maintain its scope and precache only app resources.
-- Use conversion tools (CairoSVG/Pillow/ImageMagick) to rasterize from the existing SVG and build multi-resolution ICO. Do not redraw the icon.
+- The existing canonical artwork is assets/icons/vf-icon.svg (512x512 SVG).
+- index.html and privacy.html use the SVG for visible brand images and favicons; app.html uses it for favicon metadata.
+- The web app manifest is assets/manifest/manifest.json.
+- app.html alone registers root sw.js scoped to app.html; the worker caches app resources only.
+- CairoSVG and Pillow are available for standards-based image rasterization and multi-size ICO generation.
 
 ## Plan
-1. Generate PNG sizes 16, 32, 180, 192 and 512 plus a multi-size favicon.ico; generate only from the existing SVG.
-2. Rename the canonical SVG to assets/icons/icon.svg and add generated icon files under assets/icons/.
-3. Update all page icon links, manifest icon entries, worker app-shell paths and README asset inventory.
-4. Verify file signatures/dimensions, SVG/PWA references, ICO embedded sizes, worker syntax/scope, changed paths and unchanged application behavior.
+1. Rasterize the existing SVG into 16x16, 32x32, 180x180, 192x192 and 512x512 PNGs; generate a 16/32/48 multi-resolution ICO and maskable 512 PNG.
+2. Rename assets/icons/vf-icon.svg to assets/icons/icon.svg.
+3. Update index.html, privacy.html and app.html favicon/Apple touch icon links and visible logo image paths.
+4. Update the web manifest icon definitions, app-only service-worker precache and README inventory.
+5. Validate image file signatures and dimensions, HTML/manifest/local references, worker syntax/scope/cache list and final saved tree.
 
 ## Verification required
-- Old vf-icon.svg path is absent and canonical assets/icons/icon.svg exists.
-- ICO and PNG outputs are valid, expected sizes, and were generated from the canonical SVG.
-- All three HTML pages use the new icon paths; manifest references valid icon files.
-- Worker still registers only for app.html and caches the app icon assets only.
-- No unrelated source, translation or application extraction files changed.
+- Old vf-icon.svg path is absent; assets/icons/icon.svg is the canonical SVG.
+- PNG dimensions are exact; favicon.ico contains 16, 32 and 48 pixel images.
+- All HTML references resolve; manifest references valid SVG/PNG assets.
+- app.html remains the only service-worker registrant; cache remains app-only.
+- Only icon assets and directly dependent HTML/manifest/worker/README files change.
