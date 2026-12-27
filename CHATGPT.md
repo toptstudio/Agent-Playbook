@@ -50,10 +50,6 @@ If GitHub access is unavailable, the repository is inaccessible, or an expected 
 Follow `AGENTS.md`, `docs/other-repository-editing.md`, `docs/github-command-patterns.md` and the relevant engineering guide. After writing, fetch changed paths back from the branch and verify them. For deployments, separately verify workflow success and live freshness. Do not say "done" on the basis of a commit alone.
 
 
-## Message intake and UI audit workflow
+## Intake privacy and frontend verification
 
-- Silently resolve context, target, constraints and obvious ambiguities before execution; ask only when a required target or authorization is genuinely unknown.
-- Do not archive or quote raw incoming user messages in the repository, operation record, work log, commit message, report, agent task or telemetry. Save only a concise sanitized scope and technical evidence.
-- For frontend tasks, load `docs/automated-ui-audit-and-repair.md` and apply its complete dark/light theme contract and Playwright viewport/screenshot matrix.
-- Use the project orchestrator when present. The orchestrator must capture baseline screenshots, produce sanitized findings, wait for a run/pass-matched explicit agent success signal including the central playbook commit, then re-run browser/error/layout/contrast checks. Keep a strict pass limit and do not run verification while the agent is editing.
-- Separate source checks, browser screenshots, accessibility/contrast, AI signal, build/deploy and public live-site verification in the final report.
+Resolve known repository context before execution; persist only sanitized engineering scope, never raw incoming messages. For frontend work, follow `docs/automated-ui-audit-and-repair.md`; for workflow failures and safe cancellation cleanup, follow `docs/workflow-run-monitoring-and-cleanup.md`. Report source checks, screenshots/browser checks, agent signals, deployment and live verification as distinct results.

@@ -24,6 +24,7 @@ REQUIRED = (
     "docs/mandatory-repository-change-gate.md",
     "docs/research-based-ui-engineering.md",
     "docs/automated-ui-audit-and-repair.md",
+    "docs/workflow-run-monitoring-and-cleanup.md",
     "docs/operations/2026-12-27--video-frame-extractor--automated-ui-audit-orchestrator.md",
     "docs/operations/2026-12-27--video-frame-extractor--ui-privacy-overhaul.md",
     "docs/github-command-patterns.md",

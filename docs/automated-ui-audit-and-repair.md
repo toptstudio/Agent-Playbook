@@ -109,7 +109,7 @@ A project should document its simplest invocation, for example:
 ```bash
 python -m pip install -r requirements-ui-audit.txt
 python -m playwright install chromium
-python scripts/ui_audit.py --url http://127.0.0.1:4173 --paths / /privacy.html /app.html
+python scripts/ui_audit.py --base-url http://127.0.0.1:4173 --paths / /privacy.html /app.html
 ```
 
 For AI-assisted mode, configure a supported coding-agent executable and signal directory explicitly. The runner must use argument arrays (not shell interpolation), bounded timeouts and a unique run ID. See the project script's `--help` for exact options.

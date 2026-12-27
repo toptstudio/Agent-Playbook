@@ -94,10 +94,6 @@ Before modifying any repository other than toptstudio/ToptStudio-Agent-Playbook:
 If central repository access or write fails, do not silently bypass this gate. Explain the exact blocker and obtain an alternate workflow from the user. This is mandatory for all target repositories, not only VF.
 
 
-## 9. UI audit and message privacy
+## 9. Frontend audit and intake privacy
 
-For frontend changes, follow `docs/automated-ui-audit-and-repair.md` and the project-specific Playwright runner where present. Require complete dark/light theme parity, screenshot coverage across desktop/mobile widths, computed contrast checks, layout/overlap/clipping checks and browser/network error review. Treat geometry heuristics as candidates for screenshot review.
-
-Never persist raw user messages or raw prompts in source, docs, context, commit messages, agent task files, reports or telemetry. Store only a sanitized engineering brief and technical evidence.
-
-When an orchestrator uses an AI coding agent, wait for a fresh matching success signal that confirms the target worktree is ready and the central context commit has been fetched back. Only then start post-repair verification. Keep retries bounded and report missing browser/agent/signal capability honestly.
+Follow `docs/automated-ui-audit-and-repair.md` for the complete dark/light, Playwright, screenshot, contrast, layout, and signal-gated repair contract. Keep raw user messages out of files, agent tasks, reports, logs, and telemetry; retain only sanitized technical scope and evidence. For workflow statuses and cancellation cleanup, follow `docs/workflow-run-monitoring-and-cleanup.md`.

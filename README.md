@@ -25,7 +25,9 @@ A shared, versioned operating system for AI-assisted work across Topt Studio rep
 - **docs/chatgpt-codex-compatibility.md** — what each assistant can and cannot load automatically.
 - **docs/other-repository-editing.md** — safe procedure for editing a different GitHub repository.
 - **docs/mandatory-repository-change-gate.md** — required central preflight/save gate for every other repository task.
-- **docs/research-based-ui-engineering.md** — research-backed UI, UX, HTML, CSS, JavaScript and accessibility playbook.\n- **docs/automated-ui-audit-and-repair.md** — complete dark/light theme, Playwright screenshot matrix, AI-agent wait/signal contract and bounded repair loop.
+- **docs/research-based-ui-engineering.md** — research-backed UI, UX, HTML, CSS, JavaScript and accessibility playbook.
+- **docs/automated-ui-audit-and-repair.md** — complete dark/light theme, Playwright screenshot matrix, AI-agent wait/signal contract and bounded repair loop.
+- **docs/workflow-run-monitoring-and-cleanup.md** — failure-log triage and safe, deployment-gated cleanup of superseded cancellations.
 - **docs/github-command-patterns.md** — current-state reads, SHA-aware writes, commits and fetch-back.
 - **docs/deployment-and-live-verification.md** — deployment and live-site freshness checks.
 - **docs/ui-and-code-standards.md** — behavior-preserving UI and code standards.
