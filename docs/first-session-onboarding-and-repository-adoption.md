@@ -55,6 +55,8 @@ Never assume projects/video-frame-extractor/ is the selected project. A fork is 
 
 The user must connect/install the supported GitHub integration in their AI workspace and authorize access to the intended repositories. Confirm the connector can actually read the chosen repository and current branch before planning writes. If the integration or write permission is unavailable, explain the limitation and give the user the supported manual fork/import path; do not claim that the integration is installed or that a fork was created.
 
+Distinguish repository reading from repository writing. ChatGPT's standard GitHub app provides read-only access to repository content; use Codex or another explicitly write-enabled integration for edits and pushes. Inspect the actual action capabilities rather than assuming that a connected GitHub app can commit code. See the current OpenAI guidance: [Connecting GitHub to ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt).
+
 A free-tier model may have different connector, usage or action availability from another account or model. The playbook is portable documentation, not a method for unlocking paid features or bypassing account limits.
 
 For any destination repository write, follow its own agent instructions and this playbook's applicable repository change gate. Verify current metadata, permissions, branch and HEAD. Do not overwrite existing instructions or context blindly.

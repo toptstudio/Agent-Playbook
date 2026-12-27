@@ -16,10 +16,10 @@ Reusable operating rules, engineering procedures and context templates for GitHu
 **Short description:** A portable operating playbook for GitHub-connected AI agents, with safe repository workflows, project-context continuity, engineering standards and independent verification.
 
 1. Fork this repository into your GitHub account, or copy/adapt its entry points into an existing project repository.
-2. Connect the supported GitHub integration in your AI workspace and authorize the intended repository.
+2. Connect the GitHub app/plugin available in your AI workspace and authorize the intended repository. Check whether it is read-only or supports writes: ChatGPT's standard GitHub app is read-only, while pushing edits requires Codex or another explicitly write-enabled integration.
 3. Ask the agent to complete the first-session onboarding procedure. It reads the full rule set before asking which project repository and project name should receive isolated context.
 
-The playbook does not install the GitHub integration, create a fork automatically, guarantee support on every model/account, or unlock paid features. Connector availability and permissions depend on the AI service and the user's account.
+The playbook does not install the GitHub integration, create a fork automatically, guarantee support on every free-tier model/account, or unlock paid features. Connector access and write capabilities vary by plan, model, workspace, product surface and granted permissions.
 
 ## Canonical procedures
 
