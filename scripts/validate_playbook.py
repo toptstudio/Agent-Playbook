@@ -23,6 +23,8 @@ REQUIRED = (
     "docs/other-repository-editing.md",
     "docs/mandatory-repository-change-gate.md",
     "docs/research-based-ui-engineering.md",
+    "docs/automated-ui-audit-and-repair.md",
+    "docs/operations/2026-12-27--video-frame-extractor--automated-ui-audit-orchestrator.md",
     "docs/operations/2026-12-27--video-frame-extractor--ui-privacy-overhaul.md",
     "docs/github-command-patterns.md",
     "docs/ui-and-code-standards.md",
@@ -34,6 +36,7 @@ REQUIRED = (
     "templates/DECISIONS.md",
     "templates/WORK-LOG.md",
     "templates/REPOSITORY-OPERATION-RECORD.md",
+    "templates/UI-AUDIT-AGENT-SIGNAL.md",
     "scripts/verify_pages.py",
 )
 
