@@ -1,45 +1,33 @@
 # Topt Studio Agent Playbook
 
-The canonical, versioned operating guide and reusable tool collection for AI-assisted work across Topt Studio repositories.
-
-**Current repository source and the user's latest scope are authoritative.** Chat history, memory and context files are navigation aids only.
+The canonical shared rules and reusable tools for AI-assisted work across Topt Studio repositories.
 
 ## Start here
 
-1. Read [AGENTS.md](AGENTS.md); ChatGPT users can also start at [CHATGPT.md](CHATGPT.md).
-2. Resolve the target repository and branch, then fetch its current source and instructions.
-3. Before changing another repository, complete the [mandatory central change gate](docs/mandatory-repository-change-gate.md).
-4. Read only the relevant engineering, UI, deployment or workflow procedure.
-5. Make focused changes, run applicable checks, fetch saved files back and record verified outcomes centrally.
+1. Read AGENTS.md; ChatGPT can also use CHATGPT.md.
+2. Fetch the target's current branch, project context and relevant source.
+3. Before any external repository write, follow the mandatory repository change gate.
+4. Read only the engineering, UI, deployment or workflow procedure relevant to the task.
+5. Make focused changes, run applicable checks and fetch committed files back.
+6. Delete the temporary preflight Markdown after verification; use Git history and Actions for completed-change evidence.
 
-A central URL does not automatically load into every agent. Each target needs an entry point that the agent actually reads.
+## Core procedures
 
-## Canonical guides
+- Context lifecycle: docs/agent-context-and-learning.md
+- GitHub execution: docs/github-command-patterns.md
+- UI and code standards: docs/ui-and-code-standards.md
+- Automated UI audit: docs/automated-ui-audit-and-repair.md
+- Deployment verification: docs/deployment-and-live-verification.md
+- Workflow monitoring: docs/workflow-run-monitoring-and-cleanup.md
+- Reusable improvement lessons: docs/improvement-log.md
 
-- [Context lifecycle](docs/agent-context-and-learning.md): project memory, decisions, work logs and learning promotion.
-- [GitHub execution](docs/github-command-patterns.md): safe reads/writes, SHAs, commits and reusable workflows.
-- [UI and code standards](docs/ui-and-code-standards.md): practical design, responsive, accessibility and maintainability rules.
-- [Automated UI audit](docs/automated-ui-audit-and-repair.md): screenshots, route/theme matrix and signal-gated repair.
-- [Deployment verification](docs/deployment-and-live-verification.md): exact commit, workflow and cache-busted live checks.
-- [Workflow monitoring](docs/workflow-run-monitoring-and-cleanup.md): failure triage and safe run-history cleanup.
-- [Improvement log](docs/improvement-log.md): verified lessons reusable across projects.
+## Project resources
 
-## Shared resources
+- projects/<slug>/: centrally hosted project context when explicitly requested.
+- tools/<project>/: reusable scripts, tests, dependencies and command guides.
+- templates/: starter files with distinct ongoing purposes.
+- scripts/verify_pages.py: exact-byte Pages verification for compatible static sites.
 
-- `projects/<slug>/`: project-specific agent rules and verified context when central storage is requested.
-- `tools/<project>/`: reusable audit, validation and workflow-support scripts.
-- `templates/`: concise starter files for projects using local context.
-- `scripts/verify_pages.py`: exact-byte Pages verifier for compatible static sites.
+VF's full context and development tools live in projects/video-frame-extractor/ and tools/video-frame-extractor/. Its website repository keeps only an auto-discovery pointer and thin Actions callers.
 
-VF's full project context and audit/monitor tools live centrally under [its project directory](projects/video-frame-extractor/AI-CONTEXT.md) and [its tools](tools/video-frame-extractor/README.md). Its website repository retains only a small auto-discovery pointer and thin Actions callers.
-
-## Validate
-
-```bash
-python scripts/validate_playbook.py
-python -m py_compile scripts/*.py tools/video-frame-extractor/*.py
-cd tools/video-frame-extractor
-python -m unittest -v test_ui_audit.py test_workflow_monitor.py
-```
-
-This playbook guides authorized work; it does not grant repository permissions. Never force-push, overwrite concurrent work, create unrequested assets, expose secrets or claim unobserved tests/deployment/live verification.
+This playbook guides authorized work; it does not grant repository permissions. Never force-push, overwrite concurrent changes, create unrequested assets or claim unobserved verification.

@@ -1,3 +1,3 @@
-# GitHub Copilot — Topt Studio
+# GitHub Copilot
 
-Read the target project's entry point and verified project context, then follow the canonical [Topt Studio AGENTS.md](../AGENTS.md) and only the relevant linked procedures. Fetch current source before editing; make focused changes, run applicable checks, fetch committed files back and report evidence. Do not duplicate central rules or store raw prompts/secrets.
+Read the target project's agent entry point and verified context, then follow the canonical AGENTS.md. Fetch current source, make focused changes, run relevant checks and preserve unrelated behavior. Do not duplicate central instructions or store raw prompts/secrets.

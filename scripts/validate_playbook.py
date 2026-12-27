@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate required agent-playbook files and local Markdown links."""
+"""Validate core playbook files and local Markdown links; reject retired duplicates."""
 from __future__ import annotations
 
 import re
@@ -22,13 +22,6 @@ REQUIRED = (
     "docs/automated-ui-audit-and-repair.md",
     "docs/workflow-run-monitoring-and-cleanup.md",
     "docs/deployment-and-live-verification.md",
-    "docs/chatgpt-codex-compatibility.md",
-    "docs/other-repository-editing.md",
-    "docs/repository-adoption.md",
-    "docs/research-based-ui-engineering.md",
-    "docs/operations/2026-12-27--video-frame-extractor--asset-layout.md",
-    "docs/operations/2026-12-27--video-frame-extractor--automated-ui-audit-orchestrator.md",
-    "docs/operations/2026-12-27--video-frame-extractor--ui-privacy-overhaul.md",
     "docs/improvement-log.md",
     "projects/video-frame-extractor/AGENTS.md",
     "projects/video-frame-extractor/AI-CONTEXT.md",
@@ -40,30 +33,39 @@ REQUIRED = (
     "tools/video-frame-extractor/test_workflow_monitor.py",
     "templates/AI-CONTEXT.md", "templates/AGENTS.md",
     "templates/SESSION-HANDOFF.md", "templates/DECISIONS.md",
-    "templates/WORK-LOG.md", "templates/REPOSITORY-OPERATION-RECORD.md",
+    "templates/REPOSITORY-OPERATION-RECORD.md",
     "templates/UI-AUDIT-AGENT-SIGNAL.md",
-    "templates/improvement-log-entry.md",
-    "templates/project-adoption-checklist.md",
     "scripts/validate_playbook.py", "scripts/verify_pages.py",
 )
-
+RETIRED = (
+    "docs/chatgpt-codex-compatibility.md",
+    "docs/other-repository-editing.md",
+    "docs/repository-adoption.md",
+    "docs/research-based-ui-engineering.md",
+    "templates/improvement-log-entry.md",
+    "templates/project-adoption-checklist.md",
+    "templates/WORK-LOG.md",
+)
 LINK = re.compile(r"!??\[[^\]]*\]\(([^)]+)\)")
-
-
-def strip_fenced_code(text: str) -> str:
-    """Exclude sample links inside fenced code blocks."""
-    return re.sub(r"(?ms)^\s*(`{3,}|~{3,}).*?^\s*\1\s*$", "", text)
+FENCE = chr(96) * 3
 
 
 def local_targets(markdown: str):
-    for raw in LINK.findall(strip_fenced_code(markdown)):
-        target = raw.strip().split()[0].strip("<>")
-        parsed = urlsplit(target)
-        if parsed.scheme or parsed.netloc or target.startswith("#"):
+    in_fence = False
+    for line in markdown.splitlines():
+        if line.lstrip().startswith(FENCE) or line.lstrip().startswith("~~~"):
+            in_fence = not in_fence
             continue
-        path = unquote(parsed.path)
-        if path:
-            yield path
+        if in_fence:
+            continue
+        for raw in LINK.findall(line):
+            target = raw.strip().split()[0].strip("<>")
+            parsed = urlsplit(target)
+            if parsed.scheme or parsed.netloc or target.startswith("#"):
+                continue
+            path = unquote(parsed.path)
+            if path:
+                yield path
 
 
 def main() -> int:
@@ -71,6 +73,9 @@ def main() -> int:
     for rel in REQUIRED:
         if not (ROOT / rel).is_file():
             errors.append(f"Missing required file: {rel}")
+    for rel in RETIRED:
+        if (ROOT / rel).exists():
+            errors.append(f"Retired duplicate file remains: {rel}")
 
     for doc in ROOT.rglob("*.md"):
         if ".git" in doc.parts:
@@ -91,7 +96,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"OK: {len(REQUIRED)} required files exist and local Markdown links resolve.")
+    print(f"OK: {len(REQUIRED)} core files exist, retired duplicates are absent and local Markdown links resolve.")
     return 0
 
 

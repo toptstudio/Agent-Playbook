@@ -1,30 +1,18 @@
-# Video Frame Extractor — Project Agent Rules
+# Video Frame Extractor — Project Rules
 
-This project context is maintained centrally in this directory. The VF repository's root `AGENTS.md` is only an auto-discovery pointer; do not recreate a full local copy.
+## Product constraints
 
-## Before editing
+- Video processing and frame extraction stay in the browser. Do not add an upload endpoint or analytics service without explicit authorization.
+- Preserve locale loading, RTL behavior and the vtf-locale preference.
+- Preserve the vtf-theme preference, guide/privacy/app navigation, metadata, service-worker scope/cache and existing output/download formats unless the task explicitly changes them.
+- Base privacy statements on actual storage, service-worker, advertising and hosting behavior. Local processing does not mean the whole site is offline or request-free.
 
-- Re-fetch `toptstudio/Video-Frame-Extractor`, the exact requested branch, current HEAD and relevant files.
-- Read this directory's `AI-CONTEXT.md`, the project README and current source.
-- Follow the central playbook `AGENTS.md`, the mandatory repository change gate and only the relevant engineering/deployment guide.
-- Do not assume this context snapshot is current; source and latest user scope win.
+## Frontend verification
 
-## Product invariants
+Follow the central UI/code standards and audit protocol. The audit and workflow tools live in tools/video-frame-extractor/; reusable workflows live in .github/workflows/reusable-vf-*.yml. Inspect screenshots and investigate heuristic warnings before calling them defects.
 
-- Video processing and frame extraction remain in the browser. Do not add an upload endpoint or new analytics service without explicit authorization.
-- Preserve the 57 language modules, dynamic locale loading, RTL support and `vtf-locale` preference.
-- Preserve the `vtf-theme` preference, guide/privacy/app navigation, page metadata, service-worker scope/cache behavior and existing output/download formats unless the task explicitly changes them.
-- Derive privacy statements from the actual code, storage, service-worker, advertising and hosting behavior.
-- Do not claim the whole site is offline or makes no requests simply because video extraction is local.
+## Workflow monitor
 
-## UI and browser verification
+The monitor is restricted to VF's own vf branch and allowlisted audit/Pages workflows. Preserve failed, successful, queued, pending and active runs. It may remove at most three superseded completed cancellations per pass, only after current-HEAD audit and deployment gates pass and no monitored workflow is active. It is deterministic automation, not an AI coding agent.
 
-For frontend changes, follow the central UI/code standards and audit protocol. The shared central tools are under `tools/video-frame-extractor/`; use the central reusable UI audit workflow for the configured three routes, six widths and both themes. Inspect screenshots and confirm heuristic warnings visually. Do not claim visual or live verification without observed browser captures and public responses.
-
-## Workflow monitor safety
-
-The central monitor may inspect only the VF branch and its allowlisted audit/Pages workflows. Preserve failed, successful, queued, pending and active runs. Cleanup may delete at most three older completed cancelled runs in a pass, and only after the current HEAD has successful audit and Pages runs with no monitored work active. Never describe the monitor as an autonomous AI repair agent; it does not contain an LLM.
-
-## Privacy and reporting
-
-Never write raw user messages/prompts, secrets, tokens, personal data or private URLs into context, commits, task files, logs, screenshots or reports. Record only sanitized technical scope and verified evidence. Report commit, tests, deployment and live verification separately.
+Read current target source and latest user scope before every edit. Shared operating rules are in the central AGENTS.md.

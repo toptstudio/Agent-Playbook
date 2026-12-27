@@ -1,6 +1,6 @@
 # AI Project Context
 
-> Keep this concise and verified. Last checked: YYYY-MM-DD against commit `<short-sha>`.
+Keep this concise and verified. Do not store routine commit, test or deployment status.
 
 ## Identity
 - Repository and URL:
@@ -8,31 +8,23 @@
 - Purpose and user-facing routes:
 
 ## Architecture
-- Languages/frameworks/platform:
+- Languages/platform:
 - Key source paths:
-- Data flow and important contracts:
+- Important data flow and contracts:
 
 ## Commands
 - Install/build/test/lint:
 - Local run:
-- Validation notes:
 
 ## Deployment
 - Provider/workflow/source branch:
 - Published URL:
-- Build output/cache/service-worker notes:
-- Post-deploy verification:
+- Build/cache/service-worker requirements:
 
-## Constraints
-- Accessibility/theme/browser requirements:
+## Durable constraints
+- Browser/accessibility/theme requirements:
 - APIs, formats, storage keys or behavior to preserve:
-- Fragile files and explicit exclusions:
-
-## Current verified state
-- Last checked commit/date:
-- Last successful deployment:
-- Last live verification:
-- Known open issue (label proposals as unverified):
+- Fragile areas:
 
 ## Shared rules
 - Central entry: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md
@@ -40,4 +32,4 @@
 - GitHub execution: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/github-command-patterns.md
 - Deployment verification: https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/deployment-and-live-verification.md
 
-Re-fetch source before relying on this snapshot. Never store credentials, secrets, private endpoints, personal data or raw user messages.
+Re-fetch current source before relying on this map. Never store credentials, secrets, private endpoints, personal data or raw user messages.

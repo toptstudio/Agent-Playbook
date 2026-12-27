@@ -1,40 +1,32 @@
-# Agent Context and Learning Lifecycle
+# Agent Context and Learning
 
-Keep durable project knowledge useful, brief, verified and easy to refresh. Do not turn context files into chat transcripts or duplicate full operating manuals.
+Keep project context concise, verified and easy to refresh. Do not turn it into a transcript, task history or duplicate operating manual.
 
-## Project memory
+## Files with distinct purposes
 
-| Resource | Keep | Update |
-|---|---|---|
-| `AI-CONTEXT.md` | Verified purpose, stack, key paths, commands, deployment and fragile behavior | When durable facts change; verify against source first |
-| `AGENTS.md` | Project-specific constraints and a pointer to central rules | When local workflow or preservation requirements change |
-| `docs/ai/DECISIONS.md` | Decisions intended to remain in force and their rationale | Only when a durable decision is accepted or superseded |
-| `docs/ai/WORK-LOG.md` | Meaningful completed work with commit and test evidence | After significant verified changes |
-| `docs/ai/SESSION-HANDOFF.md` | Open task state and the next safe action | Only while work is unfinished or crosses sessions |
+| File | Purpose |
+|---|---|
+| AI-CONTEXT.md | Verified project map: purpose, stack, key paths, commands, deployment and fragile behavior. |
+| AGENTS.md | Project-specific preservation rules and central-playbook pointer. |
+| docs/ai/DECISIONS.md | Durable decisions and rationale that should remain in force. |
+| docs/ai/SESSION-HANDOFF.md | Temporary unresolved task state only. Remove it when the task is complete. |
 
-Templates are in `templates/`. Prefer local `AI-CONTEXT.md` and root `AGENTS.md` for automatic discovery. When the user explicitly chooses central storage, put full project context under `projects/<slug>/` here and leave only a minimal local `AGENTS.md` pointer. Do not maintain full duplicate copies.
+Templates are in templates/. Prefer a local context and agent entry point for automatic discovery. When the user explicitly requests central storage, put project rules/context under projects/<slug>/ and leave only a short local pointer. Do not keep full copies in both places.
 
 ## Load context efficiently
 
-1. Identify the exact target repository and branch.
+1. Identify the exact repository and branch.
 2. Read its agent entry point, context map and README.
-3. Fetch current branch head and relevant source; context does not prove freshness.
-4. Read only decisions, work-log entries and central guides relevant to the task.
-5. Use the latest user scope; do not revive unrelated unfinished work.
+3. Fetch current source; context does not prove freshness.
+4. Read only decisions and central procedures relevant to the task.
+5. Follow the latest user scope, not unrelated old tasks.
 
-## What to retain
+## What to store
 
-Project context should contain only verified repository identity, working branches, purpose, actual stack, key paths, build/test commands, deployment source, non-obvious behavior and compatibility constraints. Include the last-verified commit/date and a short list of facts that must be refreshed.
+Include only verified durable facts: project purpose, real stack, important paths, commands, deployment source, data flow and non-obvious compatibility constraints. Avoid transient run states, routine test summaries, commit recaps and duplicated guidance; Git and Actions already retain completed-change evidence.
 
-Use decisions for durable rationale, work logs for meaningful finished tasks and handoffs for temporary open work. Do not duplicate these roles.
+Use decisions only for lasting choices. Use a handoff only while work remains unfinished. Do not create a separate work log by default.
 
-## Learning promotion
+## Learning
 
-1. Observe a repeat issue or useful technique.
-2. Verify it with source, tests, workflow or reproducible behavior.
-3. Generalize it without copying private project implementation details.
-4. Record project-specific evidence in its context/work log.
-5. Promote only broadly reusable lessons to `docs/improvement-log.md`.
-6. Validate links, commands and affected workflows.
-
-Never promote guesses, raw conversations, private data, credentials, unverified claims or one-off details without broader value. Refresh the last-verified commit/date whenever context changes.
+Promote a lesson to docs/improvement-log.md only when it is verified, broadly reusable and expressed as a concise rule. Do not copy project implementation, run IDs, commit SHAs, raw conversations, secrets or one-off status into the playbook. Check links and commands after changing guidance.

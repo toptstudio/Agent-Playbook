@@ -1,42 +1,17 @@
-# AI Session Handoff
+# Temporary Session Handoff
 
-> This is temporary task state. Re-fetch all remote state before resuming. Do not include secrets, tokens or private data.
+Use only while a task is unresolved or must continue in another session. Remove it when the task is complete.
 
-## Task
-- User goal:
-- Exact requested scope:
-- Explicit exclusions:
-- Acceptance criteria:
+## Current goal
+-
 
-## Target repository state
-- Repository:
-- Branch:
-- Last observed HEAD SHA:
-- Observation time/timezone:
-- Local instructions/context read:
-- Central playbook revision read:
+## Verified current state
+- Repository/branch:
+- Relevant files:
+- Constraints:
 
-## Work performed
-- Files inspected:
-- Files changed:
-- Files deliberately untouched:
-- Commit SHA/link:
-- Fetch-back verification:
-
-## Checks and deployment
-- Tests/commands actually run:
-- Results:
-- Deployment workflow/run URL:
-- Deployment state:
-- Live URL:
-- Cache-busted verification attempts:
-- Final live verification:
-
-## Open items
-- Known blocker:
-- Unverified assumptions:
-- Next safe action:
-- Required preconditions:
-
-## Handoff updated
-- Date/time:
+## Unfinished work
+- Completed actions:
+- Remaining action:
+- Blocker or uncertainty:
+-

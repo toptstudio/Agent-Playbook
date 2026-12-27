@@ -1,35 +1,33 @@
-# Mandatory Central Repository Change Gate
+# Mandatory Repository Change Gate
 
-**Policy:** Before writing to any Topt Studio repository other than this playbook, save a dated preflight here. After target verification, update and fetch back the same record.
+Before writing to any Topt Studio repository other than this central playbook, save a short temporary preflight note here and fetch it back. This prevents target changes from starting without a recorded scope and preservation plan.
 
 ## Before target writes
 
-1. Fetch current central `main` and read the current entry point and relevant procedures.
-2. Re-fetch target metadata, exact branch head, recursive tree and relevant source.
-3. Create/update one dated record under `docs/operations/` using `templates/REPOSITORY-OPERATION-RECORD.md`.
-4. Record target/branch/starting SHA, authorized scope and exclusions, findings, ordered plan, behavior to preserve and actual verification criteria.
-5. Commit the record to central `main`, fetch it back and verify. Do not write to the target before this succeeds.
+1. Fetch current central main and read its entry point and relevant procedure.
+2. Fetch the target repository, exact branch, current tree and relevant source.
+3. Create one temporary note under docs/operations/ from templates/REPOSITORY-OPERATION-RECORD.md.
+4. Record only the target repository/branch, requested scope, exclusions, verified architecture constraints, a short plan and checks to run. Do not paste the raw user message or store commit/run IDs.
+5. Commit the preflight note to central main and fetch it back. Do not write to the target before this succeeds.
 
-## Target implementation
+## Target work
 
-1. Re-check target head and files; revise and save the central preflight first if scope or material facts changed.
-2. Make only the authorized, smallest coherent change. Preserve unrelated work and protect concurrent updates.
-3. Run relevant source tests, browser checks or builds.
-4. Commit using current SHAs and an expected-head lease; fetch changed paths back and verify the saved tree/content.
+1. Re-check the target branch and relevant files immediately before writing.
+2. Make only the authorized, smallest coherent change; protect concurrent edits.
+3. Run relevant checks and verify the saved target paths.
+4. For deployments, check the matching workflow and public site separately.
 
-## Central completion
+## After verification
 
-Return to the same operation record. Add target commit/link, changed paths, tests actually run, fetch-back result, deployment workflow/state, live URL/cache-busted result and remaining issues. Commit and fetch the completion record back. Mark COMPLETED, PARTIALLY-COMPLETED or BLOCKED accurately.
+Delete the temporary preflight Markdown from central main and fetch back the deletion. Do not append a completion report, target commit SHA, workflow run ID, test transcript or deployment status to Markdown files. Git commits and GitHub Actions are the source of truth for completed work. The final response should provide necessary evidence links.
 
-## Context location
+If work is genuinely blocked or unfinished, retain only the minimal open scope and next safe action; remove that temporary note when the task is resolved.
 
-By default, project context lives in the target repository. If the user explicitly asks to centralize agent-only material, store it under `projects/<slug>/` here and retain only a minimal target-side discovery pointer when needed. Never keep full duplicate manuals or tool implementations beside product UI source.
+## Safety
 
-## Safety and date handling
-
-- Verify repository identity, branch, permissions and user authorization. Public visibility is not write authorization.
-- Do not bypass a failed central write or assume a preflight was saved.
-- Never store raw prompts, secrets, tokens, cookies, private URLs or unnecessary personal data.
-- Keep one active operation record, named `YYYY-MM-DD--repository-slug--short-task.md` using Asia/Dhaka date. On a later-day resume, rename the same active record before target writes; preserve completed history.
-- For UI work, include routes, themes, responsive widths, screenshots, network/error checks and deployment/live gates. Follow `docs/automated-ui-audit-and-repair.md`.
-- A source commit, successful deployment and fresh public site are separate outcomes.
+- Verify repository identity, branch, permission and explicit authorization. Public visibility is not write authorization.
+- Never bypass a failed preflight write or overwrite unseen concurrent changes.
+- Never store raw prompts, credentials, tokens, cookies, private URLs or personal data.
+- Preserve failed, successful, queued, pending and active workflow runs.
+- A source commit, successful deployment and fresh public website are separate outcomes.
+- For UI changes, follow docs/automated-ui-audit-and-repair.md; report only checks actually performed.
