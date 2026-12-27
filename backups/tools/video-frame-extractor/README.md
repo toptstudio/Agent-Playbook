@@ -25,6 +25,6 @@ Only the reusable workflow invokes --apply with minimum Actions: write permissio
 
 ## Tests
 
-    python -m unittest discover -s tools/video-frame-extractor -p 'test_*.py' -v
+    python -m unittest discover -s backups/tools/video-frame-extractor -p 'test_*.py' -v
 
 Shared diagnostics redaction is in diagnostics.py. Tests cover credentials, URLs, browser-audit helpers, themes and cleanup eligibility. Never commit audit reports, screenshots, raw logs or personal values.
