@@ -74,3 +74,18 @@ For future improvements, add:
 **Reusable rule:** Every adopting repository should carry a concise, locally available project context file. Agents must re-fetch current source; external central instructions are references that must be explicitly loaded, not automatically inherited.
 
 **Limitation:** ChatGPT, Codex and other agents do not share a guaranteed global memory. The project files reduce context loss but do not replace current-source verification or guarantee that an agent has connector access.
+
+## 2026-12-27 — Video Frame Extractor guide and privacy UI refinement
+
+**Area:** Editorial landing-page UI, responsive layout and privacy-page consistency.
+
+- Refined `toptstudio/Video-Frame-Extractor` on branch `vf`, changing only `index.html` and `privacy.html`.
+- Research basis: Nielsen Norman Group homepage heuristics and usability heuristics; Apple Human Interface Guidelines on layout and design principles; WCAG 2.2; MDN responsive design and reduced-motion guidance; comparable video-to-image workflows from Clideo, EZGIF and VidShift.
+- Applied a consistent neutral/amber/navy visual system, clearer eyebrow labels, stronger headline hierarchy, polished hero/illustration surfaces, cleaner navigation, improved reading widths and spacing, better policy introduction presentation, and a dark high-contrast footer.
+- Preserved page copy, navigation destinations, section IDs, FAQ and table-of-contents scripts, existing tool entry points, metadata and service worker/app files.
+- Evidence commit: [`db2ae0cd53f4c8c2cb72a4338d384cbcb14aefbd`](https://github.com/toptstudio/Video-Frame-Extractor/commit/db2ae0cd53f4c8c2cb72a4338d384cbcb14aefbd).
+- Source fetch-back checks: no duplicate IDs; no broken in-page fragments; CSS block brace counts balanced; existing TOC functions retained. A live browser screenshot/interaction review and deployment confirmation were not available in this run.
+
+**Reusable rule:** Use recognized usability/accessibility guidance to shape the hierarchy, but preserve the product's own identity and task flow. Apply shared tokens to related pages, retain page-specific navigation/content, and verify IDs/anchors/scripts after a CSS-first redesign.
+
+**Limitation:** Static source checks are not a substitute for testing real responsive rendering, keyboard/touch interactions or the deployed CDN output. Do not describe this change as visually or live-site verified until those checks pass.
