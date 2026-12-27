@@ -1,71 +1,83 @@
 # Adopting the Playbook in Other Repositories
 
-Central guidance does not automatically reach every coding agent merely because a repository exists. Each project must opt in through a root instruction file and, where needed, a workflow caller.
+A central playbook is not automatically injected into other repositories or AI sessions. Each project must provide an instruction entry point and a concise project context snapshot, and agents must read the files.
 
-## 1. Add a root `AGENTS.md`
+## 1. Recommended project files
 
-Copy this reference file into each project root and adjust only project-specific notes:
+Adopt these files in each target repository:
+
+```text
+/
+├── AI-CONTEXT.md             # Verified project map for every agent
+├── AGENTS.md                 # Local rules + pointer to central playbook
+├── CLAUDE.md                 # Optional short Claude adapter
+├── GEMINI.md                 # Optional short Gemini adapter
+└── docs/
+    └── ai/
+        ├── DECISIONS.md      # Durable decisions and rationale
+        ├── WORK-LOG.md      # Meaningful completed work with evidence
+        └── SESSION-HANDOFF.md # Temporary unfinished task snapshot
+```
+
+Copy templates from this repository:
+- `templates/AI-CONTEXT.md` → `AI-CONTEXT.md`
+- `templates/AGENTS.md` → `AGENTS.md`
+- `templates/DECISIONS.md` → `docs/ai/DECISIONS.md`
+- `templates/WORK-LOG.md` → `docs/ai/WORK-LOG.md`
+- `templates/SESSION-HANDOFF.md` → `docs/ai/SESSION-HANDOFF.md`
+
+Do not copy placeholder values unchanged. Fill the context file only after inspecting the real repository.
+
+## 2. Minimal AGENTS.md pointer
+
+Use a short project-specific instruction file:
 
 ```md
 # Project Agent Instructions
 
-Before editing this repository, read the shared Topt Studio engineering playbook:
+Before any substantial task, read:
+1. This repository's AI-CONTEXT.md, README and relevant local docs.
+2. This repository's current source, workflows and tests relevant to the requested change.
+3. The current shared Topt Studio playbook:
+   - https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md
+   - https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/agent-context-and-learning.md
+   - https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/other-repository-editing.md
+   - https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/github-command-patterns.md
+   - https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/deployment-and-live-verification.md
 
-- https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/AGENTS.md
-- https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/ui-and-code-standards.md
-- https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/github-command-patterns.md
-- https://github.com/toptstudio/ToptStudio-Agent-Playbook/blob/main/docs/deployment-and-live-verification.md
-
-Then follow this repository's own README, scripts, architecture and established conventions. The local project is authoritative for project-specific behaviour; the central playbook supplies shared safety, quality and automation patterns.
+The local project's current source is authoritative. Preserve its architecture and design. Re-fetch branches and SHAs before writing. Record durable context and meaningful completed work using docs/ai/ templates.
 ```
 
-Until the central repository exists, do not add broken links to projects. Use the uploaded bundle as the working source and replace the links once the central repository URL is live.
+## 3. Agent adapters
 
-## 2. Add agent-specific adapters where useful
+- ChatGPT with GitHub access: use the central `CHATGPT.md` procedure and fetch the local AI-CONTEXT.md/AGENTS.md before editing.
+- Codex: reads applicable AGENTS.md instructions when operating in the project workspace; a remote link alone is not guaranteed to be loaded.
+- Copilot: use `.github/copilot-instructions.md` as a short pointer.
+- Claude Code: use `CLAUDE.md` as a short pointer.
+- Gemini CLI: use `GEMINI.md` as a short pointer.
+- Other agents: use their supported instruction format, but make it point to the same canonical local files.
 
-- GitHub Copilot: `.github/copilot-instructions.md` can say to read the root `AGENTS.md` and shared playbook.
-- Claude Code: root `CLAUDE.md` can point to `AGENTS.md` and central guidance.
-- Gemini CLI: root `GEMINI.md` can point to the same source.
-- Other agents: use their supported project instruction file and make it reference `AGENTS.md`.
+Keep adapters short to avoid divergence.
 
-Keep these adapter files short. Do not maintain multiple divergent copies of the same long rules.
+## 4. Adoption order
 
-## 3. Add a Pages verifier caller
+1. Verify repository owner/name, permissions, current default branch and working branch.
+2. Inspect README, tree, local rules, stack, tests and deployment workflow.
+3. Add AI-CONTEXT.md using the template and populate verified facts.
+4. Add local AGENTS.md and any adapters actually used by the project.
+5. Add docs/ai/ decisions, work-log and handoff templates.
+6. Check that no secrets, tokens, personal data or private endpoints were copied.
+7. Commit and fetch all files back for verification.
+8. Add the reusable Pages verifier only if the project publishes stable static files compatible with exact-byte checks.
+9. Update the AI-CONTEXT last-verified commit after the adoption commit is confirmed.
 
-For a project publishing to GitHub Pages, add a file such as `.github/workflows/verify-pages-live.yml`:
+## 5. GitHub Pages verifier
 
-```yaml
-name: Verify live GitHub Pages deployment
+For suitable static projects, add a caller workflow listening to `deployment_status` and call the reusable workflow at:
+`toptstudio/ToptStudio-Agent-Playbook/.github/workflows/verify-pages-live.yml@main`.
 
-on:
-  deployment_status:
+Configure the actual site URL, exact deployment SHA, pages and asset paths. Do not use byte-for-byte comparison unchanged on sites whose build process transforms the checked-in files.
 
-permissions:
-  contents: read
+## 6. Topt Studio project portfolio
 
-jobs:
-  verify-live-site:
-    if: github.event.deployment_status.state == 'success'
-    uses: toptstudio/ToptStudio-Agent-Playbook/.github/workflows/verify-pages-live.yml@main
-    with:
-      site_url: https://YOUR-SITE.example
-      deployment_sha: ${{ github.event.deployment.sha }}
-      expected_files: '["index.html"]'
-      asset_files: '["favicon.ico", "favicon.png", "icon.svg", "manifest.webmanifest"]'
-```
-
-Use only paths that exist in the deployed project. Add additional HTML pages and assets to the JSON arrays. The site URL must be the actual published root URL.
-
-## 4. Existing Topt Studio repositories identified
-
-The linked GitHub account currently exposes these project branches:
-
-| Repository | Current default branch |
-|---|---|
-| `toptstudio/CBI-Unlimited-Clipboard` | `CBI` |
-| `toptstudio/WebServer-Android` | `Online-Mode` |
-| `toptstudio/LanScanner` | `LanScanner` |
-| `toptstudio/Video-Frame-Extractor` | `vf` |
-| `toptstudio/toptstudio.github.io` | `NORMAL` |
-
-Adopt the playbook one project at a time. First add the agent reference file, then add the live verifier only where a stable public site exists and the expected outputs are known. Preserve each repository's own branch and deploy configuration.
+The central playbook is designed for all authorized Topt Studio repositories. The project name or a previous branch name is not proof of current remote state. Fetch fresh metadata and branch information for every adoption or edit. Do not automatically modify all repositories just because one project adopts the playbook.
