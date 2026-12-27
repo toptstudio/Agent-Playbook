@@ -99,3 +99,24 @@ This is the actionable research baseline for redesigning Topt Studio websites an
 - [ ] Wait for matching deployment success.
 - [ ] Check live pages with cache-busting requests; retry stale output up to three total attempts.
 - [ ] Never claim browser visual QA unless a real browser/screenshot was inspected.
+
+
+## Automated browser verification and theme parity
+
+For any meaningful UI change, use a browser automation runner when available. Playwright's official Python screenshot, device emulation, accessibility and screenshot-comparison documentation is the reference for capture and deterministic viewport testing:
+- https://playwright.dev/python/docs/screenshots
+- https://playwright.dev/docs/emulation
+- https://playwright.dev/docs/accessibility-testing
+- https://playwright.dev/docs/test-snapshots
+
+Require complete dark and light themes, not a body background toggle. Define semantic tokens for page/surfaces, text/muted text, borders, accents, interactive/focus/disabled states, form controls, overlays and status colors. Check both values and representative computed foreground/background pairs in both modes. Keep state parity: theme changes must not reset content, navigation, selection, progress or form state.
+
+Use WCAG 2.2 AA contrast minima for text: 4.5:1 for normal text and 3:1 for large text. Deque's axe-core rule notes that gradients, pseudo-elements, transparency and occlusion can make contrast difficult to determine automatically; those cases require screenshot/manual review. Sources:
+- https://www.w3.org/WAI/WCAG22/quickref/
+- https://dequeuniversity.com/rules/axe/4.14/color-contrast
+
+Capture at least 320, 360, 390, 768, 1024 and 1440 CSS px for every affected route and theme when practical. Record horizontal overflow, suspicious clipped content, interactive overlap, sticky/fixed collisions, broken anchors, missing accessible names, console/page errors, failed/HTTP-error requests and supported performance timing signals.
+
+Treat layout/overlap heuristics as candidate findings, not definitive defects. The real screenshot and visual inspection remain necessary for gradients, layered UI, pseudo-elements and complex stacking. Store captures and technical reports as local/CI artifacts outside source control by default.
+
+A bounded AI-assisted repair loop is appropriate for non-trivial findings: baseline -> sanitized agent task -> wait for a fresh, matching success signal -> post-repair verification -> next pass or stop. Require a central playbook commit fetched back before accepting the signal. Limit retries and never run verification while the agent is editing.
