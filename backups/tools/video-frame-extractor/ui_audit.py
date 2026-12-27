@@ -263,10 +263,10 @@ def contrast_findings(samples: list[dict[str, Any]], route: str, width: int,
         large=size>=24 or (size>=18.66 and weight in {"600","700","800","900","bold"})
         threshold=3.0 if large else 4.5
         if ratio+0.0001<threshold:
-            findings.append({"severity":"warning","category":"text_contrast","route":route,
-                "viewport":width,"theme":theme,"selector":sample.get("selector","unknown"),
-                "ratio":round(ratio,2),"required":threshold,
-                "foreground":sample.get("foreground"),"background":sample.get("background")})
+            findings.append(finding("warning","text_contrast",route,width,theme,
+                selector=sample.get("selector","unknown"),ratio=round(ratio,2),
+                required=threshold,foreground=sample.get("foreground"),
+                background=sample.get("background")))
     return findings
 
 

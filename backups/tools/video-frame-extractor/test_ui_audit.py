@@ -39,7 +39,10 @@ class UiAuditTests(unittest.TestCase):
     def test_low_normal_text_contrast_is_reported(self):
         rows=[{"selector":"p","foreground":"rgb(150,150,150)",
                "background":"rgb(255,255,255)","font_size":"16px","font_weight":"400"}]
-        self.assertEqual(len(ui_audit.contrast_findings(rows,"/",390,"light")),1)
+        findings = ui_audit.contrast_findings(rows, "/", 390, "light")
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["confidence"], "unverified")
+        self.assertEqual(findings[0]["disposition"], "manual_review")
 
     def test_large_text_uses_lower_threshold(self):
         rows=[{"selector":"h1","foreground":"rgb(100,100,100)",
